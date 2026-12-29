@@ -481,6 +481,50 @@ select,input{accent-color:var(--teal)}
 .study-chapter-card span{color:var(--muted)}
 .study-chapter-card em{font-style:normal;color:var(--teal);margin-top:auto;font-weight:700}
 @media(max-width:640px){.study-nav-actions{width:100%}.study-nav-actions .btn{flex:1}}
+
+/* MCA FILTER & RESPONSIVE REFINEMENT */
+.filter-panel{
+  display:grid;
+  grid-template-columns:minmax(210px,.85fr) minmax(280px,1.15fr);
+  align-items:center;
+  gap:20px;
+  padding:22px 24px;
+  border:1px solid rgba(92,190,205,.2);
+  background:linear-gradient(125deg,rgba(18,39,57,.96),rgba(9,24,39,.94));
+  box-shadow:0 16px 42px rgba(0,0,0,.16);
+}
+.filter-panel>div:first-child>b{
+  display:flex;align-items:center;gap:9px;
+  color:#f3f8ff;font-size:15px;font-weight:750;
+}
+.filter-panel>div:first-child>b:before{
+  content:"⌕";display:grid;place-items:center;width:32px;height:32px;
+  border-radius:10px;background:rgba(69,205,183,.12);color:var(--teal);
+  font-size:20px;
+}
+.filter-label{margin-top:6px;line-height:1.75;max-width:440px}
+.filter-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px;align-items:center}
+.filter-controls .select{
+  width:100%;min-width:0;min-height:46px;padding:11px 15px;
+  border-radius:13px;background:#0b1b2c;border-color:rgba(137,177,199,.25);
+  transition:border-color .2s,box-shadow .2s;
+}
+.filter-controls .select:focus{
+  border-color:var(--teal);box-shadow:0 0 0 3px rgba(69,205,183,.12);
+}
+.filter-controls .btn{min-height:46px;white-space:nowrap}
+@media(max-width:760px){
+  .filter-panel{grid-template-columns:1fr;padding:18px;gap:14px}
+  .filter-controls{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:480px){
+  .filter-controls{grid-template-columns:1fr}
+  .filter-controls .btn{width:100%}
+  .filter-panel{border-radius:16px}
+  .page-title{align-items:flex-start;flex-wrap:wrap}
+  .page-title h1{font-size:24px}
+}
+
 </style>
 </head>
 <body>
@@ -7992,12 +8036,2908 @@ const SUBJECTS = [
      أضف الأسئلة داخل questions والشرح داخل studyChapters.
   ---------------------------------------------------------- */
   {
-    id: 'smallapps', departments: ['ai'], code: 'SCA',
-    name: 'Small Computer Applications', arName: 'تطبيقات الحاسب الصغيرة',
-    desc: 'Practical computer applications and productivity tools.', kicker: 'AI • COMPUTER APPLICATIONS',
-    icon: '▦', labTitle: 'Application Practice Lab', labAr: 'مختبر التطبيقات العملية',
-    labDesc: 'تدريبات تطبيقية على أدوات وبرامج الحاسب.', labLang: 'PRACTICAL',
-    questions: [], studyChapters: []
+    id: 'smallapps',
+    departments: ['ai'],
+    code: 'MCA',
+    name: 'Micro Computer Applications',
+    arName: 'تطبيقات الحاسب المصغر',
+    desc: 'Office productivity, document automation, Excel analysis and Microsoft Access.',
+    kicker: 'AI • MICRO COMPUTER APPLICATIONS',
+    icon: '▦',
+    labTitle: 'Office Applications Lab',
+    labAr: 'مختبر تطبيقات Office',
+    labDesc: 'مراجعة تطبيقات Word وExcel وAccess ومفاهيم الإنتاجية العملية.',
+    labLang: 'OFFICE',
+    questions: [
+  {
+    "id": "mca_1",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "What is the main goal of the course?",
+    "ar": "ما الهدف الأساسي الذي يسعى المقرر إلى تحقيقه؟",
+    "options": [
+      "Focus only on programming languages",
+      "Teach only computer hardware repair",
+      "Replace all office applications",
+      "Bridge basic computer use and professional productivity"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Bridge basic computer use and professional productivity». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Bridge basic computer use and professional productivity."
+  },
+  {
+    "id": "mca_2",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which application is mainly used for documentation?",
+    "ar": "أيّ تطبيق يُستخدم أساسًا لإعداد المستندات وتحريرها؟",
+    "options": [
+      "Microsoft Access",
+      "Microsoft PowerPoint",
+      "Microsoft Word",
+      "Microsoft Excel"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Microsoft Word». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Microsoft Word."
+  },
+  {
+    "id": "mca_3",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which application is identified with analytics and spreadsheets?",
+    "ar": "أيّ تطبيق يرتبط بتحليل البيانات والعمل باستخدام جداول البيانات؟",
+    "options": [
+      "Microsoft Excel",
+      "Microsoft Word",
+      "Microsoft Access",
+      "Microsoft PowerPoint"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Microsoft Excel». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Microsoft Excel."
+  },
+  {
+    "id": "mca_4",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which application is used for structured databases?",
+    "ar": "أيّ تطبيق يُستخدم لإنشاء قواعد بيانات منظّمة وإدارتها؟",
+    "options": [
+      "Microsoft Paint",
+      "Microsoft PowerPoint",
+      "Microsoft Access",
+      "Microsoft Word"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Microsoft Access». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Microsoft Access."
+  },
+  {
+    "id": "mca_5",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which application is primarily used for visual communication?",
+    "ar": "أيّ تطبيق يُستخدم أساسًا لتقديم المعلومات بصريًا؟",
+    "options": [
+      "Notepad",
+      "Microsoft Access",
+      "Microsoft PowerPoint",
+      "Microsoft Word"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Microsoft PowerPoint». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Microsoft PowerPoint."
+  },
+  {
+    "id": "mca_6",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "What is a productivity suite?",
+    "ar": "ما المقصود بحزمة تطبيقات الإنتاجية (Productivity Suite)؟",
+    "options": [
+      "A hardware component",
+      "A computer operating system",
+      "A collection of applications for business and academic tasks",
+      "A single antivirus program"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «A collection of applications for business and academic tasks». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: A collection of applications for business and academic tasks."
+  },
+  {
+    "id": "mca_7",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which task belongs to the Word module described in the lecture?",
+    "ar": "أيّ مهمة تندرج ضمن موضوعات Microsoft Word في هذا المقرر؟",
+    "options": [
+      "Pivot Tables",
+      "Slide Master",
+      "Primary Keys",
+      "Mail Merge"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Mail Merge». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Mail Merge."
+  },
+  {
+    "id": "mca_8",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which Excel features are highlighted in the course overview?",
+    "ar": "ما أبرز الأدوات التي يتناولها المقرر ضمن Microsoft Excel؟",
+    "options": [
+      "Mail Merge and footnotes",
+      "VLOOKUP, XLOOKUP, Pivot Tables and Charts",
+      "Slide transitions only",
+      "Primary and foreign keys"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «VLOOKUP, XLOOKUP, Pivot Tables and Charts». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: VLOOKUP, XLOOKUP, Pivot Tables and Charts."
+  },
+  {
+    "id": "mca_9",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "When data becomes too large or complex for spreadsheets, which tool is emphasized?",
+    "ar": "عندما تصبح البيانات أكبر أو أكثر تعقيدًا من أن تُدار بكفاءة في الجداول الإلكترونية، فما الأداة الأنسب؟",
+    "options": [
+      "A text editor",
+      "A slide transition",
+      "A word processor",
+      "A relational database using Access"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «A relational database using Access». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: A relational database using Access."
+  },
+  {
+    "id": "mca_10",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "What does software integration mean in the lecture?",
+    "ar": "ما المقصود بتكامل البرامج (Software Integration)؟",
+    "options": [
+      "Combining all files into one image",
+      "Removing data from applications",
+      "Making individual applications communicate with each other",
+      "Installing several operating systems"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Making individual applications communicate with each other». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Making individual applications communicate with each other."
+  },
+  {
+    "id": "mca_11",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "What does OLE stand for?",
+    "ar": "إلى ماذا يشير الاختصار OLE في تطبيقات Microsoft Office؟",
+    "options": [
+      "Office Layout Editor",
+      "Object List Extension",
+      "Object Linking and Embedding",
+      "Online Learning Environment"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Object Linking and Embedding». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Object Linking and Embedding."
+  },
+  {
+    "id": "mca_12",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "What can happen when an Excel chart is linked to PowerPoint through OLE?",
+    "ar": "ما النتيجة المتوقعة عند ربط مخطط من Excel بعرض PowerPoint باستخدام OLE؟",
+    "options": [
+      "The chart becomes a database table",
+      "The chart can update when the Excel figures change",
+      "The chart cannot be edited",
+      "The Excel workbook is deleted"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «The chart can update when the Excel figures change». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: The chart can update when the Excel figures change."
+  },
+  {
+    "id": "mca_13",
+    "type": "mcq",
+    "section": "Lecture 1 • Course Orientation & Introduction to Office Applications",
+    "question": "Which item is a stated key learning outcome?",
+    "ar": "أيّ مما يلي يُعد من مخرجات التعلم الأساسية للمقرر؟",
+    "options": [
+      "Writing operating systems",
+      "Integrating multiple software tools into one workflow",
+      "Building computer processors",
+      "Repairing network cables"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم وظيفة كل تطبيق وربط الأدوات المختلفة ضمن سير عمل واحد.",
+    "why": "الإجابة الصحيحة: «Integrating multiple software tools into one workflow». هذا الاختيار يطابق دور الأداة أو المفهوم في منظومة تطبيقات Office؛ فالمعيار هو الوظيفة العملية وليس تشابه الاسم.",
+    "kw": "مصطلح المراجعة: Integrating multiple software tools into one workflow."
+  },
+  {
+    "id": "mca_14",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "What is the main difference between structured content and manual formatting?",
+    "ar": "ما الفرق الجوهري بين تنظيم المحتوى باستخدام الأنماط والتنسيق اليدوي؟",
+    "options": [
+      "There is no difference",
+      "Structured content uses only font colors",
+      "Structured content assigns semantic roles using Styles",
+      "Manual formatting automatically creates a logical outline"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Structured content assigns semantic roles using Styles». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Structured content assigns semantic roles using Styles."
+  },
+  {
+    "id": "mca_15",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Which built-in styles create a logical heading hierarchy?",
+    "ar": "أيّ أنماط جاهزة تُنشئ تسلسلًا هرميًا واضحًا للعناوين في المستند؟",
+    "options": [
+      "Bold, Italic and Underline",
+      "Normal, Quote and Title only",
+      "Heading 1, Heading 2 and Heading 3",
+      "Header, Footer and Caption"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Heading 1, Heading 2 and Heading 3». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Heading 1, Heading 2 and Heading 3."
+  },
+  {
+    "id": "mca_16",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Which feature can be generated automatically from heading styles?",
+    "ar": "ما العنصر الذي يمكن إنشاؤه تلقائيًا اعتمادًا على أنماط العناوين؟",
+    "options": [
+      "Table of Contents",
+      "Slide Master",
+      "Mailing labels",
+      "Password list"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Table of Contents». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Table of Contents."
+  },
+  {
+    "id": "mca_17",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "What is a benefit of the Navigation Pane?",
+    "ar": "ما الفائدة الأساسية من استخدام جزء التنقل (Navigation Pane)؟",
+    "options": [
+      "Calculating spreadsheet formulas",
+      "Navigating through document headings",
+      "Creating database relationships",
+      "Recording audio"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Navigating through document headings». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Navigating through document headings."
+  },
+  {
+    "id": "mca_18",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "What does a Page Break do?",
+    "ar": "ما وظيفة فاصل الصفحة (Page Break) في المستند؟",
+    "options": [
+      "Deletes the current page",
+      "Creates a new independent section",
+      "Changes the document's language",
+      "Moves content to the next page while keeping the same section formatting"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Moves content to the next page while keeping the same section formatting». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Moves content to the next page while keeping the same section formatting."
+  },
+  {
+    "id": "mca_19",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "What does a Section Break allow?",
+    "ar": "ما الإمكانية التي يوفرها فاصل المقطع (Section Break)؟",
+    "options": [
+      "Different layout settings in separate sections",
+      "Only a new paragraph",
+      "Automatic spelling correction",
+      "A new workbook"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Different layout settings in separate sections». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Different layout settings in separate sections."
+  },
+  {
+    "id": "mca_20",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Which feature updates page numbers in a generated contents list after editing?",
+    "ar": "ما الميزة التي تُحدّث أرقام الصفحات تلقائيًا في جدول المحتويات بعد تعديل المستند؟",
+    "options": [
+      "Automated Table of Contents",
+      "Word Count",
+      "Manual bold formatting",
+      "Find and Replace"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Automated Table of Contents». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Automated Table of Contents."
+  },
+  {
+    "id": "mca_21",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "What is the purpose of Mail Merge in Word?",
+    "ar": "ما الغرض من ميزة دمج المراسلات (Mail Merge) في Word؟",
+    "options": [
+      "Combining a main document with a data source to create personalized documents",
+      "Merging two images",
+      "Checking spelling in a document",
+      "Encrypting a file"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Combining a main document with a data source to create personalized documents». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Combining a main document with a data source to create personalized documents."
+  },
+  {
+    "id": "mca_22",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Which control helps create a structured hierarchy of headings?",
+    "ar": "أيّ أداة تساعد على بناء هيكل هرمي منظّم لعناوين المستند؟",
+    "options": [
+      "Zoom",
+      "Page Color",
+      "Heading Styles",
+      "Text Highlight"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Heading Styles». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Heading Styles."
+  },
+  {
+    "id": "mca_23",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Where do footnotes normally appear?",
+    "ar": "أين تظهر الحواشي السفلية (Footnotes) عادةً؟",
+    "options": [
+      "In the title bar",
+      "At the bottom of the page",
+      "At the beginning of the document",
+      "Only in the Navigation Pane"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «At the bottom of the page». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: At the bottom of the page."
+  },
+  {
+    "id": "mca_24",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Where do endnotes normally appear?",
+    "ar": "أين تُدرج الحواشي الختامية (Endnotes) عادةً؟",
+    "options": [
+      "At the top of every page",
+      "In the margin beside each word",
+      "At the end of the document or section",
+      "Inside the Ribbon"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «At the end of the document or section». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: At the end of the document or section."
+  },
+  {
+    "id": "mca_25",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "What is the purpose of cross-referencing?",
+    "ar": "ما الغرض من الإحالات المرجعية المتبادلة (Cross-referencing)؟",
+    "options": [
+      "Changing all fonts to one size",
+      "Creating dynamic links to figures, tables or sections",
+      "Creating a chart from data",
+      "Protecting a document with a password"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «Creating dynamic links to figures, tables or sections». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: Creating dynamic links to figures, tables or sections."
+  },
+  {
+    "id": "mca_26",
+    "type": "mcq",
+    "section": "Lecture 2 • Advanced Word Processing & Document Structuring",
+    "question": "Which statement about manual formatting is correct?",
+    "ar": "ما الأثر المحتمل للاعتماد على التنسيق اليدوي بدلًا من بنية المستند المنظمة؟",
+    "options": [
+      "It always improves accessibility",
+      "It can cause inconsistency and makes automated document structure harder",
+      "It creates semantic heading levels automatically",
+      "It automatically updates a Table of Contents"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي بناء مستند ذي بنية دلالية قابلة للتنقل والفهرسة والتحديث.",
+    "why": "الإجابة الصحيحة: «It can cause inconsistency and makes automated document structure harder». هذا الاختيار يصف وظيفة بنيوية داخل Word؛ ويجب التمييز بين تنسيق المظهر وبين أدوات تنظيم المستند وتحديثه آليًا.",
+    "kw": "مصطلح المراجعة: It can cause inconsistency and makes automated document structure harder."
+  },
+  {
+    "id": "mca_27",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "In Mail Merge, what is the Main Document?",
+    "ar": "في عملية دمج المراسلات، ما المقصود بالمستند الرئيسي (Main Document)؟",
+    "options": [
+      "The document containing the fixed text and merge fields",
+      "The final printed envelope only",
+      "The Word application window",
+      "The spreadsheet containing recipient data"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «The document containing the fixed text and merge fields». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: The document containing the fixed text and merge fields."
+  },
+  {
+    "id": "mca_28",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which item can serve as a Mail Merge data source?",
+    "ar": "أيّ ملف يمكن استخدامه مصدرًا لبيانات المستلمين في دمج المراسلات؟",
+    "options": [
+      "A font theme",
+      "A page margin",
+      "An Excel spreadsheet",
+      "A slide transition"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «An Excel spreadsheet». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: An Excel spreadsheet."
+  },
+  {
+    "id": "mca_29",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which Word tab contains the Start Mail Merge command?",
+    "ar": "في أيّ تبويب من Word يوجد أمر بدء دمج المراسلات؟",
+    "options": [
+      "Layout",
+      "Review",
+      "Mailings",
+      "View"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Mailings». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Mailings."
+  },
+  {
+    "id": "mca_30",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which command inserts dynamic recipient information into the document?",
+    "ar": "أيّ أمر يُدرج بيانات المستلم المتغيرة داخل المستند؟",
+    "options": [
+      "Track Changes",
+      "Word Count",
+      "Insert Merge Field",
+      "Page Color"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Insert Merge Field». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Insert Merge Field."
+  },
+  {
+    "id": "mca_31",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which command completes the Mail Merge process?",
+    "ar": "أيّ أمر يُستخدم لإتمام عملية دمج المراسلات وإنتاج المستندات النهائية؟",
+    "options": [
+      "Save As Template",
+      "Restrict Editing",
+      "Insert Caption",
+      "Finish & Merge"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Finish & Merge». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Finish & Merge."
+  },
+  {
+    "id": "mca_32",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Where are Content Controls commonly accessed?",
+    "ar": "من أيّ تبويب يمكن الوصول عادةً إلى عناصر التحكم بالمحتوى (Content Controls)؟",
+    "options": [
+      "Developer tab",
+      "References tab",
+      "View tab",
+      "Design tab only"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Developer tab». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Developer tab."
+  },
+  {
+    "id": "mca_33",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which Content Control is suitable for choosing a department from predefined options?",
+    "ar": "أيّ عنصر تحكم يناسب اختيار قسم من قائمة خيارات محددة مسبقًا؟",
+    "options": [
+      "Plain Text only",
+      "Picture Control",
+      "Date Picker",
+      "Drop-Down List Content Control"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Drop-Down List Content Control». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Drop-Down List Content Control."
+  },
+  {
+    "id": "mca_34",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "What is the purpose of a Date Picker Content Control?",
+    "ar": "ما الوظيفة التي يؤديها عنصر التحكم Date Picker؟",
+    "options": [
+      "Selecting a font",
+      "Changing page orientation",
+      "Inserting a chart",
+      "Allowing a user to select a date"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Allowing a user to select a date». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Allowing a user to select a date."
+  },
+  {
+    "id": "mca_35",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Why are interactive form fields useful?",
+    "ar": "لماذا تُعد حقول النماذج التفاعلية مفيدة عند جمع البيانات؟",
+    "options": [
+      "They automatically send emails",
+      "They guide users to enter data in predefined areas",
+      "They convert text to images",
+      "They remove all document structure"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «They guide users to enter data in predefined areas». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: They guide users to enter data in predefined areas."
+  },
+  {
+    "id": "mca_36",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which path is used in the lecture to encrypt a Word document with a password?",
+    "ar": "ما المسار المستخدم لحماية مستند Word بكلمة مرور من خلال التشفير؟",
+    "options": [
+      "File → Info → Protect Document → Encrypt with Password",
+      "View → Zoom → Protect",
+      "Insert → Table → Password",
+      "Review → Translate → Encrypt"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «File → Info → Protect Document → Encrypt with Password». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: File → Info → Protect Document → Encrypt with Password."
+  },
+  {
+    "id": "mca_37",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "What is the purpose of Quick Parts?",
+    "ar": "ما فائدة ميزة Quick Parts في Word؟",
+    "options": [
+      "Saving reusable content such as headers or disclaimers",
+      "Creating formulas",
+      "Comparing two databases",
+      "Adding slide animations"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Saving reusable content such as headers or disclaimers». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Saving reusable content such as headers or disclaimers."
+  },
+  {
+    "id": "mca_38",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "What does recording a Macro allow a user to do?",
+    "ar": "ماذا يتيح تسجيل Macro للمستخدم؟",
+    "options": [
+      "Create a new database relationship",
+      "Automate a repeated sequence of actions",
+      "Convert a document into a spreadsheet",
+      "Generate a Table of Contents from data"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Automate a repeated sequence of actions». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Automate a repeated sequence of actions."
+  },
+  {
+    "id": "mca_39",
+    "type": "mcq",
+    "section": "Lecture 3 • Mail Merge, Forms, Security & Document Automation",
+    "question": "Which option should be enabled when exporting a PDF for accessibility?",
+    "ar": "ما الخيار الذي ينبغي تفعيله عند تصدير PDF لتحسين إمكانية الوصول؟",
+    "options": [
+      "Print markup",
+      "Compress pictures only",
+      "Encrypt with a blank password",
+      "Document structure tags for accessibility"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي دمج البيانات في مستندات مخصصة، وإنشاء نماذج آمنة، وأتمتة المهام.",
+    "why": "الإجابة الصحيحة: «Document structure tags for accessibility». هذا الاختيار يحدد المكوّن أو الأمر الذي يؤدي الخطوة المطلوبة في سير عمل Mail Merge أو النماذج أو الحماية والأتمتة.",
+    "kw": "مصطلح المراجعة: Document structure tags for accessibility."
+  },
+  {
+    "id": "mca_40",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "What is Microsoft Excel mainly used for?",
+    "ar": "ما الاستخدام الأساسي لبرنامج Microsoft Excel؟",
+    "options": [
+      "Editing videos",
+      "Managing computer hardware",
+      "Designing relational database schemas only",
+      "Organizing, calculating, analyzing and presenting data"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «Organizing, calculating, analyzing and presenting data». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: Organizing, calculating, analyzing and presenting data."
+  },
+  {
+    "id": "mca_41",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "What does the Title Bar display?",
+    "ar": "ما المعلومات التي يعرضها شريط العنوان (Title Bar)؟",
+    "options": [
+      "The selected cell's formula only",
+      "The workbook name and application name",
+      "The current chart type",
+      "The list of worksheet rows"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «The workbook name and application name». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: The workbook name and application name."
+  },
+  {
+    "id": "mca_42",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "What is the purpose of the Quick Access Toolbar?",
+    "ar": "ما الغرض من شريط أدوات الوصول السريع (Quick Access Toolbar)؟",
+    "options": [
+      "Managing database keys",
+      "Providing quick access to commands such as Save, Undo and Redo",
+      "Displaying cell addresses",
+      "Showing worksheet formulas only"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «Providing quick access to commands such as Save, Undo and Redo». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: Providing quick access to commands such as Save, Undo and Redo."
+  },
+  {
+    "id": "mca_43",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "Which Excel component contains tabs and groups of commands?",
+    "ar": "أيّ جزء من واجهة Excel يضم علامات التبويب ومجموعات الأوامر؟",
+    "options": [
+      "Status Bar",
+      "Ribbon",
+      "Sheet Tab",
+      "Name Box"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «Ribbon». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: Ribbon."
+  },
+  {
+    "id": "mca_44",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "What does the Name Box display?",
+    "ar": "ما الذي يعرضه مربع الاسم (Name Box)؟",
+    "options": [
+      "The address of the selected cell",
+      "The workbook file size",
+      "The formula result only",
+      "The current worksheet name only"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «The address of the selected cell». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: The address of the selected cell."
+  },
+  {
+    "id": "mca_45",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "What is the Formula Bar used for?",
+    "ar": "ما الوظيفة التي يؤديها شريط الصيغة (Formula Bar)؟",
+    "options": [
+      "Switching between worksheets",
+      "Displaying and editing the selected cell's content or formula",
+      "Changing the workbook name",
+      "Showing print margins"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «Displaying and editing the selected cell's content or formula». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: Displaying and editing the selected cell's content or formula."
+  },
+  {
+    "id": "mca_46",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "A cell is the intersection of which two elements?",
+    "ar": "ما العنصران اللذان يتقاطعان لتكوين خلية في ورقة العمل؟",
+    "options": [
+      "Two worksheets",
+      "Two workbooks",
+      "A row and a column",
+      "A formula and a chart"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «A row and a column». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: A row and a column."
+  },
+  {
+    "id": "mca_47",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "What is the difference between a workbook and a worksheet?",
+    "ar": "ما الفرق بين المصنف (Workbook) وورقة العمل (Worksheet)؟",
+    "options": [
+      "A worksheet contains many workbooks",
+      "A workbook is a single cell",
+      "A workbook is an Excel file; a worksheet is a grid within it",
+      "They are exactly the same"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «A workbook is an Excel file; a worksheet is a grid within it». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: A workbook is an Excel file; a worksheet is a grid within it."
+  },
+  {
+    "id": "mca_48",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "Which symbol normally begins an Excel formula?",
+    "ar": "ما الرمز الذي تبدأ به الصيغة الحسابية في Excel عادةً؟",
+    "options": [
+      "@",
+      "#",
+      "&",
+      "="
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «=». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: =."
+  },
+  {
+    "id": "mca_49",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "Which operator is used for multiplication in Excel?",
+    "ar": "ما العامل المستخدم لتنفيذ عملية الضرب في صيغ Excel؟",
+    "options": [
+      "x",
+      "^",
+      "%",
+      "*"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «*». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: *."
+  },
+  {
+    "id": "mca_50",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "If A1=20 and B1=10, what does =A1/B1 return?",
+    "ar": "إذا كانت قيمة A1 تساوي 20 وB1 تساوي 10، فما ناتج الصيغة =A1/B1؟",
+    "options": [
+      "2",
+      "10",
+      "200",
+      "30"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «2». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: 2."
+  },
+  {
+    "id": "mca_51",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "Which function calculates the arithmetic mean of a range?",
+    "ar": "أيّ دالة تُستخدم لحساب المتوسط الحسابي لقيم نطاق من الخلايا؟",
+    "options": [
+      "AVERAGE",
+      "SUM",
+      "MAX",
+      "COUNT"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «AVERAGE». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: AVERAGE."
+  },
+  {
+    "id": "mca_52",
+    "type": "mcq",
+    "section": "Lecture 4 • Introduction to Microsoft Excel & Basic Formulas",
+    "question": "Which function counts cells containing numeric values?",
+    "ar": "أيّ دالة تحصي الخلايا التي تحتوي على قيم رقمية؟",
+    "options": [
+      "COUNT",
+      "COUNTA",
+      "MIN",
+      "SUM"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي فهم بيئة Excel وبنية المصنف والخلايا وطريقة كتابة الصيغ الأساسية.",
+    "why": "الإجابة الصحيحة: «COUNT». هذا الاختيار يطابق وظيفة عنصر واجهة Excel أو قاعدة كتابة الصيغ والدوال الأساسية.",
+    "kw": "مصطلح المراجعة: COUNT."
+  },
+  {
+    "id": "mca_53",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "What happens to a relative reference when a formula is copied?",
+    "ar": "كيف يتغير المرجع النسبي عند نسخ الصيغة إلى خلية أخرى؟",
+    "options": [
+      "It always remains fixed",
+      "Its row and/or column references adjust automatically",
+      "It becomes a named range",
+      "It changes into text"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «Its row and/or column references adjust automatically». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: Its row and/or column references adjust automatically."
+  },
+  {
+    "id": "mca_54",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Which symbol is used to make a cell reference absolute?",
+    "ar": "ما الرمز الذي يحوّل مرجع الخلية إلى مرجع مطلق؟",
+    "options": [
+      "&",
+      "#",
+      "$",
+      "%"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «$». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: $."
+  },
+  {
+    "id": "mca_55",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "In =A2*$B$1, which reference remains fixed when copied?",
+    "ar": "في الصيغة =A2*$B$1، أيّ مرجع يظل ثابتًا عند نسخ الصيغة؟",
+    "options": [
+      "Neither reference is a cell reference",
+      "Both references change",
+      "A2",
+      "$B$1"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «$B$1». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: $B$1."
+  },
+  {
+    "id": "mca_56",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "What does the IF function return?",
+    "ar": "ما نوع النتيجة التي تُرجعها الدالة IF؟",
+    "options": [
+      "The current date",
+      "The largest number in a range",
+      "The number of matching cells only",
+      "One value if a condition is TRUE and another if FALSE"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «One value if a condition is TRUE and another if FALSE». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: One value if a condition is TRUE and another if FALSE."
+  },
+  {
+    "id": "mca_57",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Which is the correct IF syntax?",
+    "ar": "أيّ صياغة تمثل البنية الصحيحة لدالة IF؟",
+    "options": [
+      "=IF(range, sum_range)",
+      "=IF(logical_test, value_if_true, value_if_false)",
+      "=IF(value, lookup_array)",
+      "=IF(criteria, count_range)"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «=IF(logical_test, value_if_true, value_if_false)». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: =IF(logical_test, value_if_true, value_if_false)."
+  },
+  {
+    "id": "mca_58",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Which function counts cells that meet a specified condition?",
+    "ar": "أيّ دالة تحصي الخلايا التي تحقق شرطًا محددًا؟",
+    "options": [
+      "COUNTIF",
+      "MAX",
+      "SUMIF",
+      "AVERAGE"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «COUNTIF». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: COUNTIF."
+  },
+  {
+    "id": "mca_59",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Which function adds values that meet a condition?",
+    "ar": "أيّ دالة تجمع القيم التي تستوفي شرطًا معينًا؟",
+    "options": [
+      "COUNTIF",
+      "MIN",
+      "LEN",
+      "SUMIF"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «SUMIF». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: SUMIF."
+  },
+  {
+    "id": "mca_60",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "In SUMIF, what does sum_range represent?",
+    "ar": "في دالة SUMIF، ماذا يمثل الوسيط sum_range؟",
+    "options": [
+      "The output chart",
+      "The cells containing the values to add",
+      "The required worksheet name",
+      "The cells where the condition is checked"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «The cells containing the values to add». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: The cells containing the values to add."
+  },
+  {
+    "id": "mca_61",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "What does sorting do?",
+    "ar": "ما وظيفة الفرز (Sorting) في جدول البيانات؟",
+    "options": [
+      "Changes cell appearance",
+      "Calculates averages",
+      "Arranges records in a chosen order",
+      "Hides rows that do not meet a condition"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «Arranges records in a chosen order». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: Arranges records in a chosen order."
+  },
+  {
+    "id": "mca_62",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "What does filtering do?",
+    "ar": "ماذا تفعل التصفية (Filtering) عند تطبيق معيار على البيانات؟",
+    "options": [
+      "Permanently deletes unmatched rows",
+      "Changes the worksheet theme",
+      "Displays rows meeting criteria while temporarily hiding others",
+      "Rearranges all values alphabetically"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «Displays rows meeting criteria while temporarily hiding others». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: Displays rows meeting criteria while temporarily hiding others."
+  },
+  {
+    "id": "mca_63",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Why should all related columns be included when sorting a table?",
+    "ar": "لماذا يجب تضمين جميع الأعمدة المرتبطة عند فرز جدول؟",
+    "options": [
+      "To prevent formulas from starting with =",
+      "To increase font size",
+      "To keep each record's related values together",
+      "To create a chart automatically"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «To keep each record's related values together». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: To keep each record's related values together."
+  },
+  {
+    "id": "mca_64",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Which tool highlights cells automatically when they meet specified conditions?",
+    "ar": "أيّ ميزة تُنسّق الخلايا تلقائيًا عند تحقق شروط محددة؟",
+    "options": [
+      "Freeze Panes",
+      "Data Validation",
+      "Conditional Formatting",
+      "Name Box"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «Conditional Formatting». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: Conditional Formatting."
+  },
+  {
+    "id": "mca_65",
+    "type": "mcq",
+    "section": "Lecture 5 • Excel Intermediate Functions & Data Analysis",
+    "question": "Which chart type is best suited to show changes over time?",
+    "ar": "أيّ نوع من المخططات يناسب عرض التغيرات عبر الزمن؟",
+    "options": [
+      "Pie Chart",
+      "Line Chart",
+      "Column Chart only",
+      "Doughnut Chart only"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي التحكم في مراجع الخلايا وتطبيق الشروط وتحليل البيانات وعرضها.",
+    "why": "الإجابة الصحيحة: «Line Chart». هذا الاختيار يعبّر عن سلوك المرجع أو الدالة أو أداة تحليل البيانات كما تعمل داخل Excel.",
+    "kw": "مصطلح المراجعة: Line Chart."
+  },
+  {
+    "id": "mca_66",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "When does the AND function return TRUE?",
+    "ar": "متى تُرجع الدالة AND القيمة TRUE؟",
+    "options": [
+      "Only when all conditions are FALSE",
+      "When at least one condition is TRUE",
+      "Whenever a cell is blank",
+      "Only when all conditions are TRUE"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Only when all conditions are TRUE». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Only when all conditions are TRUE."
+  },
+  {
+    "id": "mca_67",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "When does the OR function return TRUE?",
+    "ar": "متى تُرجع الدالة OR القيمة TRUE؟",
+    "options": [
+      "Only when every condition is FALSE",
+      "Only when the values are equal",
+      "Only when every condition is TRUE",
+      "When at least one condition is TRUE"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «When at least one condition is TRUE». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: When at least one condition is TRUE."
+  },
+  {
+    "id": "mca_68",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "Which formula gives Honors only when both exam scores are at least 85?",
+    "ar": "أيّ صيغة تُظهر Honors فقط إذا كانت درجتا الاختبار لا تقلان عن 85؟",
+    "options": [
+      "=COUNTIF(B2:C2,85)",
+      "=IF(OR(B2>=85,C2>=85),\"Honors\",\"Standard\")",
+      "=IF(AND(B2>=85,C2>=85),\"Honors\",\"Standard\")",
+      "=SUM(B2:C2)"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «=IF(AND(B2>=85,C2>=85),\"Honors\",\"Standard\")». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: =IF(AND(B2>=85,C2>=85),\"Honors\",\"Standard\")."
+  },
+  {
+    "id": "mca_69",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "Which operator can be used to join text from two cells?",
+    "ar": "ما العامل الذي يمكن استخدامه لدمج نصوص خليتين؟",
+    "options": [
+      "&",
+      "%",
+      "/",
+      "^"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «&». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: &."
+  },
+  {
+    "id": "mca_70",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "What does UPPER(text) do?",
+    "ar": "ما تأثير الدالة UPPER على النص؟",
+    "options": [
+      "Converts text to uppercase",
+      "Removes extra spaces",
+      "Converts text to lowercase",
+      "Counts characters"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Converts text to uppercase». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Converts text to uppercase."
+  },
+  {
+    "id": "mca_71",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "What does PROPER(text) do?",
+    "ar": "ما وظيفة الدالة PROPER عند معالجة النصوص؟",
+    "options": [
+      "Capitalizes the first letter of each word",
+      "Converts all letters to uppercase",
+      "Returns the current date",
+      "Removes punctuation"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Capitalizes the first letter of each word». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Capitalizes the first letter of each word."
+  },
+  {
+    "id": "mca_72",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "What does LEN(text) return?",
+    "ar": "ما الذي تحسبه الدالة LEN عند تطبيقها على نص؟",
+    "options": [
+      "The number of words only",
+      "The number of cells in a range",
+      "The length of the worksheet",
+      "The number of characters, including spaces"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «The number of characters, including spaces». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: The number of characters, including spaces."
+  },
+  {
+    "id": "mca_73",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "What is the purpose of TRIM?",
+    "ar": "كيف تتعامل الدالة TRIM مع المسافات داخل النص؟",
+    "options": [
+      "Converts text to uppercase",
+      "Removes extra spaces, leaving single spaces between words",
+      "Joins multiple cells",
+      "Extracts the year from a date"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Removes extra spaces, leaving single spaces between words». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Removes extra spaces, leaving single spaces between words."
+  },
+  {
+    "id": "mca_74",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "Which function returns the current system date?",
+    "ar": "أيّ دالة تُرجع تاريخ اليوم وفق إعدادات النظام؟",
+    "options": [
+      "TODAY()",
+      "DATEDIF()",
+      "NOW()",
+      "YEAR()"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «TODAY()». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: TODAY()."
+  },
+  {
+    "id": "mca_75",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "Which function returns the current date and time?",
+    "ar": "أيّ دالة تُرجع التاريخ والوقت الحاليين معًا؟",
+    "options": [
+      "TODAY()",
+      "DAY()",
+      "MONTH()",
+      "NOW()"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «NOW()». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: NOW()."
+  },
+  {
+    "id": "mca_76",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "Which Data Validation option creates a drop-down list?",
+    "ar": "أيّ إعداد في Data Validation ينشئ قائمة منسدلة للاختيار؟",
+    "options": [
+      "Allow: Date only",
+      "Allow: Decimal only",
+      "Allow: List",
+      "Allow: Any Value"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Allow: List». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Allow: List."
+  },
+  {
+    "id": "mca_77",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "What is a Pivot Table primarily used for?",
+    "ar": "ما الاستخدام الأساسي للجدول المحوري (PivotTable)؟",
+    "options": [
+      "Summarizing and analyzing large datasets interactively",
+      "Encrypting worksheet data",
+      "Recording macros",
+      "Changing document margins"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Summarizing and analyzing large datasets interactively». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Summarizing and analyzing large datasets interactively."
+  },
+  {
+    "id": "mca_78",
+    "type": "mcq",
+    "section": "Lecture 6 • Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "question": "In a PivotTable, where are numeric fields placed to calculate sums or averages?",
+    "ar": "أين توضع الحقول الرقمية في PivotTable عند حساب المجموع أو المتوسط؟",
+    "options": [
+      "Columns",
+      "Values",
+      "Filters",
+      "Rows"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي استخدام الدوال المنطقية والنصية والزمنية وأدوات تلخيص البيانات.",
+    "why": "الإجابة الصحيحة: «Values». هذا الاختيار يطابق القاعدة المنطقية أو وظيفة الدالة أو مكان الحقل في أدوات تحليل البيانات.",
+    "kw": "مصطلح المراجعة: Values."
+  },
+  {
+    "id": "mca_79",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "What is the purpose of What-If Analysis?",
+    "ar": "ما الهدف من تحليل ماذا لو (What-If Analysis) في Excel؟",
+    "options": [
+      "Investigating how changes in input values affect calculated results",
+      "Creating database tables",
+      "Correcting spelling errors in worksheets",
+      "Protecting cells with passwords"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Investigating how changes in input values affect calculated results». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Investigating how changes in input values affect calculated results."
+  },
+  {
+    "id": "mca_80",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "Where are What-If Analysis tools accessed in Excel according to the lecture?",
+    "ar": "من أيّ مسار يمكن الوصول إلى أدوات What-If Analysis وفقًا للمقرر؟",
+    "options": [
+      "Data tab → Forecast group → What-If Analysis",
+      "Review tab → Proofing",
+      "Home tab → Font group",
+      "Insert tab → Illustrations"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Data tab → Forecast group → What-If Analysis». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Data tab → Forecast group → What-If Analysis."
+  },
+  {
+    "id": "mca_81",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "What does Scenario Manager allow users to do?",
+    "ar": "ما الذي تتيحه أداة Scenario Manager للمستخدم؟",
+    "options": [
+      "Find one input for a fixed target only",
+      "Validate a single cell's length",
+      "Create charts from text",
+      "Create, save and compare different sets of input values"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Create, save and compare different sets of input values». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Create, save and compare different sets of input values."
+  },
+  {
+    "id": "mca_82",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "In Scenario Manager, what are Changing Cells?",
+    "ar": "ما المقصود بخلايا التغيير (Changing Cells) في Scenario Manager؟",
+    "options": [
+      "Cells used only for comments",
+      "Formula cells that display final results",
+      "Input cells whose values differ between scenarios",
+      "Cells containing report titles"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Input cells whose values differ between scenarios». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Input cells whose values differ between scenarios."
+  },
+  {
+    "id": "mca_83",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "What are Result Cells in Scenario Manager?",
+    "ar": "ما المقصود بخلايا النتائج (Result Cells) في Scenario Manager؟",
+    "options": [
+      "Formula cells that calculate scenario outcomes",
+      "Blank cells outside the model",
+      "The cells used to store changing assumptions",
+      "Cells containing the scenario names only"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Formula cells that calculate scenario outcomes». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Formula cells that calculate scenario outcomes."
+  },
+  {
+    "id": "mca_84",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "What is the main purpose of Goal Seek?",
+    "ar": "ما الوظيفة الأساسية لأداة Goal Seek؟",
+    "options": [
+      "Summarizing thousands of rows",
+      "Looking up a value in a table",
+      "Finding the single input value needed to achieve a desired output",
+      "Comparing several complete scenarios"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Finding the single input value needed to achieve a desired output». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Finding the single input value needed to achieve a desired output."
+  },
+  {
+    "id": "mca_85",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "How many changing input cells does Goal Seek handle?",
+    "ar": "كم عدد خلايا الإدخال المتغيرة التي تتعامل معها Goal Seek في العملية الواحدة؟",
+    "options": [
+      "Exactly one",
+      "Any number",
+      "Two",
+      "Zero"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Exactly one». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Exactly one."
+  },
+  {
+    "id": "mca_86",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "In Goal Seek, what does the Set cell represent?",
+    "ar": "في Goal Seek، ماذا تمثل الخلية Set cell؟",
+    "options": [
+      "The target value itself",
+      "The input cell that will be changed",
+      "The worksheet name",
+      "The formula cell containing the target result"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «The formula cell containing the target result». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: The formula cell containing the target result."
+  },
+  {
+    "id": "mca_87",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "What does a One-Variable Data Table evaluate?",
+    "ar": "ما الذي يقيسه جدول البيانات أحادي المتغير (One-Variable Data Table)؟",
+    "options": [
+      "Different worksheets in a workbook",
+      "The effect of multiple values for one input variable",
+      "Different chart types",
+      "The effect of two variables only"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «The effect of multiple values for one input variable». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: The effect of multiple values for one input variable."
+  },
+  {
+    "id": "mca_88",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "What does a Two-Variable Data Table evaluate?",
+    "ar": "ما الذي يدرسه جدول البيانات ثنائي المتغير (Two-Variable Data Table)؟",
+    "options": [
+      "Only text values",
+      "Multiple workbooks simultaneously",
+      "One variable and no formula",
+      "Combinations of two input variables"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Combinations of two input variables». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Combinations of two input variables."
+  },
+  {
+    "id": "mca_89",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "In a vertical one-variable Data Table, which input cell is configured?",
+    "ar": "عند إعداد جدول بيانات أحادي المتغير باتجاه رأسي، أيّ خلية إدخال يتم تحديدها؟",
+    "options": [
+      "Column input cell",
+      "Neither input cell",
+      "Row input cell",
+      "Both input cells"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «Column input cell». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: Column input cell."
+  },
+  {
+    "id": "mca_90",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "Which function is described as a modern alternative to VLOOKUP and HLOOKUP?",
+    "ar": "ما الدالة الحديثة التي تُعد بديلًا أكثر مرونة عن VLOOKUP وHLOOKUP؟",
+    "options": [
+      "SUMIFS",
+      "XLOOKUP",
+      "DATEDIF",
+      "COUNTIF"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «XLOOKUP». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: XLOOKUP."
+  },
+  {
+    "id": "mca_91",
+    "type": "mcq",
+    "section": "Lecture 7 • Advanced Excel: What-If Analysis & XLOOKUP",
+    "question": "Which is an advantage of XLOOKUP over VLOOKUP?",
+    "ar": "ما الميزة التي تمنح XLOOKUP مرونة أكبر مقارنةً بـ VLOOKUP؟",
+    "options": [
+      "It requires a column index number",
+      "It cannot handle missing values",
+      "It uses approximate match by default",
+      "It can return values to the left or right of the lookup column"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي اختبار سيناريوهات المدخلات واختيار الأداة المناسبة للوصول إلى النتائج.",
+    "why": "الإجابة الصحيحة: «It can return values to the left or right of the lookup column». هذا الاختيار يحدد وظيفة الأداة في تغيير المدخلات أو اختبار السيناريوهات أو البحث عن قيمة تحقق نتيجة محددة.",
+    "kw": "مصطلح المراجعة: It can return values to the left or right of the lookup column."
+  },
+  {
+    "id": "mca_92",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What is the main purpose of an ERD?",
+    "ar": "ما الهدف الأساسي من مخطط الكيان والعلاقة (ERD)؟",
+    "options": [
+      "Creating spreadsheet charts",
+      "Visually modeling a database's entities, attributes and relationships",
+      "Formatting reports for printing",
+      "Writing executable SQL code"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «Visually modeling a database's entities, attributes and relationships». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: Visually modeling a database's entities, attributes and relationships."
+  },
+  {
+    "id": "mca_93",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "At which stages of database design is an ERD mainly used?",
+    "ar": "في أيّ مرحلتين من تصميم قاعدة البيانات يُستخدم ERD بصورة أساسية؟",
+    "options": [
+      "Software deployment only",
+      "Data entry only",
+      "Conceptual and logical design",
+      "Physical printing only"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «Conceptual and logical design». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: Conceptual and logical design."
+  },
+  {
+    "id": "mca_94",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "In Chen notation, which shape represents an entity?",
+    "ar": "في ترميز Chen، ما الشكل الهندسي الذي يمثل الكيان (Entity)؟",
+    "options": [
+      "Triangle",
+      "Diamond",
+      "Rectangle",
+      "Oval"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «Rectangle». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: Rectangle."
+  },
+  {
+    "id": "mca_95",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "In Chen notation, which shape represents an attribute?",
+    "ar": "في ترميز Chen، ما الشكل الذي يمثل الصفة (Attribute)؟",
+    "options": [
+      "Oval",
+      "Rectangle",
+      "Diamond",
+      "Hexagon"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «Oval». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: Oval."
+  },
+  {
+    "id": "mca_96",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "In Chen notation, which shape represents a relationship?",
+    "ar": "في ترميز Chen، ما الشكل الذي يمثل العلاقة (Relationship)؟",
+    "options": [
+      "Rectangle",
+      "Diamond",
+      "Oval",
+      "Circle with a line"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «Diamond». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: Diamond."
+  },
+  {
+    "id": "mca_97",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What is a strong entity?",
+    "ar": "ما المقصود بالكيان القوي (Strong Entity)؟",
+    "options": [
+      "An entity that has no attributes",
+      "An entity that exists independently and has its own primary key",
+      "An entity that depends on another entity for its identity",
+      "An entity that cannot be stored"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «An entity that exists independently and has its own primary key». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: An entity that exists independently and has its own primary key."
+  },
+  {
+    "id": "mca_98",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What characterizes a weak entity?",
+    "ar": "ما السمة التي تميز الكيان الضعيف (Weak Entity)؟",
+    "options": [
+      "It depends on an owner entity and lacks a sufficient key of its own",
+      "It always has a globally unique key",
+      "It cannot participate in relationships",
+      "It must have no attributes"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «It depends on an owner entity and lacks a sufficient key of its own». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: It depends on an owner entity and lacks a sufficient key of its own."
+  },
+  {
+    "id": "mca_99",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What is a derived attribute?",
+    "ar": "ما المقصود بالصفة المشتقة (Derived Attribute)؟",
+    "options": [
+      "An attribute used only as a foreign key",
+      "An attribute calculated from other stored data",
+      "An attribute that identifies an entity uniquely",
+      "An attribute that contains multiple values"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «An attribute calculated from other stored data». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: An attribute calculated from other stored data."
+  },
+  {
+    "id": "mca_100",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "Why are derived attributes often not stored?",
+    "ar": "لماذا يُفضّل غالبًا عدم تخزين الصفات المشتقة؟",
+    "options": [
+      "They are always primary keys",
+      "They cannot be calculated",
+      "They can become inconsistent or outdated when source data changes",
+      "They require a separate database"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «They can become inconsistent or outdated when source data changes». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: They can become inconsistent or outdated when source data changes."
+  },
+  {
+    "id": "mca_101",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What does cardinality describe?",
+    "ar": "ماذا يحدد مفهوم Cardinality في العلاقة بين الكيانات؟",
+    "options": [
+      "Whether participation is mandatory or optional",
+      "The number of attributes in a table",
+      "The data type of a primary key",
+      "The maximum number of entity instances that can participate in a relationship"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «The maximum number of entity instances that can participate in a relationship». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: The maximum number of entity instances that can participate in a relationship."
+  },
+  {
+    "id": "mca_102",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What does participation describe?",
+    "ar": "ما الذي يوضحه مفهوم Participation في العلاقة؟",
+    "options": [
+      "The physical size of a field",
+      "Whether participation in a relationship is mandatory or optional",
+      "The maximum number of linked records only",
+      "The number of tables in a database"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «Whether participation in a relationship is mandatory or optional». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: Whether participation in a relationship is mandatory or optional."
+  },
+  {
+    "id": "mca_103",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "How is a many-to-many relationship implemented in a relational database?",
+    "ar": "كيف تُمثّل علاقة متعدد إلى متعدد (Many-to-Many) في قاعدة بيانات علائقية؟",
+    "options": [
+      "By using a report instead of tables",
+      "By deleting both entities",
+      "By placing all attributes in one field",
+      "By introducing an associative entity or junction table"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «By introducing an associative entity or junction table». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: By introducing an associative entity or junction table."
+  },
+  {
+    "id": "mca_104",
+    "type": "mcq",
+    "section": "Lecture 8 • Entity-Relationship Diagrams (ERD)",
+    "question": "What is a recursive (unary) relationship?",
+    "ar": "ما المقصود بالعلاقة التكرارية أو الأحادية (Recursive/Unary Relationship)؟",
+    "options": [
+      "A relationship between exactly three entities",
+      "A relationship that always has M:N cardinality",
+      "A relationship in which instances of the same entity type relate to one another",
+      "A relationship with no attributes"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي تحويل متطلبات الواقع إلى كيانات وصفات وعلاقات واضحة قبل بناء الجداول.",
+    "why": "الإجابة الصحيحة: «A relationship in which instances of the same entity type relate to one another». هذا الاختيار يطابق تعريف عنصر ERD أو قاعدة نمذجة العلاقات والصفات.",
+    "kw": "مصطلح المراجعة: A relationship in which instances of the same entity type relate to one another."
+  },
+  {
+    "id": "mca_105",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What is a database?",
+    "ar": "ما التعريف الأدق لقاعدة البيانات (Database)؟",
+    "options": [
+      "A structured collection of logically related data",
+      "A program used only for drawing",
+      "A single spreadsheet cell",
+      "A presentation containing slides"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «A structured collection of logically related data». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: A structured collection of logically related data."
+  },
+  {
+    "id": "mca_106",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What is a record in a table?",
+    "ar": "ماذا يمثل السجل (Record) داخل الجدول؟",
+    "options": [
+      "A horizontal set of field values describing one instance",
+      "A relationship between two databases",
+      "A vertical category of data",
+      "A query design grid"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «A horizontal set of field values describing one instance». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: A horizontal set of field values describing one instance."
+  },
+  {
+    "id": "mca_107",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What is a field?",
+    "ar": "ماذا يمثل الحقل (Field) داخل الجدول؟",
+    "options": [
+      "A printed report",
+      "A complete horizontal record",
+      "A collection of tables",
+      "A column representing one property of records"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «A column representing one property of records». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: A column representing one property of records."
+  },
+  {
+    "id": "mca_108",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What is the role of a Primary Key?",
+    "ar": "ما الدور الأساسي للمفتاح الأساسي (Primary Key)؟",
+    "options": [
+      "Displaying records in a report",
+      "Uniquely identifying each record",
+      "Allowing duplicate values in every row",
+      "Storing long paragraphs only"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Uniquely identifying each record». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Uniquely identifying each record."
+  },
+  {
+    "id": "mca_109",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "Which statement about a Primary Key is correct?",
+    "ar": "أيّ خاصية تنطبق على قيم المفتاح الأساسي؟",
+    "options": [
+      "It must contain only text",
+      "It can contain duplicate values",
+      "It is always a foreign key",
+      "It does not accept duplicate or NULL values"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «It does not accept duplicate or NULL values». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: It does not accept duplicate or NULL values."
+  },
+  {
+    "id": "mca_110",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What does a Foreign Key do?",
+    "ar": "ما وظيفة المفتاح الأجنبي (Foreign Key)؟",
+    "options": [
+      "Uniquely identifies every database table",
+      "Replaces all queries",
+      "Stores values matching a parent table's Primary Key",
+      "Stores only calculated values"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Stores values matching a parent table's Primary Key». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Stores values matching a parent table's Primary Key."
+  },
+  {
+    "id": "mca_111",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What is the main purpose of database normalization?",
+    "ar": "ما الهدف الرئيسي من تطبيع قواعد البيانات (Normalization)؟",
+    "options": [
+      "Reducing redundancy and insertion, update and deletion anomalies",
+      "Removing all relationships",
+      "Increasing duplicate data",
+      "Combining every entity into one table"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Reducing redundancy and insertion, update and deletion anomalies». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Reducing redundancy and insertion, update and deletion anomalies."
+  },
+  {
+    "id": "mca_112",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "Which Access object stores raw data persistently?",
+    "ar": "أيّ كائن في Access يحتفظ بالبيانات الأصلية بصورة دائمة؟",
+    "options": [
+      "Tables",
+      "Forms",
+      "Reports",
+      "Macros"
+    ],
+    "correct": 0,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Tables». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Tables."
+  },
+  {
+    "id": "mca_113",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "Which Access object provides user-friendly screens for entering and editing records?",
+    "ar": "أيّ كائن في Access يوفر واجهة سهلة لإدخال السجلات وتعديلها؟",
+    "options": [
+      "Modules",
+      "Reports",
+      "Queries",
+      "Forms"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Forms». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Forms."
+  },
+  {
+    "id": "mca_114",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "Which Access view is used to define field names, data types and constraints?",
+    "ar": "أيّ وضع عرض في Access يُستخدم لتعريف أسماء الحقول وأنواع البيانات والقيود؟",
+    "options": [
+      "Datasheet View",
+      "Form View",
+      "Print Preview",
+      "Design View"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Design View». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Design View."
+  },
+  {
+    "id": "mca_115",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "Why should phone numbers and postal codes usually be stored as Short Text?",
+    "ar": "لماذا تُخزّن أرقام الهواتف والرموز البريدية عادةً كنوع Short Text؟",
+    "options": [
+      "They are always used in arithmetic",
+      "They cannot contain digits",
+      "They are date values",
+      "They are identifiers and may contain leading zeros or formatting characters"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «They are identifiers and may contain leading zeros or formatting characters». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: They are identifiers and may contain leading zeros or formatting characters."
+  },
+  {
+    "id": "mca_116",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "Which data type is suitable for monetary values requiring precision?",
+    "ar": "أيّ نوع بيانات في Access أنسب لتخزين القيم المالية بدقة؟",
+    "options": [
+      "Yes/No",
+      "Date/Time",
+      "Currency",
+      "Long Text"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Currency». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Currency."
+  },
+  {
+    "id": "mca_117",
+    "type": "mcq",
+    "section": "Lecture 9 • Microsoft Access: Database Architecture, Tables & Relationships",
+    "question": "What does Enforce Referential Integrity prevent?",
+    "ar": "ما الذي يمنع تفعيله عبر Enforce Referential Integrity في العلاقات؟",
+    "options": [
+      "All duplicate records in every table",
+      "Orphan child records with foreign keys that do not match a parent key",
+      "Users from opening forms",
+      "Tables from containing text fields"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي تنظيم البيانات في جداول مترابطة مع مفاتيح وأنواع بيانات صحيحة.",
+    "why": "الإجابة الصحيحة: «Orphan child records with foreign keys that do not match a parent key». هذا الاختيار يعبّر عن وظيفة مكوّن قاعدة البيانات أو القيد الذي يحافظ على صحة البيانات وترابطها.",
+    "kw": "مصطلح المراجعة: Orphan child records with foreign keys that do not match a parent key."
+  },
+  {
+    "id": "mca_118",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which Access query retrieves records without changing the underlying table data?",
+    "ar": "أيّ نوع من الاستعلامات يسترجع السجلات دون تعديل بيانات الجدول الأصلي؟",
+    "options": [
+      "Delete Query",
+      "Update Query",
+      "Select Query",
+      "Append Query"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Select Query». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Select Query."
+  },
+  {
+    "id": "mca_119",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "What does a Parameter Query do when it runs?",
+    "ar": "ماذا يفعل Parameter Query عند تشغيله؟",
+    "options": [
+      "Deletes records automatically",
+      "Creates a new table",
+      "Prints a report",
+      "Prompts the user to enter a value"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Prompts the user to enter a value». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Prompts the user to enter a value."
+  },
+  {
+    "id": "mca_120",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which SQL clause is associated with Totals (Aggregate) queries?",
+    "ar": "أيّ عبارة SQL ترتبط باستعلامات التجميع Totals/Aggregate؟",
+    "options": [
+      "ORDER BY",
+      "INSERT INTO",
+      "DROP TABLE",
+      "GROUP BY"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «GROUP BY». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: GROUP BY."
+  },
+  {
+    "id": "mca_121",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which query presents summarized data using row headings and column headings?",
+    "ar": "أيّ استعلام يعرض البيانات الملخصة باستخدام عناوين للصفوف والأعمدة؟",
+    "options": [
+      "Delete Query",
+      "Select Query",
+      "Crosstab Query",
+      "Parameter Query"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Crosstab Query». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Crosstab Query."
+  },
+  {
+    "id": "mca_122",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which wildcard matches any sequence of characters in Access criteria?",
+    "ar": "أيّ رمز Wildcard يطابق سلسلة من الأحرف مهما كان طولها؟",
+    "options": [
+      "#",
+      "%",
+      "?",
+      "*"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «*». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: *."
+  },
+  {
+    "id": "mca_123",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "In Access criteria, which wildcard represents exactly one character?",
+    "ar": "في معايير Access، أيّ رمز Wildcard يمثل حرفًا واحدًا فقط؟",
+    "options": [
+      "&",
+      "*",
+      "?",
+      "#"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «?». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: ?."
+  },
+  {
+    "id": "mca_124",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which criterion checks for records with missing values?",
+    "ar": "أيّ معيار يُستخدم للعثور على السجلات التي تحتوي على قيمة مفقودة؟",
+    "options": [
+      "In",
+      "Between",
+      "Is Not Null",
+      "Is Null"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Is Null». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Is Null."
+  },
+  {
+    "id": "mca_125",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "In a calculated QBE field, what does the expression LineTotal: [UnitPrice]*[Quantity] create?",
+    "ar": "ما الذي تنشئه العبارة LineTotal: [UnitPrice]*[Quantity] في حقل محسوب؟",
+    "options": [
+      "A primary key",
+      "A parameter prompt",
+      "A calculated field with the alias LineTotal",
+      "A new table named LineTotal"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «A calculated field with the alias LineTotal». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: A calculated field with the alias LineTotal."
+  },
+  {
+    "id": "mca_126",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which property links a bound form control to a table field?",
+    "ar": "أيّ خاصية تربط عنصر تحكم مرتبطًا في النموذج بحقل من الجدول؟",
+    "options": [
+      "Format",
+      "Record Selector",
+      "Control Source",
+      "Caption"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Control Source». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Control Source."
+  },
+  {
+    "id": "mca_127",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "In a Main Form/Subform design, what does the main form normally display?",
+    "ar": "في تصميم Main Form/Subform، ما البيانات التي يعرضها النموذج الرئيسي عادةً؟",
+    "options": [
+      "Only report totals",
+      "The child records only",
+      "All database tables",
+      "The parent record"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «The parent record». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: The parent record."
+  },
+  {
+    "id": "mca_128",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "Which report section repeats for every record in the report's Record Source?",
+    "ar": "أيّ قسم في التقرير يتكرر مع كل سجل ضمن مصدر بيانات التقرير؟",
+    "options": [
+      "Page Header",
+      "Report Header",
+      "Report Footer",
+      "Detail Section"
+    ],
+    "correct": 3,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Detail Section». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Detail Section."
+  },
+  {
+    "id": "mca_129",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "What happens when a macro is named AutoExec?",
+    "ar": "ماذا يحدث عند تسمية ماكرو Access باسم AutoExec؟",
+    "options": [
+      "It deletes temporary queries",
+      "It runs automatically when the database opens",
+      "It converts tables to forms",
+      "It runs only when a report is printed"
+    ],
+    "correct": 1,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «It runs automatically when the database opens». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: It runs automatically when the database opens."
+  },
+  {
+    "id": "mca_130",
+    "type": "mcq",
+    "section": "Lecture 10 • Microsoft Access: Queries, Forms, Reports & Automation",
+    "question": "In a split Access database, where are the tables stored?",
+    "ar": "في قاعدة بيانات Access المقسّمة (Split Database)، أين تُخزّن الجداول؟",
+    "options": [
+      "Report file",
+      "Navigation Form",
+      "Back-End",
+      "Front-End"
+    ],
+    "correct": 2,
+    "idea": "الفكرة المحورية هي استخراج البيانات وتحليلها وتقديمها باستخدام الاستعلامات والنماذج والتقارير.",
+    "why": "الإجابة الصحيحة: «Back-End». هذا الاختيار يحدد نوع الاستعلام أو الخاصية أو أداة Access التي تنفذ العملية المطلوبة.",
+    "kw": "مصطلح المراجعة: Back-End."
+  }
+],
+    studyChapters: [
+  {
+    "id": "mca_ch1",
+    "title": "Lecture 1: Course Orientation & Introduction to Office Applications",
+    "arTitle": "المحاضرة 1: مقدمة وتكامل تطبيقات Office",
+    "summary": "يركّز هذا الجزء على اختيار التطبيق المناسب لطبيعة المهمة، وفهم كيف تعمل تطبيقات Office معًا ضمن سير عمل متكامل. الفكرة ليست حفظ أسماء البرامج فقط، بل معرفة دور كل أداة ومتى نستخدمها.",
+    "sections": [
+      {
+        "heading": "اختيار التطبيق المناسب",
+        "en": "Course Orientation & Introduction to Office Applications",
+        "ar": "يُستخدم Word لإنتاج المستندات، وExcel لتنظيم البيانات وتحليلها، وAccess لإدارة قواعد البيانات العلائقية، وPowerPoint لتقديم المعلومات بصريًا. اختيار الأداة يعتمد على طبيعة البيانات والنتيجة المطلوبة."
+      },
+      {
+        "heading": "تكامل التطبيقات وOLE",
+        "en": "Course Orientation & Introduction to Office Applications",
+        "ar": "تكامل البرامج يعني تبادل البيانات أو ربطها بين تطبيقات مختلفة. في OLE يمكن تضمين كائن أو ربطه؛ وعند ربط مخطط Excel بـPowerPoint يمكن أن يعكس التغييرات التي تطرأ على بيانات المصدر."
+      },
+      {
+        "heading": "متى ننتقل من الجداول إلى قاعدة البيانات؟",
+        "en": "Course Orientation & Introduction to Office Applications",
+        "ar": "عندما تكبر البيانات أو تتشابك العلاقات وتصبح إدارتها في ورقة عمل مرهقة، تكون قاعدة البيانات العلائقية مثل Access أنسب لتنظيم السجلات والعلاقات."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Microsoft Word",
+        "def": "إعداد المستندات، التنسيق المنظم، وMail Merge."
+      },
+      {
+        "term": "Microsoft Excel",
+        "def": "جداول البيانات والتحليل والدوال والمخططات."
+      },
+      {
+        "term": "Microsoft Access",
+        "def": "إدارة البيانات العلائقية والاستعلامات."
+      },
+      {
+        "term": "Microsoft PowerPoint",
+        "def": "العروض التقديمية والتواصل البصري."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "التطبيق",
+          "الدور الأساسي"
+        ],
+        "rows": [
+          [
+            "Word",
+            "المستندات والتوثيق"
+          ],
+          [
+            "Excel",
+            "التحليل وجداول البيانات"
+          ],
+          [
+            "Access",
+            "قواعد البيانات المنظمة"
+          ],
+          [
+            "PowerPoint",
+            "التواصل البصري"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch2",
+    "title": "Lecture 2: Advanced Word Processing & Document Structuring",
+    "arTitle": "المحاضرة 2: معالجة النصوص وهيكلة المستندات",
+    "summary": "يتناول هذا الجزء بناء مستند Word ذي هيكل دلالي واضح. استخدام Styles يجعل العناوين قابلة للفهرسة والتنقل والتحديث، بينما الفواصل والحواشي والإحالات تضبط بنية المستند الطويل.",
+    "sections": [
+      {
+        "heading": "Styles والبنية الدلالية",
+        "en": "Advanced Word Processing & Document Structuring",
+        "ar": "Heading 1 وHeading 2 وHeading 3 لا تغيّر المظهر فقط؛ بل تحدد مستوى العنوان ومعناه داخل بنية المستند. لذلك يمكن إنشاء فهرس تلقائي والتنقل بين العناوين."
+      },
+      {
+        "heading": "Page Break مقابل Section Break",
+        "en": "Advanced Word Processing & Document Structuring",
+        "ar": "Page Break ينقل المحتوى إلى صفحة جديدة مع بقاء إعدادات المقطع نفسها. Section Break يبدأ مقطعًا يمكن أن تكون له إعدادات تخطيط مختلفة، مثل اتجاه الصفحة أو الهوامش."
+      },
+      {
+        "heading": "الفهرسة والإحالات والحواشي",
+        "en": "Advanced Word Processing & Document Structuring",
+        "ar": "Table of Contents يعتمد على أنماط العناوين ويمكن تحديث أرقام صفحاته. Footnotes تظهر أسفل الصفحة، أما Endnotes فتظهر في نهاية المستند أو المقطع. Cross-referencing ينشئ إحالات قابلة للتحديث."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Styles",
+        "def": "أنماط دلالية لتنظيم مستويات العناوين."
+      },
+      {
+        "term": "Page Break",
+        "def": "ينقل المحتوى لصفحة جديدة دون تغيير إعدادات المقطع."
+      },
+      {
+        "term": "Section Break",
+        "def": "يفصل مقاطع يمكن أن تختلف إعداداتها."
+      },
+      {
+        "term": "Cross-reference",
+        "def": "إحالة ديناميكية إلى شكل أو جدول أو عنوان."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "الأداة",
+          "الوظيفة"
+        ],
+        "rows": [
+          [
+            "Heading Styles",
+            "بناء مستويات العناوين"
+          ],
+          [
+            "Table of Contents",
+            "فهرس تلقائي قابل للتحديث"
+          ],
+          [
+            "Footnotes",
+            "حواشي أسفل الصفحة"
+          ],
+          [
+            "Endnotes",
+            "حواشي في نهاية المستند أو المقطع"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch3",
+    "title": "Lecture 3: Mail Merge, Forms, Security & Document Automation",
+    "arTitle": "المحاضرة 3: دمج المراسلات والنماذج والأمان والأتمتة",
+    "summary": "يركّز هذا الجزء على إنشاء مستندات مخصصة انطلاقًا من مصدر بيانات، وبناء نماذج إدخال منظمة، وحماية المستندات، وأتمتة المهام المتكررة مع مراعاة إمكانية الوصول.",
+    "sections": [
+      {
+        "heading": "آلية Mail Merge",
+        "en": "Mail Merge, Forms, Security & Document Automation",
+        "ar": "يتكون الدمج من Main Document يحوي النص الثابت وحقول الدمج، ومصدر بيانات مثل Excel. ندرج الحقول عبر Insert Merge Field ثم ننفذ Finish & Merge لإنتاج نسخ مخصصة."
+      },
+      {
+        "heading": "Content Controls والنماذج",
+        "en": "Mail Merge, Forms, Security & Document Automation",
+        "ar": "توجد عناصر التحكم عادة في Developer. Drop-Down List يفرض الاختيار من قيم محددة، وDate Picker يتيح اختيار تاريخ. هذه العناصر تقلل اختلاف تنسيقات الإدخال وتوجّه المستخدم."
+      },
+      {
+        "heading": "الأمان والأتمتة وإمكانية الوصول",
+        "en": "Mail Merge, Forms, Security & Document Automation",
+        "ar": "يمكن تشفير مستند Word من File ثم Info ثم Protect Document. Quick Parts يحفظ محتوى يعاد استخدامه، وMacro يسجل سلسلة إجراءات متكررة. Document structure tags تساعد التقنيات المساعدة على فهم بنية PDF."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Main Document",
+        "def": "النص الثابت وحقول الدمج."
+      },
+      {
+        "term": "Data Source",
+        "def": "بيانات المستلمين مثل جدول Excel."
+      },
+      {
+        "term": "Drop-Down List",
+        "def": "اختيار قيمة من خيارات محددة."
+      },
+      {
+        "term": "Macro",
+        "def": "أتمتة سلسلة إجراءات متكررة."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "العنصر",
+          "وظيفته"
+        ],
+        "rows": [
+          [
+            "Main Document",
+            "النص الثابت وحقول الدمج"
+          ],
+          [
+            "Data Source",
+            "بيانات المستلمين"
+          ],
+          [
+            "Insert Merge Field",
+            "إدراج حقل متغير"
+          ],
+          [
+            "Finish & Merge",
+            "إتمام عملية الدمج"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch4",
+    "title": "Lecture 4: Introduction to Microsoft Excel & Basic Formulas",
+    "arTitle": "المحاضرة 4: أساسيات Excel والصيغ",
+    "summary": "يعرّف هذا الجزء بيئة Excel ومكوناتها الأساسية، والتمييز بين المصنف وورقة العمل والخلية، ثم يوضح قواعد كتابة الصيغ وبعض الدوال الإحصائية البسيطة.",
+    "sections": [
+      {
+        "heading": "مكونات واجهة Excel",
+        "en": "Introduction to Microsoft Excel & Basic Formulas",
+        "ar": "Workbook هو ملف Excel الكامل، وWorksheet ورقة داخل المصنف، وCell تقاطع صف وعمود. Name Box يعرض عنوان الخلية، وFormula Bar يعرض محتواها أو صيغتها."
+      },
+      {
+        "heading": "الصيغ والعمليات",
+        "en": "Introduction to Microsoft Excel & Basic Formulas",
+        "ar": "تبدأ الصيغة بعلامة =، ويُستخدم * للضرب و/ للقسمة. مثال: إذا كانت A1=20 وB1=10 فإن =A1/B1 تساوي 2."
+      },
+      {
+        "heading": "الدوال الأساسية",
+        "en": "Introduction to Microsoft Excel & Basic Formulas",
+        "ar": "AVERAGE تحسب المتوسط الحسابي لقيم النطاق. COUNT تحصي الخلايا الرقمية فقط، بخلاف COUNTA التي تحصي الخلايا غير الفارغة."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Workbook",
+        "def": "ملف Excel الكامل."
+      },
+      {
+        "term": "Worksheet",
+        "def": "ورقة عمل داخل المصنف."
+      },
+      {
+        "term": "Name Box",
+        "def": "عنوان الخلية النشطة."
+      },
+      {
+        "term": "Formula Bar",
+        "def": "محتوى الخلية أو الصيغة المستخدمة."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "العنصر",
+          "المعنى"
+        ],
+        "rows": [
+          [
+            "Workbook",
+            "ملف Excel"
+          ],
+          [
+            "Worksheet",
+            "ورقة داخل الملف"
+          ],
+          [
+            "Cell",
+            "تقاطع صف وعمود"
+          ],
+          [
+            "Formula Bar",
+            "عرض وتحرير محتوى الخلية"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch5",
+    "title": "Lecture 5: Excel Intermediate Functions & Data Analysis",
+    "arTitle": "المحاضرة 5: دوال Excel وتحليل البيانات",
+    "summary": "يتناول المراجع النسبية والمطلقة، والدوال الشرطية، والفرز والتصفية، والتنسيق الشرطي، واختيار المخطط المناسب لعرض البيانات.",
+    "sections": [
+      {
+        "heading": "Relative وAbsolute References",
+        "en": "Excel Intermediate Functions & Data Analysis",
+        "ar": "المرجع النسبي مثل A2 يتغير عند نسخ الصيغة وفق موضعها الجديد. المرجع المطلق مثل $B$1 يثبت الصف والعمود باستخدام علامة الدولار."
+      },
+      {
+        "heading": "الدوال الشرطية والتجميع",
+        "en": "Excel Intermediate Functions & Data Analysis",
+        "ar": "IF تختار نتيجة عند تحقق الشرط وأخرى عند عدم تحققه. COUNTIF تحصي الخلايا المطابقة لمعيار، بينما SUMIF تجمع القيم المرتبطة بالمعيار؛ وsum_range هو نطاق القيم المراد جمعها."
+      },
+      {
+        "heading": "تنظيم البيانات وعرضها",
+        "en": "Excel Intermediate Functions & Data Analysis",
+        "ar": "Sorting يعيد ترتيب السجلات، لذلك يجب تحديد الأعمدة المرتبطة معًا حتى لا تنفصل بيانات السجل. Filtering يخفي مؤقتًا الصفوف غير المطابقة. Conditional Formatting يبرز القيم وفق شروط، وLine Chart مناسب للتغير عبر الزمن."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Relative Reference",
+        "def": "يتغير عند نسخ الصيغة."
+      },
+      {
+        "term": "Absolute Reference",
+        "def": "يثبت بعلامة $."
+      },
+      {
+        "term": "COUNTIF",
+        "def": "عد الخلايا المطابقة لشرط."
+      },
+      {
+        "term": "SUMIF",
+        "def": "جمع القيم التي تحقق شرطًا."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "الدالة/الأداة",
+          "الوظيفة"
+        ],
+        "rows": [
+          [
+            "IF",
+            "اختيار نتيجة بناءً على شرط"
+          ],
+          [
+            "COUNTIF",
+            "عد القيم المطابقة"
+          ],
+          [
+            "SUMIF",
+            "جمع القيم المطابقة"
+          ],
+          [
+            "Line Chart",
+            "عرض الاتجاه عبر الزمن"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch6",
+    "title": "Lecture 6: Advanced Excel: Logical, Text, Date & Pivot Tables",
+    "arTitle": "المحاضرة 6: الدوال المنطقية والنصوص والتاريخ والجداول المحورية",
+    "summary": "يجمع هذا الجزء أدوات المنطق والنصوص والتاريخ والتحقق من صحة البيانات، ثم ينتقل إلى PivotTables لتلخيص مجموعات البيانات وتحليلها تفاعليًا.",
+    "sections": [
+      {
+        "heading": "AND وOR",
+        "en": "Advanced Excel: Logical, Text, Date & Pivot Tables",
+        "ar": "AND لا تعيد TRUE إلا إذا تحققت جميع الشروط. OR تعيد TRUE إذا تحقق شرط واحد على الأقل. يمكن دمجهما مع IF لبناء قرار يعتمد على أكثر من معيار."
+      },
+      {
+        "heading": "دوال النص والتاريخ",
+        "en": "Advanced Excel: Logical, Text, Date & Pivot Tables",
+        "ar": "& يدمج النصوص، UPPER يحول الأحرف إلى كبيرة، PROPER يجعل بداية كل كلمة كبيرة، LEN يحسب عدد المحارف بما فيها المسافات، وTRIM يزيل المسافات الزائدة. TODAY يعيد التاريخ فقط، وNOW يعيد التاريخ والوقت."
+      },
+      {
+        "heading": "Data Validation وPivotTable",
+        "en": "Advanced Excel: Logical, Text, Date & Pivot Tables",
+        "ar": "Allow: List ينشئ قائمة اختيار منسدلة. PivotTable يلخص البيانات ويتيح تحليلها تفاعليًا؛ وتوضع الحقول الرقمية المطلوب جمعها أو حساب متوسطها في Values."
+      }
+    ],
+    "cards": [
+      {
+        "term": "AND",
+        "def": "جميع الشروط يجب أن تتحقق."
+      },
+      {
+        "term": "OR",
+        "def": "يكفي تحقق شرط واحد."
+      },
+      {
+        "term": "TODAY()",
+        "def": "التاريخ الحالي دون الوقت."
+      },
+      {
+        "term": "NOW()",
+        "def": "التاريخ والوقت الحاليان."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "الدالة",
+          "الوظيفة"
+        ],
+        "rows": [
+          [
+            "AND",
+            "كل الشروط صحيحة"
+          ],
+          [
+            "OR",
+            "شرط واحد صحيح على الأقل"
+          ],
+          [
+            "LEN",
+            "عدد المحارف"
+          ],
+          [
+            "TRIM",
+            "إزالة المسافات الزائدة"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch7",
+    "title": "Lecture 7: Advanced Excel: What-If Analysis & XLOOKUP",
+    "arTitle": "المحاضرة 7: تحليل ماذا لو ودالة XLOOKUP",
+    "summary": "يشرح أدوات What-If Analysis لدراسة أثر تغيير المدخلات على النتائج، ويميّز بين Scenario Manager وGoal Seek وجداول البيانات ذات المتغير الواحد أو المتغيرين، ثم يوضح مرونة XLOOKUP.",
+    "sections": [
+      {
+        "heading": "تحليل ماذا لو وسيناريوهات الإدخال",
+        "en": "Advanced Excel: What-If Analysis & XLOOKUP",
+        "ar": "What-If Analysis يختبر كيف تتغير النتائج عند تغيير المدخلات. Scenario Manager يحفظ ويقارن مجموعات مختلفة من Changing Cells ثم يعرض نتائجها في Result Cells."
+      },
+      {
+        "heading": "Goal Seek وجداول البيانات",
+        "en": "Advanced Excel: What-If Analysis & XLOOKUP",
+        "ar": "Goal Seek يبحث عن قيمة إدخال واحدة تحقق نتيجة مستهدفة في Set cell. One-Variable Data Table يقارن عدة قيم لمتغير واحد، أما Two-Variable Data Table فيختبر توليفات متغيرين."
+      },
+      {
+        "heading": "XLOOKUP",
+        "en": "Advanced Excel: What-If Analysis & XLOOKUP",
+        "ar": "تبحث XLOOKUP عن قيمة في نطاق وتعيد القيمة المقابلة من نطاق آخر. ومن مزاياها أنها تستطيع إرجاع نتائج تقع إلى يسار عمود البحث أو يمينه، دون الاعتماد على رقم عمود ثابت."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Scenario Manager",
+        "def": "حفظ ومقارنة سيناريوهات متعددة."
+      },
+      {
+        "term": "Goal Seek",
+        "def": "إيجاد مدخل واحد لنتيجة مستهدفة."
+      },
+      {
+        "term": "Data Table",
+        "def": "اختبار أثر قيم متغير أو متغيرين."
+      },
+      {
+        "term": "XLOOKUP",
+        "def": "بحث مرن يعيد القيم من اليمين أو اليسار."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "الأداة",
+          "عدد المتغيرات/المهمة"
+        ],
+        "rows": [
+          [
+            "Goal Seek",
+            "مدخل واحد للوصول لنتيجة"
+          ],
+          [
+            "One-Variable Data Table",
+            "متغير واحد بقيم متعددة"
+          ],
+          [
+            "Two-Variable Data Table",
+            "متغيران"
+          ],
+          [
+            "XLOOKUP",
+            "بحث وإرجاع مرن"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch8",
+    "title": "Lecture 8: Entity-Relationship Diagrams (ERD)",
+    "arTitle": "المحاضرة 8: مخططات الكيان والعلاقة ERD",
+    "summary": "يركّز على نمذجة البيانات قبل بناء الجداول: تحديد الكيانات والصفات والعلاقات، وفهم رموز Chen، والتمييز بين الكيان القوي والضعيف والصفات المشتقة ومفاهيم Cardinality وParticipation.",
+    "sections": [
+      {
+        "heading": "ERD ومراحل التصميم",
+        "en": "Entity-Relationship Diagrams (ERD)",
+        "ar": "ERD تمثيل بصري للكيانات والصفات والعلاقات، ويُستخدم في التصميم المفاهيمي والمنطقي قبل تحويل النموذج إلى جداول."
+      },
+      {
+        "heading": "Chen Notation والكيانات",
+        "en": "Entity-Relationship Diagrams (ERD)",
+        "ar": "في ترميز Chen: المستطيل للكيان، والبيضاوي للصفة، والمعين للعلاقة. الكيان القوي مستقل وله مفتاح، أما الضعيف فيعتمد على كيان مالك ولا يملك مفتاحًا كافيًا بمفرده."
+      },
+      {
+        "heading": "الصفات وقيود العلاقات",
+        "en": "Entity-Relationship Diagrams (ERD)",
+        "ar": "Derived Attribute تُحسب من بيانات أخرى وقد لا تُخزّن لتجنب عدم الاتساق. Cardinality تحدد الحد الأقصى لعدد المشاركين، وParticipation تحدد إلزامية المشاركة. Many-to-Many تنفذ بجدول وسيط، والعلاقة Recursive تربط سجلات من الكيان نفسه."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Entity",
+        "def": "كيان نمثل عنه بيانات."
+      },
+      {
+        "term": "Attribute",
+        "def": "خاصية تصف الكيان."
+      },
+      {
+        "term": "Cardinality",
+        "def": "الحد الأقصى لعدد المشاركين."
+      },
+      {
+        "term": "Participation",
+        "def": "إلزامية أو اختيارية المشاركة."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "المكوّن",
+          "رمز Chen"
+        ],
+        "rows": [
+          [
+            "Entity",
+            "Rectangle"
+          ],
+          [
+            "Attribute",
+            "Oval"
+          ],
+          [
+            "Relationship",
+            "Diamond"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch9",
+    "title": "Lecture 9: Microsoft Access: Database Architecture, Tables & Relationships",
+    "arTitle": "المحاضرة 9: معمارية قواعد البيانات والجداول والعلاقات",
+    "summary": "يتناول بنية قواعد البيانات العلائقية داخل Access، ووظائف السجلات والحقول والمفاتيح، وأهمية التطبيع، ودور Tables وForms وDesign View وأنواع البيانات والتكامل المرجعي.",
+    "sections": [
+      {
+        "heading": "Record وField والمفاتيح",
+        "en": "Microsoft Access: Database Architecture, Tables & Relationships",
+        "ar": "Record صف يمثل حالة واحدة، وField عمود يمثل خاصية. Primary Key يميز كل سجل ولا يقبل التكرار أو NULL. Foreign Key يحمل قيمة تشير إلى المفتاح الأساسي في الجدول الأب."
+      },
+      {
+        "heading": "Normalization وكائنات Access",
+        "en": "Microsoft Access: Database Architecture, Tables & Relationships",
+        "ar": "التطبيع يقلل تكرار البيانات ومشكلات الإدخال والتعديل والحذف. Tables تخزن البيانات، وForms تسهّل إدخالها وتحريرها، وDesign View يحدد أسماء الحقول وأنواعها وقيودها."
+      },
+      {
+        "heading": "اختيار أنواع البيانات والتكامل المرجعي",
+        "en": "Microsoft Access: Database Architecture, Tables & Relationships",
+        "ar": "تُخزن أرقام الهواتف والرموز البريدية كـShort Text لأنها معرّفات وقد تبدأ بصفر أو تحتوي تنسيقًا. Currency مناسب للقيم المالية. Enforce Referential Integrity يمنع السجلات التابعة اليتيمة."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Primary Key",
+        "def": "معرّف فريد لكل سجل."
+      },
+      {
+        "term": "Foreign Key",
+        "def": "مرجع إلى مفتاح أساسي في جدول آخر."
+      },
+      {
+        "term": "Normalization",
+        "def": "تقليل التكرار وشذوذات البيانات."
+      },
+      {
+        "term": "Referential Integrity",
+        "def": "ضمان اتساق الروابط بين السجلات."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "المفهوم",
+          "الوظيفة"
+        ],
+        "rows": [
+          [
+            "Primary Key",
+            "تمييز السجل بشكل فريد"
+          ],
+          [
+            "Foreign Key",
+            "ربط الجدول بالجدول الأب"
+          ],
+          [
+            "Tables",
+            "تخزين البيانات"
+          ],
+          [
+            "Forms",
+            "إدخال وتحرير السجلات"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mca_ch10",
+    "title": "Lecture 10: Microsoft Access: Queries, Forms, Reports & Automation",
+    "arTitle": "المحاضرة 10: استعلامات Access والنماذج والتقارير والأتمتة",
+    "summary": "يركّز على استرجاع البيانات وتجميعها باستخدام الاستعلامات، وبناء الحقول المحسوبة والنماذج والتقارير، ثم أتمتة فتح قاعدة البيانات وفهم تقسيمها إلى Front-End وBack-End.",
+    "sections": [
+      {
+        "heading": "أنواع الاستعلامات",
+        "en": "Microsoft Access: Queries, Forms, Reports & Automation",
+        "ar": "Select Query يسترجع البيانات دون تعديل الجدول. Parameter Query يطلب قيمة من المستخدم. Totals/Aggregate يعتمد على GROUP BY، وCrosstab يعرض ملخصًا في صفوف وأعمدة."
+      },
+      {
+        "heading": "معايير البحث والحقول المحسوبة",
+        "en": "Microsoft Access: Queries, Forms, Reports & Automation",
+        "ar": "في Access، * يطابق سلسلة أحرف و? يطابق حرفًا واحدًا، وIs Null يبحث عن القيم المفقودة. التعبير LineTotal: [UnitPrice]*[Quantity] ينشئ حقلًا محسوبًا باسم LineTotal."
+      },
+      {
+        "heading": "النماذج والتقارير والأتمتة",
+        "en": "Microsoft Access: Queries, Forms, Reports & Automation",
+        "ar": "Control Source يربط عنصر التحكم بحقل. Main Form يعرض السجل الأب بينما Subform يعرض السجلات المرتبطة. Detail Section يتكرر لكل سجل. AutoExec يعمل عند فتح القاعدة، والجداول تحفظ في Back-End عند تقسيم القاعدة."
+      }
+    ],
+    "cards": [
+      {
+        "term": "Select Query",
+        "def": "استرجاع السجلات دون تعديلها."
+      },
+      {
+        "term": "Parameter Query",
+        "def": "طلب قيمة من المستخدم عند التشغيل."
+      },
+      {
+        "term": "Crosstab Query",
+        "def": "تلخيص البيانات في صفوف وأعمدة."
+      },
+      {
+        "term": "AutoExec",
+        "def": "ماكرو يبدأ تلقائيًا عند فتح قاعدة البيانات."
+      }
+    ],
+    "tables": [
+      {
+        "title": "مراجعة المفاهيم الأساسية",
+        "headers": [
+          "الاستعلام/الأداة",
+          "الوظيفة"
+        ],
+        "rows": [
+          [
+            "Select Query",
+            "استرجاع البيانات"
+          ],
+          [
+            "Parameter Query",
+            "طلب قيمة من المستخدم"
+          ],
+          [
+            "GROUP BY",
+            "تجميع السجلات"
+          ],
+          [
+            "Crosstab Query",
+            "ملخص صفوف وأعمدة"
+          ]
+        ]
+      }
+    ]
+  }
+]
   },
   /* ----------------------------------------------------------
      8) MODELING & SIMULATION — AI ONLY
