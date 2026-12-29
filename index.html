@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Language II | Master Quiz Platform v2</title>
+<style>
+:root{
+  --bg:#060f1c; --panel:#0e1c2f; --panel2:#13253e; --line:#243c59;
+  --text:#eef4fc; --muted:#95acc7; --cyan:#4de2d0; --blue:#6ea8ff;
+  --gold:#ffd166; --red:#ff6b81; --red-bg:#381420;
+  --green:#5ce19c; --green-bg:#0f3324;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:radial-gradient(ellipse at top,#143050 0,#060f1c 60%);
+  color:var(--text); min-height:100vh; padding:18px; line-height:1.65;
+}
+.wrap{max-width:1020px;margin:auto}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#133654,#15233d 60%,#2c214d);
+  border:1px solid #305275; border-radius:22px; padding:26px;
+  box-shadow:0 18px 50px #0006; position:relative; overflow:hidden; margin-bottom:18px;
+}
+.hero::after{
+  content:"C++"; position:absolute; left:24px; top:10px;
+  font:bold 72px Consolas,monospace; color:#ffffff0f; direction:ltr; pointer-events:none;
+}
+.kicker{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:1.2px;direction:ltr;display:inline-block}
+.hero h1{font-size:clamp(22px,4vw,34px);margin:8px 0;font-weight:800}
+.hero p{color:#c0d3e8;font-size:14px;max-width:760px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{background:#ffffff12;border:1px solid #ffffff22;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600}
+
+/* MENU VIEW */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.menu-card{
+  background:linear-gradient(180deg,#12243b,#0c192a);
+  border:1px solid var(--line); border-radius:18px; padding:20px;
+  cursor:pointer; transition:.22s; text-align:right; display:flex; flex-direction:column; justify-content:space-between;
+}
+.menu-card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 28px #0005}
+.menu-card .badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:bold;
+  background:#183a54;color:var(--cyan);margin-bottom:10px;width:fit-content;
+}
+.menu-card h3{font-size:17px;margin-bottom:6px;color:#fff}
+.menu-card p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.menu-card .count{font-size:13px;font-weight:bold;color:var(--gold)}
+
+.menu-filters{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;
+}
+.menu-filters label{font-size:13px;color:var(--muted);font-weight:bold}
+select,button{
+  font:inherit;border-radius:11px;border:1px solid var(--line);
+  background:#12243a;color:var(--text);padding:9px 14px;cursor:pointer;transition:.18s;
+}
+select:hover,button:hover{border-color:var(--cyan)}
+button.primary{background:linear-gradient(120deg,#15a398,#2f76d2);border:0;font-weight:bold;color:#fff}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+/* QUIZ HEADER & STATUS GRID */
+.quiz-topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px;
+}
+.score-pills{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.sp{padding:5px 11px;border-radius:999px;font-weight:bold;border:1px solid var(--line);background:#0a1524}
+.sp.ok{color:var(--green);border-color:#266b4c;background:#0e2a1e}
+.sp.bad{color:var(--red);border-color:#78283a;background:#2f121b}
+.sp.left{color:var(--blue)}
+
+.navigator-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px;
+}
+.nav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;flex-wrap:wrap;gap:8px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.dot.un{background:#1a2e47;border:1px solid #355275}
+.dot.ok{background:var(--green)}
+.dot.bad{background:var(--red)}
+.dot.cur{border:2px solid var(--cyan);background:#123c50}
+
+.qgrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;
+  max-height:175px;overflow-y:auto;padding-left:4px;
+}
+.qnum{
+  height:34px;border-radius:8px;border:1px solid #2b4564;background:#0c1929;
+  color:var(--muted);font-size:12px;font-weight:bold;padding:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.qnum.answered-correct{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.qnum.answered-wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.qnum.current{outline:2px solid var(--cyan);outline-offset:1px;color:#fff;font-weight:800}
+
+/* QUESTION CARD */
+.qcard{
+  background:linear-gradient(180deg,#12243b,#0d1a2c);
+  border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 35px #0004;
+}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qcounter{font-size:13px;font-weight:bold;color:var(--cyan)}
+.tag{font-size:11px;padding:5px 11px;border-radius:999px;background:#193b54;color:var(--cyan);font-weight:bold;direction:ltr}
+
+.q-en{
+  direction:ltr;text-align:left;font-size:18px;font-weight:700;color:#fff;
+  line-height:1.6;margin-bottom:10px;
+}
+.q-ar{
+  background:#0a1728;border-right:3px solid var(--cyan);border-radius:8px;
+  padding:10px 14px;font-size:15px;color:#d6e7fa;margin-bottom:14px;font-weight:600;
+}
+
+.code-block{
+  direction:ltr;text-align:left;background:#040a12;border:1px solid #243952;
+  border-radius:12px;padding:15px;color:#a8f7d3;font:14px/1.65 Consolas,Monaco,monospace;
+  white-space:pre-wrap;overflow-x:auto;margin:12px 0 16px;
+}
+
+/* OPTIONS */
+.options{display:grid;gap:10px;margin-top:10px}
+.opt-btn{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;direction:ltr;
+  background:#0a1829;border:1.5px solid #284260;border-radius:12px;padding:13px 15px;
+  color:var(--text);font-size:15px;line-height:1.55;transition:.16s;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--cyan);background:#10253d}
+.opt-letter{
+  min-width:28px;height:28px;border-radius:7px;background:#18304d;color:var(--cyan);
+  display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px;
+}
+.opt-text{white-space:pre-wrap;font-family:inherit;flex:1}
+.opt-btn.is-output .opt-text{font-family:Consolas,monospace;font-size:14px}
+
+.opt-btn.correct{border-color:var(--green)!important;background:var(--green-bg)!important;color:#fff}
+.opt-btn.correct .opt-letter{background:var(--green);color:#041a0f}
+.opt-btn.wrong{border-color:var(--red)!important;background:var(--red-bg)!important;color:#fff}
+.opt-btn.wrong .opt-letter{background:var(--red);color:#2b050d}
+.opt-btn.disabled-dim{opacity:.65}
+
+/* EXPLANATION BOX */
+.explain-box{
+  margin-top:18px;border-radius:14px;padding:16px 18px;display:none;animation:fadeIn .22s ease;
+}
+.explain-box.open{display:block}
+.explain-box.good{background:#0c291e;border:1px solid #2c8a62}
+.explain-box.bad{background:#2d121c;border:1px solid #9c3851}
+.explain-title{font-size:16px;font-weight:800;margin-bottom:8px}
+.explain-box.good .explain-title{color:var(--green)}
+.explain-box.bad .explain-title{color:var(--red)}
+.explain-body{font-size:14.5px;line-height:1.85;color:#e6f0fb}
+.explain-body strong{color:#fff}
+.explain-sub{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1c;font-size:13.5px;color:#cfe2f5}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* SMART TRACE BOX */
+.tracebox{display:none;margin-top:14px;padding:16px;background:#081625;border:1px solid #2a6a85;border-radius:16px;animation:fadeIn .22s ease}
+.tracebox.open{display:block}
+.trace-overview{
+  background:linear-gradient(90deg,#12354f,#0e2438);
+  border-right:4px solid var(--gold);border-radius:10px;padding:11px 14px;margin-bottom:12px;
+  font-size:13.5px;color:#f3e5b8;line-height:1.75;
+}
+.trace-overview b{color:var(--gold)}
+.tracecode{
+  direction:ltr;text-align:left;background:#030911;border:1px solid #21374f;
+  border-radius:10px;padding:10px 6px;font:13.5px/1.85 Consolas,monospace;overflow-x:auto;
+}
+.trace-line{display:flex;gap:12px;padding:2px 10px;border-left:3px solid transparent;white-space:pre;border-radius:4px}
+.trace-ln{color:#4d6b8a;user-select:none;min-width:22px;text-align:right}
+.trace-line.active{background:#154a5c;border-left-color:var(--cyan);color:#fff;font-weight:bold}
+.trace-line.active .trace-ln{color:var(--cyan)}
+.trace-line.auto-header{opacity:.82}
+
+.trace-panels{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:720px){.trace-panels{grid-template-columns:1fr}}
+.trace-explain{
+  background:#10293e;border:1px solid #2b5878;border-radius:10px;padding:12px 14px;
+  font-size:14px;line-height:1.85;color:#e6f2ff;
+}
+.trace-explain .role-tag{
+  display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:bold;
+  background:#194b63;color:var(--cyan);margin-bottom:6px;
+}
+.trace-console{
+  background:#040a10;border:1px solid #284b3e;border-radius:10px;padding:10px 12px;
+  direction:ltr;text-align:left;font:13px/1.6 Consolas,monospace;color:#7ef5b5;
+}
+.trace-console-title{font-family:"Segoe UI",Tahoma,sans-serif;direction:rtl;text-align:right;font-size:11px;color:#8bbca3;margin-bottom:4px;font-weight:bold}
+.trace-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* NAVIGATION FOOTER */
+.nav-footer{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;
+}
+.nav-group{display:flex;gap:8px;flex-wrap:wrap}
+
+/* RESULT SCREEN */
+.result-card{
+  background:linear-gradient(180deg,#12243b,#0d1a2c);
+  border:1px solid var(--line);border-radius:22px;padding:34px 24px;text-align:center;
+}
+.result-score{
+  font-size:clamp(42px,8vw,64px);font-weight:900;color:var(--cyan);margin:10px 0;direction:ltr;
+}
+.result-stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0 26px}
+.rstat{background:#0a1728;border:1px solid var(--line);border-radius:14px;padding:14px 22px;min-width:120px}
+.rstat b{display:block;font-size:22px;margin-bottom:2px}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+.hidden{display:none!important}
+.empty-msg{
+  background:#12243a;border:1px dashed #3a5a7e;border-radius:16px;padding:28px;text-align:center;color:var(--muted);margin-top:14px
+}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0 8px}
+
+@media(max-width:640px){
+  body{padding:10px}
+  .hero{padding:18px}
+  .qcard{padding:16px}
+  .q-en{font-size:16px}
+  .opt-btn{padding:11px 12px;font-size:14px}
+}
+
+/* ==================== STUDY GUIDE v2 (BILINGUAL CARDS & CHALLENGES) ==================== */
+.study-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px;
+}
+.chapter-card{
+  background:linear-gradient(145deg,#132742,#0b1728);
+  border:1px solid #243f61;border-radius:18px;padding:20px;cursor:pointer;transition:.25s;
+}
+.chapter-card:hover{
+  border-color:#38bdf8;transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.45);
+}
+.chapter-card .ch-num{
+  display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:bold;
+  background:rgba(56,189,248,.14);color:#38bdf8;margin-bottom:10px;direction:ltr;letter-spacing:.5px;
+}
+.chapter-card h3{font-size:16.5px;color:#fff;margin-bottom:6px;direction:ltr;text-align:right;line-height:1.4}
+.chapter-card p{font-size:13px;color:#94a3b8;line-height:1.6}
+
+.study-article{
+  background:#0a1524;border:1px solid #1e3552;border-radius:22px;padding:26px;margin-top:16px;
+}
+.study-header-banner{
+  background:linear-gradient(135deg,#0f2b46,#113a4d);border:1px solid #1e4b6b;
+  border-radius:16px;padding:20px 24px;margin-bottom:24px;
+}
+.study-header-banner .tag{
+  display:inline-block;background:#38bdf8;color:#06121f;font-weight:800;
+  font-size:11.5px;padding:3px 10px;border-radius:6px;direction:ltr;margin-bottom:8px;
+}
+.study-header-banner h2{
+  color:#ffffff;font-size:23px;direction:ltr;text-align:left;margin:0;line-height:1.3;
+}
+.study-header-banner .sub-ar{
+  color:#cbd5e1;font-size:14.5px;margin-top:8px;
+}
+
+.sec-title{
+  display:flex;align-items:center;gap:10px;margin:30px 0 14px;
+  padding-bottom:8px;border-bottom:2px solid #1e3a5f;
+}
+.sec-title .sec-badge{
+  background:rgba(250,204,21,.15);color:#facc15;border:1px solid rgba(250,204,21,.35);
+  padding:2px 10px;border-radius:8px;font-size:12px;font-weight:bold;direction:ltr;
+}
+.sec-title h3{color:#f8fafc;font-size:18px;margin:0}
+
+.bi-block{
+  background:#0e1d31;border:1px solid #1e3552;border-radius:16px;
+  overflow:hidden;margin-bottom:18px;box-shadow:0 4px 16px rgba(0,0,0,.22);
+}
+.en-box{
+  direction:ltr;text-align:left;padding:16px 20px;
+  background:#0b192b;border-left:4px solid #38bdf8;
+  color:#e2e8f0;font-family:'Segoe UI',Tahoma,sans-serif;font-size:14.5px;line-height:1.75;
+}
+.en-box .box-label{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1px;
+  color:#38bdf8;text-transform:uppercase;margin-bottom:6px;
+}
+.en-box ul{margin:6px 0 0 18px;padding:0}
+.en-box li{margin-bottom:4px}
+
+.ar-box{
+  direction:rtl;text-align:right;padding:15px 20px;
+  background:#11233a;border-right:4px solid #facc15;border-top:1px solid #1e3552;
+  color:#f1f5f9;font-size:14.5px;line-height:1.85;
+}
+.ar-box .box-label{
+  display:inline-block;font-size:11px;font-weight:bold;
+  color:#facc15;margin-bottom:6px;
+}
+.ar-box ul{margin:6px 20px 0 0;padding:0}
+.ar-box li{margin-bottom:5px}
+
+.code-card{
+  direction:ltr;text-align:left;margin:14px 0 18px;
+  background:#060e18;border:1px solid #223b59;border-radius:14px;overflow:hidden;
+}
+.code-card .code-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 14px;background:#102238;border-bottom:1px solid #1e3552;
+  font-size:11.5px;color:#7dd3fc;font-family:Consolas,monospace;font-weight:bold;
+}
+.code-card pre{
+  margin:0;padding:14px 18px;overflow-x:auto;
+  font-family:Consolas,'Courier New',monospace;font-size:13.2px;line-height:1.65;color:#dbeafe;
+}
+.code-out{
+  padding:10px 18px;background:#091722;border-top:1px dashed #284b63;
+  font-family:Consolas,monospace;font-size:12.5px;color:#6ee7b7;
+}
+.code-out::before{content:"OUTPUT ▶ ";color:#34d399;font-weight:bold}
+
+.study-table-wrap{overflow-x:auto;margin:16px 0}
+.study-table{
+  width:100%;border-collapse:collapse;font-size:13.5px;background:#0b1829;border-radius:12px;overflow:hidden;
+}
+.study-table th,.study-table td{
+  border:1px solid #203a59;padding:11px 13px;text-align:right;vertical-align:top;line-height:1.6;
+}
+.study-table th{background:#163252;color:#38bdf8;font-weight:bold}
+.study-table td.ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;color:#e0f2fe}
+
+.challenge-box{
+  background:linear-gradient(135deg,#18193b,#10253f);
+  border:1px solid #4c4f9c;border-radius:16px;padding:18px 20px;margin:22px 0;
+}
+.challenge-box .ch-badge{
+  display:inline-block;background:#a78bfa;color:#0f1024;font-weight:800;
+  font-size:11.5px;padding:3px 10px;border-radius:999px;margin-bottom:8px;
+}
+.challenge-box .ch-q{color:#f8fafc;font-size:15px;font-weight:bold;margin-bottom:12px;line-height:1.6}
+.ch-opts{display:grid;gap:8px}
+.ch-opt{
+  background:#0f1e36;border:1px solid #304b75;color:#e2e8f0;padding:10px 14px;
+  border-radius:10px;text-align:right;cursor:pointer;font-size:13.8px;transition:.2s;
+}
+.ch-opt:hover{border-color:#a78bfa;background:#1a2b4d}
+.ch-opt.right{border-color:#34d399;background:rgba(16,185,129,.18);color:#d1fae5}
+.ch-opt.wrong{border-color:#f87171;background:rgba(239,68,68,.18);color:#fee2e2}
+.ch-feedback{
+  margin-top:10px;font-size:13.5px;padding:10px 12px;border-radius:10px;
+  background:#0a1626;color:#cbd5e1;display:none;border-right:3px solid #a78bfa;
+}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">INTERACTIVE STUDY PLATFORM • C++ / OOP</div>
+    <h1>منصة اختبار Programming Language II</h1>
+    <p>منصة تفاعلية باللغة الإنجليزية والترجمة التقنية العربية وفق المصطلحات البرمجية، مع تصحيح فوري، وشرح تفصيلي علمي لكل سؤال، ومتتبّع كود ذكي (Smart Code Tracer) يشرح وظيفة كل كلاس ودالة وكائن ومُخرج في سياق الكود.</p>
+    <div class="stats">
+      <span class="pill" id="statTotal">إجمالي الأسئلة: —</span>
+      <span class="pill" id="statMcq">اختيار من متعدد (MCQ): —</span>
+      <span class="pill" id="statTf">صح أو خطأ (T/F): —</span>
+      <span class="pill" id="statOut">تتبع ناتج الكود (Output): —</span>
+    </div>
+  </header>
+
+  <!-- MAIN MENU -->
+  <section id="menuView">
+    <div class="menu-filters">
+      <label for="lectureFilter">تصفية حسب المحاضرة:</label>
+      <select id="lectureFilter">
+        <option value="all">جميع المحاضرات والأقسام (L1–L9, Midterm, Oral Quiz)</option>
+      </select>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="startQuiz('mcq')">
+        <div>
+          <span class="badge">MCQ ONLY</span>
+          <h3>أسئلة الاختيار من متعدد</h3>
+          <p>قسم مستقل لأسئلة الفهم النظري ومفاهيم البرمجة كائنية التوجه في لغة C++ (شامل Midterm وOral Quiz).</p>
+        </div>
+        <div class="count" id="menuMcqCount">— سؤال</div>
+      </div>
+
+      <div class="menu-card" onclick="startQuiz('tf')">
+        <div>
+          <span class="badge">TRUE / FALSE</span>
+          <h3>أسئلة الصواب والخطأ</h3>
+          <p>قسم مستقل لأسئلة صح أو خطأ (True / False) موزعة على المحاضرات.</p>
+        </div>
+        <div class="count" id="menuTfCount">— سؤال</div>
+      </div>
+
+      <div class="menu-card" onclick="startQuiz('output')">
+        <div>
+          <span class="badge">CODE OUTPUT</span>
+          <h3>تتبع الكود وتحديد الناتج</h3>
+          <p>4 اختيارات منطقية مدروسة لكل سؤال، مع متتبّع كود ذكي يشرح الكود بالكامل سطرًا بسطر.</p>
+        </div>
+        <div class="count" id="menuOutCount">— سؤال</div>
+      </div>
+
+      <div class="menu-card" onclick="startQuiz('all')">
+        <div>
+          <span class="badge">ALL QUESTIONS</span>
+          <h3>الاختبار الشامل</h3>
+          <p>تشغيل جميع الأسئلة في الاختبار الكامل (MCQ + T/F + ناتج الكود).</p>
+        </div>
+        <div class="count" id="menuAllCount">— سؤال</div>
+      </div>
+
+      <div class="menu-card" onclick="openStudyMenu()">
+  <div>
+    <span class="badge">STUDY GUIDE</span>
+    <h3>قسم الشرح الكامل</h3>
+    <p>شرح تفصيلي لجميع شباتر المنهج بالنص الإنجليزي الأصلي + الترجمة البرمجية الدقيقة + الأكواد والتحديات.</p>
+  </div>
+  <div class="count" id="menuStudyCount">2 شباتر متاحة حاليًا</div>
+</div>
+
+    </div>
+    <div id="menuNotice"></div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-topbar">
+      <button onclick="goHome()">← العودة للقائمة الرئيسية</button>
+      <div class="score-pills">
+        <span class="sp ok" id="scoreOk">✓ صحيح: 0</span>
+        <span class="sp bad" id="scoreBad">✗ خطأ: 0</span>
+        <span class="sp left" id="scoreLeft">متبقي: 0</span>
+      </div>
+      <button onclick="finishQuiz()" class="primary">إنهاء وعرض النتيجة</button>
+    </div>
+
+    <div class="navigator-panel">
+      <div class="nav-head">
+        <b id="navTitle">حالة الأسئلة (اضغط على أي رقم للانتقال إليه مباشرة)</b>
+        <div class="legend">
+          <span><i class="dot cur"></i> الحالي</span>
+          <span><i class="dot ok"></i> صحيح</span>
+          <span><i class="dot bad"></i> خطأ</span>
+          <span><i class="dot un"></i> لم يُحل</span>
+        </div>
+      </div>
+      <div class="qgrid" id="qGrid"></div>
+    </div>
+
+    <div class="qcard" id="questionCard">
+      <div class="qmeta">
+        <span class="qcounter" id="qCounter">سؤال 1 من 1</span>
+        <span class="tag" id="qTag">L1 • MCQ</span>
+      </div>
+      <div class="q-en" id="qTextEn"></div>
+      <div class="q-ar" id="qTextAr"></div>
+      <pre class="code-block hidden" id="qCode"></pre>
+
+      <div class="options" id="qOptions"></div>
+
+      <div id="traceTriggerWrap" class="hidden" style="margin-top:12px">
+        <button class="primary" onclick="toggleTrace()">🧠 فتح متتبّع الكود الذكي (Smart Code Tracer)</button>
+      </div>
+
+      <div class="tracebox" id="traceBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+          <b>🧠 متتبّع الكود الذكي (Smart Code Tracer)</b>
+          <span id="traceCount" style="color:var(--cyan);font-size:12px;font-weight:bold"></span>
+        </div>
+        <div class="trace-overview" id="traceOverview"></div>
+        <div class="tracecode" id="traceCode"></div>
+        <div class="trace-panels">
+          <div class="trace-explain" id="traceExplain"></div>
+          <div class="trace-console">
+            <div class="trace-console-title">🖥 شاشة المخرجات (Output حتى هذه الخطوة)</div>
+            <div id="traceOutput">— لا توجد مخرجات بعد —</div>
+          </div>
+        </div>
+        <div class="trace-controls">
+          <button onclick="traceMove(-1)">← السطر السابق</button>
+          <button class="primary" onclick="traceMove(1)">السطر التالي →</button>
+          <button id="tracePlayBtn" onclick="toggleTracePlay()">▶ تشغيل تلقائي</button>
+          <button onclick="traceMove('restart')">↺ إعادة</button>
+        </div>
+      </div>
+
+      <div class="explain-box" id="explainBox">
+        <div class="explain-title" id="explainTitle"></div>
+        <div class="explain-body" id="explainBody"></div>
+        <div class="explain-sub" id="explainWrong"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <div class="nav-group">
+        <button id="btnPrev" onclick="moveQ(-1)">→ السؤال السابق (Previous)</button>
+        <button id="btnNext" class="primary" onclick="moveQ(1)">السؤال التالي (Next) ←</button>
+      </div>
+      <div class="nav-group">
+        <button onclick="retryCurrentQuiz()">↺ إعادة هذا الاختبار</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="resultView" class="hidden">
+    <div class="result-card">
+      <h2 id="resultHeading">انتهى الاختبار</h2>
+      <div class="result-score" id="resultPercent">0%</div>
+      <p id="resultSubtitle" style="color:var(--muted)"></p>
+
+      <div class="result-stats">
+        <div class="rstat"><b style="color:var(--cyan)" id="resTotal">0</b>إجمالي الأسئلة</div>
+        <div class="rstat"><b style="color:var(--green)" id="resCorrect">0</b>إجابات صحيحة</div>
+        <div class="rstat"><b style="color:var(--red)" id="resWrong">0</b>إجابات خاطئة</div>
+        <div class="rstat"><b style="color:var(--gold)" id="resSkipped">0</b>غير محلول</div>
+      </div>
+
+      <div class="result-actions">
+        <button class="primary" id="btnRetryWrong" onclick="startWrongOnly()">إعادة الاختبار على الأخطاء فقط</button>
+        <button onclick="retryCurrentQuiz()">إعادة الاختبار بالكامل من البداية</button>
+        <button onclick="goHome()">العودة للقوائم السابقة</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footInfo">Programming Language II • C++ / OOP Interactive Platform</footer>
+</div>
+
+ <!-- STUDY MENU VIEW -->
+<section id="studyMenuView" class="hidden">
+  <div class="quiz-topbar">
+    <button onclick="goHome()">← العودة للقائمة الرئيسية</button>
+    <b>📚 قسم الشرح التفصيلي (C++ OOP Study Guide)</b>
+    <span class="pill" id="studyBadgeTop">Chapters</span>
+  </div>
+  <div class="study-grid" id="studyGrid"></div>
+</section>
+
+<!-- STUDY READER VIEW -->
+<section id="studyReaderView" class="hidden">
+  <div class="quiz-topbar">
+    <button onclick="openStudyMenu()">← العودة لقائمة الشباتر</button>
+    <b id="studyReaderTitle">Chapter</b>
+    <div style="display:flex;gap:6px">
+      <button id="btnPrevCh" onclick="moveChapter(-1)">→ السابق</button>
+      <button id="btnNextCh" class="primary" onclick="moveChapter(1)">التالي ←</button>
+    </div>
+  </div>
+  <article class="study-article" id="studyContent"></article>
+</section>
+
+<script>
+   // ==================== DATA: 94 (OLD) + 49 (NEW) MCQ + 61 T/F + 19 OUTPUT ====================
+const mcq = [
+["L1 • OOP Basics", "What is the main purpose of introducing OOP in C++?", ["Increase execution speed only", "Introduce object-oriented concepts to C", "Remove procedural programming", "Support databases only"], 1],
+["L1 • OOP Basics", "Which is considered the first truly object-oriented programming language?", ["C++", "Java", "Smalltalk", "Python"], 2],
+["L1 • OOP Basics", "An object is:", ["A collection of functions only", "An entity with state and behavior", "A basic data type", "An executable file"], 1],
+["L1 • OOP Basics", "A class is:", ["An object created at runtime", "A blueprint/template for creating objects", "A global function", "A global variable"], 1],
+["L1 • OOP Basics", "What does inheritance primarily provide?", ["Data hiding", "Faster execution", "Code reusability", "Memory management"], 2],
+["L1 • OOP Basics", "Polymorphism means:", ["Performing one task in different ways", "Having only one class", "Hiding internal details", "Binding data and functions"], 0],
+["L1 • OOP Basics", "Abstraction is:", ["Showing all internal details", "Defining same-name functions", "Copying another class", "Hiding details and showing necessary functionality"], 3],
+["L1 • OOP Basics", "Encapsulation means:", ["Separating data from functions", "Wrapping data and related functions into one unit", "Inheriting properties only", "Converting code to machine language"], 1],
+["L1 • OOP Basics", "The class from which another class inherits is called:", ["Derived class", "Abstract class", "Base class", "Interface"], 2],
+["L1 • OOP Basics", "An advantage of OOP over procedural programming is:", ["Harder maintenance", "Global data everywhere", "Easier maintenance and data hiding", "Cannot model real-world problems"], 2],
+["L2 • Classes & Objects", "Which can be an object in a College Management Program?", ["int, float, double", "if, else, while", "cout, cin", "Student, Course, Teacher"], 3],
+["L2 • Classes & Objects", "An object is composed of:", ["Data/attributes and operations/behaviors", "Only data members", "Only functions", "Only constructors"], 0],
+["L2 • Classes & Objects", "Which is an operation/behavior of a Book object?", ["ProductName", "ModifyPrice()", "Producer", "BookAuthor data"], 1],
+["L2 • Classes & Objects", "In C++, a class is:", ["A single object", "An int variable", "A template/group of similar objects", "A void function"], 2],
+["L2 • Classes & Objects", "An object is an ______ of a class.", ["instance", "attribute", "operator", "header file"], 0],
+["L2 • Classes & Objects", "Which statement creates an object of Student?", ["Student = s1;", "new Student s1;", "object Student s1;", "Student s1;"], 3],
+["L2 • Classes & Objects", "How many objects can be created from a class?", ["One only", "Two", "Three", "Any number"], 3],
+["L2 • Classes & Objects", "If no access specifier is mentioned in a C++ class, members are:", ["public", "protected", "private", "global"], 2],
+["L3 • Encapsulation & Access", "In the Rectangle class, width and length are declared under:", ["public", "protected", "private", "global"], 2],
+["L3 • Encapsulation & Access", "The default access specifier in a C++ class is:", ["private", "public", "protected", "friend"], 0],
+["L3 • Encapsulation & Access", "const after a member function's parentheses means:", ["It returns a constant value", "It can be called once", "It is static", "It will not modify the calling object"], 3],
+["L3 • Encapsulation & Access", "To define a member function outside the class, we use:", ["Dot operator", "Scope resolution operator ::", "Arrow operator", "No special operator"], 1],
+["L3 • Encapsulation & Access", "A mutator/setter:", ["Stores or changes a private member", "Only retrieves a value", "Destroys an object", "Creates a class"], 0],
+["L3 • Encapsulation & Access", "An accessor/getter should usually be marked:", ["static", "friend", "const", "virtual"], 2],
+["L3 • Encapsulation & Access", "To access a public object member, use:", ["::", "Dot operator .", "&", "*"], 1],
+["L3 • Encapsulation & Access", "Why are data members often private?", ["Faster execution", "Direct access from main", "Compiler requirement", "Data protection through public functions"], 3],
+["L3 • Encapsulation & Access", "A class declaration is usually placed in a:", ["Header file (.h)", "Source file only", "Text file", "Executable file"], 0],
+["L4 • Constructors & Destructors", "Which special member function is automatically called when an object is created?", ["Destructor", "Constructor", "Friend function", "Virtual function"], 1],
+["L4 • Constructors & Destructors", "Which is NOT a constructor characteristic?", ["Same name as class", "Has a return type", "Called automatically on object creation", "Usually public"], 1],
+["L4 • Constructors & Destructors", "If no constructor is defined, the compiler generally:", ["Generates a compilation error", "Provides a default constructor", "Creates a parameterized constructor", "Creates only a copy constructor"], 1],
+["L4 • Constructors & Destructors", "A constructor that accepts parameters is:", ["Default", "Copy", "Parameterized", "Static"], 2],
+["L4 • Constructors & Destructors", "The destructor of Employee is:", ["Employee()", "~Employee()", "delete Employee()", "destroyEmployee()"], 1],
+["L4 • Constructors & Destructors", "Which statement about destructors is correct?", ["They can be overloaded", "They take arguments", "Called when an object's lifetime ends", "They return a value"], 2],
+["L4 • Constructors & Destructors", "Employee e1; Employee e2; — how many times is the constructor called?", ["Once", "Twice", "Three times", "Zero"], 1],
+["L4 • Constructors & Destructors", "For Student s2 = s1;, which constructor is called?", ["Default", "Parameterized", "Copy", "Destructor"], 2],
+["L5 • Inheritance", "What is inheritance in C++?", ["Creating multiple objects", "A derived class acquires features of a parent class", "Deleting class members", "Converting private to public"], 1],
+["L5 • Inheritance", "The class that inherits members is called:", ["Base", "Superclass", "Derived", "Abstract"], 2],
+["L5 • Inheritance", "The main advantage of inheritance is:", ["Faster execution", "Code reusability", "Automatic memory management", "Error handling"], 1],
+["L5 • Inheritance", "Which is NOT one of the five inheritance types supported by C++?", ["Multiple", "Hierarchical", "Circular", "Hybrid"], 2],
+["L5 • Inheritance", "Correct syntax for a derived class:", ["class Derived : Base {};", "class Derived : visibility-mode Base {};", "class Derived inherits Base {};", "class Derived extends Base {};"], 1],
+["L5 • Inheritance", "Inheritance visibility modes can be:", ["public only", "private or public", "public, private, or protected", "public or protected only"], 2],
+["L5 • Inheritance", "A private base-class data member:", ["Is directly accessible in derived", "Is accessible outside", "Cannot be accessed directly by derived or outside code", "Becomes public"], 2],
+["L5 • Inheritance", "A protected base member can be accessed by:", ["Only base class", "Base and derived classes", "Any external code", "Only friends"], 1],
+["L5 • Inheritance", "In public inheritance, a public base member remains:", ["private", "protected", "public", "inaccessible"], 2],
+["L5 • Inheritance", "In protected inheritance, a public base member becomes:", ["public", "protected", "private", "inaccessible"], 1],
+["L5 • Inheritance", "In private inheritance, public and protected base members become:", ["public", "protected", "private", "inaccessible"], 2],
+["L5 • Inheritance", "The default inheritance visibility for a class is:", ["public", "protected", "private", "internal"], 2],
+["L5 • Inheritance", "Private data with public getters/setters is useful because:", ["Faster execution", "Prevents invalid external assignments", "Required by standard", "Reduces memory"], 1],
+["L6 • Inheritance (cont.)", "Which access modifier is available in the class and its derived classes, but not through an ordinary outside object?", ["private", "protected", "public", "static"], 1],
+["L6 • Inheritance (cont.)", "In single inheritance, a derived class has:", ["No base class", "Exactly one direct base class", "Exactly two direct base classes", "Only virtual functions"], 1],
+["L6 • Inheritance (cont.)", "If C inherits from B and B inherits from A, this is:", ["Single", "Multiple", "Multilevel", "Hybrid"], 2],
+["L6 • Inheritance (cont.)", "Correct declaration of Report derived publicly from Document:", ["class Report public Document", "class Report : public Document", "class Report extends Document", "class Report -> Document"], 1],
+["L6 • Inheritance (cont.)", "Same-named public functions from two base classes may cause:", ["Automatic first-base selection", "Ambiguity error", "Private inheritance", "Constructor overloading"], 1],
+["L6 • Inheritance (cont.)", "Which operator selects a specific base-class member?", [".", "->", "::", "&&"], 2],
+["L6 • Inheritance (cont.)", "With private inheritance, public Parent members become ______ in Child:", ["public", "protected", "private", "always inaccessible"], 2],
+["L6 • Inheritance (cont.)", "Private data plus public member functions supports:", ["Encapsulation/data hiding", "Multiple dispatch", "Recursion", "Preprocessing"], 0],
+["L6 • Inheritance (cont.)", "Hybrid inheritance is:", ["Only one base", "Combination of inheritance patterns", "Inheritance without constructors", "Only private members"], 1],
+["L6 • Inheritance (cont.)", "A private base member can normally be accessed in a derived class:", ["Directly by name", "Through public base-class functions", "Only using cout", "Only with private inheritance"], 1],
+["L7 • Polymorphism", "Polymorphism means:", ["Many forms", "One form", "No forms", "Fixed form"], 0],
+["L7 • Polymorphism", "Hierarchical inheritance means:", ["One class inherits from many", "Several classes derive from one base", "A chain of classes", "No inheritance"], 1],
+["L7 • Polymorphism", "An example of compile-time polymorphism is:", ["Overriding", "Virtual functions", "Function overloading", "Dynamic binding"], 2],
+["L7 • Polymorphism", "An example of runtime polymorphism is:", ["Overloading", "Operator overloading", "Early binding", "Function overriding"], 3],
+["L7 • Polymorphism", "Compile-time polymorphism is also called:", ["Late binding", "Dynamic binding", "Early/static binding", "Runtime binding"], 2],
+["L7 • Polymorphism", "Runtime polymorphism is also called:", ["Static binding", "Early binding", "Overloading", "Dynamic/late binding"], 3],
+["L7 • Polymorphism", "In function overloading, functions have:", ["Same name and same parameters", "Same name, different parameter lists", "Different names", "Same name and return type only"], 1],
+["L7 • Polymorphism", "Function overriding occurs when:", ["Derived class defines same name and signature as base function", "Same name, different parameters", "Different names", "Called before definition"], 0],
+["L7 • Polymorphism", "Which keyword commonly enables runtime polymorphism?", ["static", "virtual", "const", "inline"], 1],
+["L7 • Polymorphism", "Which comparison is true?", ["Compile-time slower and more flexible", "Runtime faster and less flexible", "Compile-time faster/less flexible; runtime slower/more flexible", "Equal speed and flexibility"], 2],
+["L7 • Polymorphism", "Methods can be overloaded when they differ in:", ["Return type only", "Argument number, type, or order", "Access specifier only", "Class name only"], 1],
+["L7 • Polymorphism", "Main advantage of function overloading:", ["Improves readability for same action with different parameters", "Always faster", "Reduces memory", "Prevents inheritance"], 0],
+["L7 • Polymorphism", "With a base pointer to a derived object and a virtual function, which function runs?", ["Always base version", "Derived override", "Compile-time choice only", "Random"], 1],
+["L7 • Polymorphism", "Hierarchical inheritance is useful when:", ["Classes must be private", "One class needs many parents", "No relationship exists", "Several classes share a common parent"], 3],
+["L7 • Polymorphism", "Which is NOT a C++ polymorphism type?", ["Compile-time", "Runtime", "Hierarchical polymorphism", "Function overloading"], 2],
+["L8 • Operator Overloading", "Which operator cannot be overloaded in C++?", ["::", "+", "[]", "()"], 0],
+["L8 • Operator Overloading", "A binary operator overloaded as a member function takes how many explicit parameters?", ["0", "1", "2", "3"], 1],
+["L8 • Operator Overloading", "Which statement about operator overloading is false?", ["An operand must be user-defined type", "Precedence/associativity cannot change", "Programmers can create new operators", "Some operators must be member functions"], 2],
+["L8 • Operator Overloading", "Correct member prototype for pre-increment ++ is:", ["ClassName operator++(int)", "ClassName& operator++()", "ClassName operator++() only", "void operator++(int)"], 1],
+["L9 • Virtual & Abstract", "Main purpose of virtual in a base class:", ["Make function private", "Enable runtime selection of overridden function", "Prevent inheritance", "Allocate memory dynamically"], 1],
+["L9 • Virtual & Abstract", "Late binding means:", ["Binding during preprocessing", "Binding only at compile time", "Resolving a function call at runtime", "Calling before object creation"], 2],
+["L9 • Virtual & Abstract", "Which pointer commonly accesses different derived objects through one interface?", ["Derived pointer only", "Base-class pointer", "void variable", "const integer"], 1],
+["L9 • Virtual & Abstract", "A pure virtual function is declared using:", ["A complete implementation only", "= 0", "static", "A derived class only"], 1],
+["L9 • Virtual & Abstract", "A class with at least one pure virtual function is:", ["Friend class", "Static class", "Abstract class", "Final class"], 2],
+["L9 • Virtual & Abstract", "Correct pure virtual declaration:", ["virtual void show();", "void virtual show() = 1;", "virtual void show() = 0;", "pure void show();"], 2],
+["L9 • Virtual & Abstract", "Which access specifier allows access from anywhere permitted by the program?", ["private", "public", "hidden", "protected-only"], 1],
+["L9 • Virtual & Abstract", "Private data members can normally be accessed directly by:", ["Any function", "Only member functions of that class", "Only main()", "Only header files"], 1],
+["L9 • Virtual & Abstract", "Data abstraction is best described as:", ["Showing all implementation details", "Separating interface from implementation details", "Removing all functions", "Replacing classes with structures"], 1],
+["L9 • Virtual & Abstract", "An example of abstraction through a header/library interface:", ["Calling pow() without knowing its internal algorithm", "Making every variable public", "Repeating algorithms", "Directly accessing private variables"], 0],
+["L9 • Virtual & Abstract", "Which statement about a pure virtual function is correct?", ["It must always contain a complete implementation in the base class", "It is declared using = 0", "It must be static", "It can only be declared in a derived class"], 1],
+["L9 • Virtual & Abstract", "A class containing at least one pure virtual function is generally called:", ["Friend class", "Static class", "Abstract class", "Final class"], 2],
+["L9 • Virtual & Abstract", "Which is a correct pure virtual function declaration?", ["virtual void show();", "void virtual show() = 1;", "virtual void show() = 0;", "pure void show();"], 2],
+["L9 • Virtual & Abstract", "Which access specifier allows a member to be accessed from anywhere permitted by the program?", ["private", "public", "hidden", "protected-only"], 1],
+["L9 • Virtual & Abstract", "Private data members of a class can normally be accessed directly by:", ["Any function in the program", "Only member functions of that class", "Only main()", "Only header files"], 1],
+["L9 • Virtual & Abstract", "Which statement best describes data abstraction?", ["Showing all implementation details", "Separating interface from implementation details", "Removing all functions", "Replacing every class with a structure"], 1],
+["L9 • Virtual & Abstract", "Which is an example of abstraction through a header file?", ["Calling pow() without knowing its internal algorithm", "Making every variable public", "Rewriting the same algorithm in every function", "Accessing a private variable directly"], 0],
+
+// ==================== ADDED: L5 (+1), Midterm (+38), Oral Quiz (+10) ====================
+["L5 • Inheritance", "Which statement about private members of the base class is correct?", ["They become public in derived class", "They are accessed directly in derived class", "They are accessed indirectly.", "They are deleted during inheritance"], 2],
+["Midterm • OOP & C++", "Which of the following is considered a blueprint or template for creating objects?", ["Object", "Class", "Variable", "Function"], 1],
+["Midterm • OOP & C++", "An object in OOP is best described as:", ["A header file", "An instance of a class", "A compiler directive", "A keyword"], 1],
+["Midterm • OOP & C++", "Which OOP concept focuses on hiding internal implementation details and showing only essential features?", ["Inheritance", "Abstraction", "Overloading", "Compilation"], 1],
+["Midterm • OOP & C++", "Wrapping data members and member functions together into a single unit is called:", ["Encapsulation", "Abstraction", "Polymorphism", "Destruction"], 0],
+["Midterm • OOP & C++", "Which OOP feature enables a new class to reuse properties and behaviors of an existing class?", ["Encapsulation", "Inheritance", "Abstraction", "Modularity"], 1],
+["Midterm • OOP & C++", "If a programmer defines LibraryBook b1; inside main(), what is b1?", ["A class", "An object of LibraryBook", "A member function", "A namespace"], 1],
+["Midterm • OOP & C++", "If account1 and account2 are objects of BankAccount, changing account1's balance affects:", ["Both objects", "Only account1", "Only account2", "The BankAccount class definition"], 1],
+["Midterm • OOP & C++", "In class Product, why is getPrice() typically declared with const?", ["To make price immutable globally", "To guarantee getPrice() will not modify the calling object", "To run faster at runtime", "To prevent inheritance"], 1],
+["Midterm • OOP & C++", "What is the main difference between a Class and an Object?", ["Class is an instance; Object is a template", "Class is a blueprint; Object is an instance created from it", "Objects cannot store data", "Classes only exist at runtime"], 1],
+["Midterm • OOP & C++", "In class Patient, why can the public member function displayID() access private member patientID?", ["Because main() allows it", "Because member functions of the same class can access private members directly", "Because patientID is global", "Because displayID() is static"], 1],
+["Midterm • OOP & C++", "If a program creates Ticket t1; Ticket t2;, how many times is the Ticket constructor called?", ["0", "1", "2", "4"], 2],
+["Midterm • OOP & C++", "If class Device's constructor prints 'A' and destructor prints 'B', what does creating two local Device objects print?", ["ABAB", "AABB", "BBAA", "BAAB"], 1],
+["Midterm • OOP & C++", "If a programmer defines ONLY a parameterized constructor in Employee and then writes Employee e1;, what happens?", ["Default constructor is called", "Compilation error", "Runtime error", "Nothing happens"], 1],
+["Midterm • OOP & C++", "Which access specifier restricts access strictly to the class itself (and its friends)?", ["public", "protected", "private", "global"], 2],
+["Midterm • OOP & C++", "Which operator is used with an object to access its public member functions?", ["::", "->", ".", "&"], 2],
+["Midterm • OOP & C++", "Which member function is used to assign or update the value of a private attribute?", ["Getter", "Setter (Mutator)", "Constructor only", "Destructor"], 1],
+["Midterm • OOP & C++", "Which member function is used to read or return the value of a private attribute?", ["Setter", "Getter (Accessor)", "Mutator", "Destructor"], 1],
+["Midterm • OOP & C++", "A constructor must have:", ["A void return type", "The same name as the class", "At least one parameter", "A tilde (~) symbol"], 1],
+["Midterm • OOP & C++", "A destructor name starts with which symbol?", ["#", "~", "*", "&"], 1],
+["Midterm • OOP & C++", "Can a class have multiple constructors with different parameter lists?", ["No, only one", "Yes, through constructor overloading", "Only in derived classes", "Only if they are private"], 1],
+["Midterm • OOP & C++", "Can a class have multiple destructors?", ["Yes", "No, a class can have only one destructor", "Only with virtual keyword", "Only if parameters differ"], 1],
+["Midterm • OOP & C++", "Which operator defines a member function outside its class body?", [".", "->", "::", ":"], 2],
+["Midterm • OOP & C++", "What is the default access specifier inside a C++ class?", ["public", "protected", "private", "static"], 2],
+["Midterm • OOP & C++", "In C++, a derived class inherits from a:", ["Friend class", "Base class", "Header file", "Namespace"], 1],
+["Midterm • OOP & C++", "Which keyword is used to declare a class in C++?", ["struct", "class", "object", "define"], 1],
+["Midterm • OOP & C++", "In public inheritance, protected members of the base class become ______ in the derived class.", ["public", "protected", "private", "inaccessible"], 1],
+["Midterm • OOP & C++", "In protected inheritance, public members of the base class become ______ in the derived class.", ["public", "protected", "private", "inaccessible"], 1],
+["Midterm • OOP & C++", "In private inheritance, public members of the base class become ______ in the derived class.", ["public", "protected", "private", "inaccessible"], 2],
+["Midterm • OOP & C++", "Data hiding is achieved primarily using:", ["public data members", "private data members with public methods", "global variables", "friend classes only"], 1],
+["Midterm • OOP & C++", "Which constructor initializes a new object using an existing object of the same class?", ["Default constructor", "Parameterized constructor", "Copy constructor", "Destructor"], 2],
+["Midterm • OOP & C++", "A destructor is called automatically when:", ["An object is created", "An object goes out of scope or is deleted", "A getter is called", "The program starts"], 1],
+["Midterm • OOP & C++", "Which of the following is TRUE about constructors?", ["They return int by default", "They can be overloaded", "They must be private", "They take no parameters ever"], 1],
+["Midterm • OOP & C++", "When local objects are destroyed at the end of a function, they are destroyed in:", ["Same order as creation (FIFO)", "Reverse order of creation (LIFO)", "Random order", "Alphabetical order"], 1],
+["Midterm • OOP & C++", "Header files (.h) in C++ OOP projects usually contain:", ["Main function", "Class declarations", "Compiled binary", "Output logs"], 1],
+["Midterm • OOP & C++", "Which concept treats real-world entities as software objects with attributes and behaviors?", ["Procedural programming", "Object-Oriented Programming", "Assembly programming", "Machine coding"], 1],
+["Midterm • OOP & C++", "A parameterized constructor:", ["Takes no arguments", "Takes arguments to initialize an object", "Destroys objects", "Returns a class"], 1],
+["Midterm • OOP & C++", "Protected members are accessible inside:", ["Only the base class", "The base class and its derived classes", "Any function in main()", "Only external libraries"], 1],
+["Midterm • OOP & C++", "Which statement accurately describes a default constructor?", ["Takes mandatory parameters", "Can be called with no arguments", "Deletes allocated memory", "Cannot be defined by user"], 1],
+["Oral Quiz • C++ / OOP", "What is the scope resolution operator?", [".", "->", "::", ":"], 2],
+["Oral Quiz • C++ / OOP", "What is the difference between public and private members?", ["Both are accessible everywhere", "public is accessible outside the class; private is restricted to the class", "private is accessible everywhere", "There is no difference"], 1],
+["Oral Quiz • C++ / OOP", "What is a default constructor?", ["A constructor that takes no parameters", "A function that destroys objects", "A private setter", "A global function"], 0],
+["Oral Quiz • C++ / OOP", "What is multiple inheritance?", ["A class inheriting from one base class", "A class inheriting from more than one base class", "A chain of classes A->B->C", "Multiple objects of one class"], 1],
+["Oral Quiz • C++ / OOP", "Can a derived class access private members of its base class directly?", ["Yes", "No", "Only with public inheritance", "Only inside main()"], 1],
+["Oral Quiz • C++ / OOP", "What is a base class?", ["The class that inherits features", "The parent class from which another class inherits", "A class without functions", "A main function"], 1],
+["Oral Quiz • C++ / OOP", "What is a derived class?", ["The parent class", "The class that inherits features from a base class", "A standard library class", "An uncompiled class"], 1],
+["Oral Quiz • C++ / OOP", "Which concept allows a class to have more than one constructor?", ["Inheritance", "Constructor overloading", "Encapsulation", "Abstraction"], 1],
+["Oral Quiz • C++ / OOP", "What is abstraction in OOP?", ["Showing all internal code details", "Hiding complex implementation details and showing only essential features", "Inheriting multiple classes", "Writing everything in main()"], 1],
+["Oral Quiz • C++ / OOP", "Can a class have more than one constructor?", ["Yes", "No", "Only in Java", "Only with destructors"], 0]
+];
+
+const mcqAr = [
+"ما الهدف الرئيسي من إدخال البرمجة كائنية التوجه (OOP) في لغة C++؟",
+"أي لغة تُعد أول لغة برمجة كائنية التوجه بالكامل (True OOP)؟",
+"الكائن (Object) هو:",
+"الفئة (Class) هي:",
+"ماذا توفر الوراثة (Inheritance) بشكل أساسي؟",
+"تعدد الأشكال (Polymorphism) يعني:",
+"التجريد (Abstraction) هو:",
+"التغليف (Encapsulation) يعني:",
+"تُسمى الفئة التي ترث منها فئة أخرى:",
+"من مزايا البرمجة كائنية التوجه (OOP) مقارنة بالبرمجة الإجرائية (Procedural):",
+"أي مما يلي يمكن اعتباره كائنًا (Object) في برنامج إدارة كلية؟",
+"يتكون الكائن (Object) من:",
+"أي مما يلي يمثل عملية/سلوكًا (Operation/Behavior) لكائن الكتاب (Book)؟",
+"في لغة C++، الفئة (Class) هي:",
+"الكائن (Object) هو ______ من الفئة (Class).",
+"أي عبارة برمجية تُنشئ كائنًا من الفئة Student؟",
+"كم عدد الكائنات (Objects) التي يمكن إنشاؤها من فئة واحدة (Class)؟",
+"إذا لم يُذكر محدد الوصول (Access Specifier) داخل الفئة في C++، تكون الأعضاء:",
+"في الفئة Rectangle، يُصرّح عن العرض (width) والطول (length) تحت:",
+"محدد الوصول الافتراضي (Default Access Specifier) داخل الفئة في C++ هو:",
+"وضع الكلمة المفتاحية const بعد أقواس دالة عضو (Member Function) يعني:",
+"لتعريف دالة عضو (Member Function) خارج الفئة (Class)، نستخدم:",
+"دالة التعديل/الإسناد (Mutator / Setter):",
+"دالة القراءة/الاسترجاع (Accessor / Getter) يُفضل عادةً وسمها بـ:",
+"للوصول إلى عضو عام (Public Member) خاص بكائن (Object)، نستخدم:",
+"لماذا تُجعل أعضاء البيانات (Data Members) خاصة (Private) غالبًا؟",
+"يوضع التصريح عن الفئة (Class Declaration) عادةً في:",
+"أي دالة عضو خاصة تُستدعى تلقائيًا عند إنشاء كائن (Object)؟",
+"أي مما يلي ليس من خصائص المُنشئ (Constructor)؟",
+"إذا لم يُعرَّف مُنشئ (Constructor) داخل الفئة، يقوم المترجم (Compiler) عمومًا بـ:",
+"المُنشئ (Constructor) الذي يقبل معاملات (Parameters) هو:",
+"الهادم (Destructor) الخاص بالفئة Employee هو:",
+"أي عبارة صحيحة بشأن الهوادم (Destructors)؟",
+"Employee e1; Employee e2; — كم مرة يُستدعى المُنشئ (Constructor)؟",
+"في العبارة Student s2 = s1; أي مُنشئ (Constructor) يُستدعى؟",
+"ما هي الوراثة (Inheritance) في لغة C++؟",
+"تُسمى الفئة التي ترث الأعضاء:",
+"الميزة الرئيسية للوراثة (Inheritance) هي:",
+"أي مما يلي ليس من أنواع الوراثة الخمسة المدعومة في C++؟",
+"الصيغة الصحيحة لتعريف فئة مشتقة (Derived Class) هي:",
+"أوضاع الرؤية في الوراثة (Visibility Modes) يمكن أن تكون:",
+"عضو البيانات الخاص (Private Data Member) في الفئة الأساسية (Base Class):",
+"العضو المحمي (Protected Member) في الفئة الأساسية يمكن الوصول إليه من قِبل:",
+"في الوراثة العامة (Public Inheritance)، العضو العام في الفئة الأساسية يبقى:",
+"في الوراثة المحمية (Protected Inheritance)، العضو العام في الفئة الأساسية يصبح:",
+"في الوراثة الخاصة (Private Inheritance)، الأعضاء العامة والمحمية في الفئة الأساسية تصبح:",
+"وضع الرؤية الافتراضي للوراثة (Default Inheritance Visibility) في الفئة (Class) هو:",
+"وجود بيانات خاصة (Private) مع دوال قراءة وكتابة عامة (Getters/Setters) مفيد لأنه:",
+"أي محدد وصول متاح داخل الفئة والفئات المشتقة منها، ولا يمكن الوصول إليه عبر كائن خارجي عادي؟",
+"في الوراثة المفردة (Single Inheritance)، تمتلك الفئة المشتقة:",
+"إذا ورثت الفئة C من B، وورثت B من A، فهذا يُسمى:",
+"التصريح الصحيح لفئة Report مشتقة وراثيًا بشكل عام من Document:",
+"وجود دالتين عامتين بنفس الاسم في فئتين أساسيتين (في الوراثة المتعددة) قد يسبب:",
+"أي معامل (Operator) يُستخدم لاختيار عضو محدد من فئة أساسية معينة؟",
+"مع الوراثة الخاصة (Private Inheritance)، تصبح الأعضاء العامة لـ Parent في Child:",
+"البيانات الخاصة مع دوال الأعضاء العامة تدعم مبدأ:",
+"الوراثة الهجينة (Hybrid Inheritance) هي:",
+"العضو الخاص (Private) في الفئة الأساسية يمكن الوصول إليه عادةً في الفئة المشتقة:",
+"تعدد الأشكال (Polymorphism) يعني:",
+"الوراثة الهرمية (Hierarchical Inheritance) تعني:",
+"مثال على تعدد الأشكال وقت الترجمة (Compile-time Polymorphism):",
+"مثال على تعدد الأشكال وقت التشغيل (Runtime Polymorphism):",
+"يُسمى تعدد الأشكال وقت الترجمة (Compile-time Polymorphism) أيضًا بـ:",
+"يُسمى تعدد الأشكال وقت التشغيل (Runtime Polymorphism) أيضًا بـ:",
+"في التحميل الزائد للدوال (Function Overloading)، تمتلك الدوال:",
+"تجاوز الدوال (Function Overriding) يحدث عندما:",
+"أي كلمة مفتاحية (Keyword) تُستخدم عادةً لتفعيل تعدد الأشكال وقت التشغيل؟",
+"أي مقارنة مما يلي صحيحة؟",
+"يمكن التحميل الزائد للدوال (Method Overloading) عندما تختلف في:",
+"الميزة الرئيسية للتحميل الزائد للدوال (Function Overloading):",
+"مع وجود مؤشر للفئة الأساسية يشير إلى كائن مشتق ودالة افتراضية (virtual)، أي دالة تُنفّذ؟",
+"الوراثة الهرمية (Hierarchical Inheritance) مفيدة عندما:",
+"أي مما يلي ليس من أنواع تعدد الأشكال (Polymorphism) في C++؟",
+"أي معامل (Operator) لا يمكن تحميله زائدًا (Overload) في C++؟",
+"المعامل الثنائي (Binary Operator) المُحمّل زائدًا كدالة عضو (Member Function) يأخذ كم معاملًا صريحًا؟",
+"أي عبارة خاطئة بشأن التحميل الزائد للمعاملات (Operator Overloading)؟",
+"النموذج الأولي الصحيح (Prototype) لدالة عضو للزيادة القَبلية (Pre-increment ++):",
+"الغرض الرئيسي من الكلمة المفتاحية virtual في الفئة الأساسية:",
+"الربط المتأخر (Late Binding) يعني:",
+"أي مؤشر يُستخدم عادةً للوصول إلى كائنات مشتقة مختلفة عبر واجهة موحدة؟",
+"يُصرّح عن الدالة الافتراضية الخالصة (Pure Virtual Function) باستخدام:",
+"الفئة التي تحتوي على دالة افتراضية خالصة واحدة على الأقل هي:",
+"التصريح الصحيح لدالة افتراضية خالصة (Pure Virtual Function):",
+"أي محدد وصول يسمح بالوصول إلى العضو من أي مكان مسموح به في البرنامج؟",
+"أعضاء البيانات الخاصة (Private Data Members) يمكن الوصول إليها مباشرةً عادةً من قِبل:",
+"أفضل وصف لتجريد البيانات (Data Abstraction) هو:",
+"مثال على التجريد (Abstraction) من خلال واجهة مكتبة/ملف ترويسة (Header):",
+"أي عبارة صحيحة بشأن الدالة الافتراضية الخالصة (Pure Virtual Function)؟",
+"تُسمى الفئة التي تحتوي على دالة افتراضية خالصة واحدة على الأقل عادةً بـ:",
+"أي مما يلي تصريح صحيح لدالة افتراضية خالصة؟",
+"أي محدد وصول يسمح بالوصول للعضو من أي مكان مسموح به في البرنامج؟",
+"أعضاء البيانات الخاصة للفئة يمكن الوصول إليها مباشرةً عادةً من قِبل:",
+"أي عبارة تصف تجريد البيانات (Data Abstraction) بأفضل شكل؟",
+"أي مما يلي مثال على التجريد من خلال ملف ترويسة (Header File)؟",
+// ADDED AR
+"أي عبارة صحيحة حول الأعضاء الخاصة (private) في الفئة الأساسية؟",
+"أي مما يلي يُعد قالبًا أو مخططًا لإنشاء الكائنات؟",
+"أفضل وصف للكائن (Object) في OOP هو:",
+"أي مفهوم يركز على إخفاء التفاصيل الداخلية وإظهار الميزات الأساسية فقط؟",
+"دمج البيانات والدوال المرتبطة بها في وحدة واحدة يُسمى:",
+"أي ميزة تسمح لفئة جديدة بإعادة استخدام خصائص وسلوكيات فئة موجودة؟",
+"إذا كتب المبرمج LibraryBook b1; داخل main()، فما هو b1؟",
+"إذا كان account1 و account2 كائنين من BankAccount، فإن تغيير رصيد account1 يؤثر على:",
+"في الفئة Product، لماذا تُعرّف الدالة getPrice() عادةً بالكلمة const؟",
+"ما الفرق الرئيسي بين الفئة (Class) والكائن (Object)؟",
+"في الفئة Patient، لماذا تستطيع الدالة العامة displayID() الوصول إلى العضو الخاص patientID؟",
+"إذا أنشأ البرنامج Ticket t1; Ticket t2;، كم مرة يُستدعى المُنشئ؟",
+"إذا كان مُنشئ الفئة Device يطبع 'A' وهادمها يطبع 'B'، فما ناتج إنشاء كائنين محليين؟",
+"إذا عرّف المبرمج مُنشئًا بمعاملات فقط في Employee ثم كتب Employee e1;، ماذا يحدث؟",
+"أي محدد وصول يقصر الوصول على الفئة نفسها فقط؟",
+"أي معامل يُستخدم مع الكائن للوصول إلى دواله العامة؟",
+"أي دالة عضو تُستخدم لإسناد أو تحديث قيمة سمة خاصة؟",
+"أي دالة عضو تُستخدم لقراءة أو إرجاع قيمة سمة خاصة؟",
+"يجب أن يمتلك المُنشئ (Constructor):",
+"بأي رمز يبدأ اسم الهادم (Destructor)؟",
+"هل يمكن أن تمتلك الفئة أكثر من مُنشئ بقوائم معاملات مختلفة؟",
+"هل يمكن أن تمتلك الفئة أكثر من هادم (Destructor)؟",
+"أي معامل يُستخدم لتعريف دالة عضو خارج جسم الفئة؟",
+"ما محدد الوصول الافتراضي داخل الفئة في C++؟",
+"في C++، ترث الفئة المشتقة من:",
+"أي كلمة مفتاحية تُستخدم للتصريح عن فئة في C++؟",
+"في الوراثة العامة، الأعضاء المحمية في الفئة الأساسية تصبح ______ في المشتقة:",
+"في الوراثة المحمية، الأعضاء العامة في الفئة الأساسية تصبح ______ في المشتقة:",
+"في الوراثة الخاصة، الأعضاء العامة في الفئة الأساسية تصبح ______ في المشتقة:",
+"يتحقق إخفاء البيانات (Data Hiding) بشكل أساسي باستخدام:",
+"أي مُنشئ يهيئ كائنًا جديدًا باستخدام كائن موجود من نفس الفئة؟",
+"يُستدعى الهادم (Destructor) تلقائيًا عندما:",
+"أي عبارة صحيحة بشأن المُنشئات (Constructors)؟",
+"عند تدمير الكائنات المحلية في نهاية دالة، تُدمَّر بترتيب:",
+"تحتوي ملفات الترويسة (.h) في مشاريع C++ OOP عادةً على:",
+"أي نموذج يتعامل مع الكيانات الواقعية ككائنات برمجية لها سمات وسلوكيات؟",
+"المُنشئ ذو المعاملات (Parameterized Constructor):",
+"الأعضاء المحمية (Protected) متاحة داخل:",
+"أي عبارة تصف المُنشئ الافتراضي بدقة؟",
+"ما هو معامل تحديد النطاق (Scope Resolution Operator)؟",
+"ما الفرق بين الأعضاء العامة (public) والخاصة (private)؟",
+"ما هو المُنشئ الافتراضي (Default Constructor)؟",
+"ما هي الوراثة المتعددة (Multiple Inheritance)؟",
+"هل تستطيع الفئة المشتقة الوصول إلى الأعضاء الخاصة للفئة الأساسية مباشرةً؟",
+"ما هي الفئة الأساسية (Base Class)؟",
+"ما هي الفئة المشتقة (Derived Class)؟",
+"أي مفهوم يسمح للفئة بامتلاك أكثر من مُنشئ واحد؟",
+"ما هو التجريد (Abstraction) في OOP؟",
+"هل يمكن للفئة أن تمتلك أكثر من مُنشئ واحد؟"
+];
+
+const mcqExp = [
+"لأن لغة C++ صُممت في الأصل لإضافة مفاهيم البرمجة كائنية التوجه (OOP) فوق لغة C الإجرائية، وليس لمجرد زيادة السرعة أو إزالة البرمجة الإجرائية.",
+"تُعد لغة Smalltalk تاريخيًا أول لغة برمجة كائنية التوجه بالكامل (Pure/True OOP)، بينما C++ وJava لغات هجينة/لاحقة.",
+"الكائن (Object) يجمع بين الحالة (State/Attributes) المتمثلة في البيانات، والسلوك (Behavior/Methods) المتمثل في الدوال.",
+"الفئة (Class) هي القالب أو المخطط (Blueprint/Template) الذي تُنشأ منه الكائنات، ولا تمثل كائنًا فعليًا بحد ذاتها.",
+"تسمح الوراثة للفئة المشتقة بإعادة استخدام خصائص ودوال الفئة الأساسية، مما يحقق إعادة استخدام الشيفرة البرمجية (Code Reusability).",
+"يعني تعدد الأشكال القدرة على أداء نفس المهمة أو استدعاء نفس الاسم بطرق وسلوكيات مختلفة حسب نوع الكائن أو المعاملات.",
+"التجريد هو إخفاء التفاصيل التنفيذية المعقدة وإظهار الوظائف والواجهة الضرورية للمستخدم فقط.",
+"التغليف هو دمج البيانات (Attributes) والدوال المرتبطة بها (Methods) داخل وحدة برمجية واحدة هي الفئة (Class).",
+"الفئة الأصلية التي يتم التوريث منها تُسمى الفئة الأساسية (Base Class)، بينما التي ترث منها تُسمى الفئة المشتقة (Derived Class).",
+"توفر OOP سهولة في الصيانة (Maintenance) وحماية وإخفاء للبيانات (Data Hiding)، بعكس الاعتماد المفرط على البيانات العامة.",
+"Student وCourse وTeacher تمثل كيانات حقيقية في نظام إدارة كلية، أما int وif وcout فهي عناصر لغوية أساسية وليست كائنات.",
+"يتكون الكائن من شقين أساسيين: البيانات/الصفات (Data/Attributes) والعمليات/السلوكيات (Operations/Behaviors).",
+"ModifyPrice() دالة تمثل سلوكًا/عملية تُنفذ على الكتاب، أما الباقي فبيانات وصفات (Attributes).",
+"في C++ الفئة هي قالب أو تعريف لمجموعة من الكائنات المتشابهة في الصفات والسلوكيات.",
+"يُقال اصطلاحًا إن الكائن هو نسخة فعلية أو مثيل (Instance) من الفئة.",
+"الصيغة الصحيحة لإنشاء كائن مكدّس (Stack Object) في C++ هي: اسم_الفئة اسم_الكائن; أي Student s1;.",
+"الفئة مجرد قالب؛ لذا يمكن إنشاء أي عدد من الكائنات (Objects) منها حسب الحاجة والذاكرة المتاحة.",
+"في الفئة (class) يكون محدد الوصول الافتراضي هو private تلقائيًا (على عكس struct حيث يكون public).",
+"عادةً تُوضع أبعاد المستطيل (width, length) تحت private لحمايتها وتطبيق مبدأ التغليف (Encapsulation).",
+"المحدد الافتراضي في class هو private؛ فلا يُسمح بالوصول المباشر للأعضاء من الخارج دون تصريح.",
+"الكلمة const بعد توقيع الدالة العضو تعني أنها دالة ثابتة (Constant Member Function) لا يُسمح لها بتعديل بيانات الكائن الذي استدعاها.",
+"يُستخدم معامل تحديد النطاق (Scope Resolution Operator ::) لربط تعريف الدالة خارج الفئة باسم الفئة التابعة لها.",
+"دالة الإسناد/التعديل (Setter/Mutator) وظيفتها تخزين أو تحديث قيمة عضو بيانات خاص (private).",
+"لأن دالة الاسترجاع (Getter/Accessor) تقرأ القيمة فقط دون تعديل الكائن، يُفضل وسمها بـ const.",
+"للوصول إلى عضو عام عبر كائن عادي (وليس مؤشرًا) نستخدم معامل النقطة (Dot Operator .).",
+"إخفاء البيانات خلف دوال عامة يسمح بالتحقق من صحة القيم (Validation) وحمايتها من التعديل العشوائي المباشر.",
+"توضع التصريحات الخاصة بالفئة عادةً في ملف الترويسة (Header File .h) لتسهيل إعادة استخدامها عبر ملفات المصدر.",
+"المُنشئ (Constructor) هو الدالة الخاصة التي يستدعيها المترجم تلقائيًا بمجرد إنشاء الكائن لتهيئة بياناته.",
+"المُنشئ (Constructor) ليس له نوع إرجاع (Return Type) إطلاقًا، حتى void غير مسموح به.",
+"إذا لم تكتب أي مُنشئ للفئة، يقوم المترجم بتوليد مُنشئ افتراضي ضمني (Default Constructor) بدون معاملات.",
+"المُنشئ الذي يستقبل معاملات لتهيئة الكائن بقيم ابتدائية مخصصة يُسمى Parameterized Constructor.",
+"الهادم (Destructor) يحمل نفس اسم الفئة مسبوقًا بعلامة المدة (~)؛ لذا فهو ~Employee().",
+"الهوادم لا تأخذ معاملات ولا يمكن تحميلها زائدًا ولا تعيد قيمة، وتُستدعى تلقائيًا عند انتهاء عمر الكائن.",
+"تم إنشاء كائنين (e1 وe2)؛ لذلك يُستدعى المُنشئ مرتين، مرة لكل كائن.",
+"إنشاء كائن جديد وتهيئته بنسخة من كائن موجود بنفس النوع (Student s2 = s1;) يستدعي مُنشئ النسخ (Copy Constructor).",
+"الوراثة هي آلية تسمح لفئة مشتقة (Derived) باكتساب خصائص ودوال فئة أساسية (Base).",
+"الفئة التي تقوم بالوراثة وتستقبل الأعضاء تُسمى الفئة المشتقة (Derived Class).",
+"الفائدة الجوهرية للوراثة هي إعادة استخدام الشيفرة البرمجية (Code Reusability) وتجنب تكرارها.",
+"الأنواع الخمسة القياسية في C++ هي: المفردة، المتعددة، متعددة المستويات، الهرمية، والهجينة؛ ولا يوجد نوع باسم Circular.",
+"الصيغة الصحيحة في C++ هي استخدام النقطتين الرأسيتين متبوعتين بوضع الرؤية واسم الفئة الأساسية.",
+"تدعم C++ ثلاثة أوضاع رؤية للوراثة وهي: public وprivate وprotected.",
+"العضو الخاص (private) في الفئة الأساسية لا يمكن الوصول إليه مباشرة لا من الفئة المشتقة ولا من خارج الفئة.",
+"العضو المحمي (protected) يجمع بين الحماية والمرونة: متاح داخل الفئة نفسها وداخل الفئات المشتقة منها فقط.",
+"في الوراثة العامة، تحافظ الأعضاء العامة في الفئة الأساسية على صفتها العامة (public) في الفئة المشتقة.",
+"في الوراثة المحمية، تتحول الأعضاء العامة في الفئة الأساسية إلى أعضاء محمية (protected) في الفئة المشتقة.",
+"في الوراثة الخاصة، تتحول الأعضاء العامة والمحمية معًا إلى أعضاء خاصة (private) داخل الفئة المشتقة.",
+"وضع الرؤية الافتراضي عند وراثة class بدون كتابة المحدد هو private.",
+"تتيح الدوال العامة التحقق من القيم قبل إسنادها للبيانات الخاصة، مما يمنع القيم الخاطئة أو غير المنطقية.",
+"المحدد protected هو الوحيد الذي يسمح للفئات المشتقة بالوصول ويمنع الكائنات الخارجية العادية.",
+"في الوراثة المفردة (Single Inheritance)، ترث الفئة المشتقة من فئة أساسية مباشرة واحدة فقط.",
+"تسلسل الوراثة في سلسلة خطية (A → B → C) يُعرف بالوراثة متعددة المستويات (Multilevel Inheritance).",
+"الصيغة القياسية في C++ هي class Report : public Document (بينما extends خاصة بلغات مثل Java).",
+"إذا ورثت فئة من فئتين تمتلكان دالة بنفس الاسم، لا يعرف المترجم أيهما يستدعي فيحدث خطأ التباس (Ambiguity Error).",
+"يُستخدم معامل النطاق (::) لتحديد الفئة الأساسية المقصودة عند استدعاء عضو مشترك الاسم.",
+"تحول الوراثة الخاصة جميع الأعضاء العامة الموروثة إلى خاصة (private) داخل الفئة المشتقة.",
+"الجمع بين البيانات الخاصة والدوال العامة هو التعريف التطبيقي للتغليف وإخفاء البيانات (Encapsulation / Data Hiding).",
+"الوراثة الهجينة هي دمج أكثر من نمط وراثة معًا (مثل الهرمية مع المتعددة).",
+"يمكن للفئة المشتقة الوصول غير المباشر للعضو الخاص عبر استدعاء الدوال العامة التي توفرها الفئة الأساسية.",
+"الكلمة اليونانية Polymorphism تعني حرفيًا تعدد الأشكال (Many Forms).",
+"الوراثة الهرمية تحدث عندما تشترك عدة فئات مشتقة في الوراثة من فئة أساسية واحدة.",
+"التحميل الزائد للدوال (Function Overloading) يُحسم أثناء الترجمة؛ لذا فهو مثال على Compile-time Polymorphism.",
+"تجاوز الدوال (Function Overriding) مع الدوال الافتراضية يُحسم وقت التشغيل (Runtime Polymorphism).",
+"لأن القرار يُتخذ أثناء الترجمة (Compile Time)، يُعرف أيضًا بالربط المبكر أو الساكن (Early/Static Binding).",
+"لأن القرار يُتخذ أثناء التشغيل (Run Time)، يُعرف أيضًا بالربط الديناميكي أو المتأخر (Dynamic/Late Binding).",
+"في التحميل الزائد، تشترك الدوال في نفس الاسم وتختلف في قائمة المعاملات (العدد أو النوع أو الترتيب).",
+"تجاوز الدوال يحدث عندما تعيد الفئة المشتقة تعريف دالة بنفس الاسم والتوقيع (Signature) الموجودين في الفئة الأساسية.",
+"الكلمة المفتاحية virtual هي التي تُمكّن الربط الديناميكي وتعدد الأشكال وقت التشغيل.",
+"الربط وقت الترجمة أسرع لكنه أقل مرونة، بينما الربط وقت التشغيل أبطأ قليلًا لكنه أكثر مرونة.",
+"يعتمد التمييز بين الدوال المُحمّلة زائدًا على عدد أو نوع أو ترتيب المعاملات فقط، ولا يكفي اختلاف نوع الإرجاع وحده.",
+"يُحسّن التحميل الزائد قابلية قراءة الكود عبر استخدام اسم واحد منطقي لنفس العملية على أنواع بيانات مختلفة.",
+"بما أن الدالة virtual والمؤشر يشير فعليًا لكائن مشتق، تُنفّذ النسخة المتجاوَزة في الفئة المشتقة (Derived Override).",
+"تُستخدم الوراثة الهرمية عندما تشترك عدة كلاسات مختلفة في خصائص فئة أساسية واحدة.",
+"Hierarchical وصف لنوع من الوراثة وليس نوعًا من أنواع تعدد الأشكال (Polymorphism).",
+"معامل تحديد النطاق (::) من المعاملات التي يمنع معيار C++ تحميلها زائدًا (إضافة إلى . و.* و?: وsizeof).",
+"يمثل الكائن المُستدعي (*this) المعامل الأول ضمنيًا؛ لذلك تأخذ الدالة العضو معاملًا صريحًا واحدًا فقط.",
+"لا يمكن للمبرمجين اختراع معاملات جديدة في C++، بل يُسمح فقط بإعادة تعريف المعاملات الموجودة أصلًا.",
+"الزيادة القَبلية (Pre-increment) لا تأخذ معاملًا وهميًا int وتُعيد مرجعًا لنفس الكائن: ClassName& operator++().",
+"تخبر الكلمة virtual المترجم بتأجيل اختيار الدالة إلى وقت التشغيل تبعًا لنوع الكائن الفعلي المشار إليه.",
+"الربط المتأخر (Late Binding) يعني تحديد أي نسخة من الدالة ستُستدعى أثناء تنفيذ البرنامج (Runtime).",
+"يمكن لمؤشر الفئة الأساسية (Base-class Pointer) أن يشير إلى أي كائن من الفئات المشتقة منها بواجهة موحدة.",
+"تُحوَّل الدالة الافتراضية إلى خالصة (Pure Virtual) بوضع (= 0) في نهاية تصريحها.",
+"مجرد وجود دالة افتراضية خالصة واحدة على الأقل يجعل الفئة مجردة (Abstract Class) ولا يمكن إنشاء كائنات منها.",
+"الصيغة الصحيحة هي: virtual void show() = 0;.",
+"المحدد public يسمح بالوصول للعضو من أي مكان في البرنامج طالما الكائن متاح.",
+"الوصول المباشر للأعضاء الخاصة مقتصر فقط على دوال الأعضاء داخل نفس الفئة (أو الأصدقاء friend).",
+"التجريد هو الفصل بين الواجهة الخارجية (Interface) التي يستخدمها المبرمج وبين تفاصيل التنفيذ الداخلية (Implementation).",
+"استدعاء دالة جاهزة مثل pow() دون الحاجة لمعرفة الخوارزمية الداخلية لحسابها هو مثال كلاسيكي للتجريد.",
+"تُصرّح الدالة الافتراضية الخالصة باستخدام (= 0) ولا يُشترط وجود تنفيذ لها في الفئة الأساسية.",
+"الفئة التي تتضمن دالة افتراضية خالصة واحدة على الأقل تُصنّف كفئة مجردة (Abstract Class).",
+"الصيغة القياسية الوحيدة الصحيحة لتصريح دالة افتراضية خالصة هي: virtual void show() = 0;.",
+"المحدد public يتيح الوصول للعضو من أي موضع مصرح به في البرنامج.",
+"لا يُسمح بالوصول المباشر للبيانات الخاصة إلا عبر دوال الأعضاء داخل الفئة نفسها.",
+"التجريد يفصل بين ما يفعله الكائن (الواجهة) وكيف يفعله (تفاصيل التنفيذ الداخلية).",
+"استخدام pow() من مكتبة الرياضيات دون الاطلاع على بنيتها الداخلية تطبيق مباشر للتجريد عبر ملفات الترويسة.",
+// ADDED EXP
+"الأعضاء الخاصة في الفئة الأساسية لا يمكن الوصول إليها مباشرة، ولكن يمكن الوصول إليها بشكل غير مباشر عبر الدوال العامة.",
+"الفئة (Class) هي القالب أو المخطط الذي تُنشأ منه الكائنات.",
+"الكائن هو نسخة فعلية (Instance) من الفئة.",
+"التجريد (Abstraction) يخفي تفاصيل التنفيذ المعقدة ويظهر الأساسيات فقط.",
+"التغليف (Encapsulation) يجمع البيانات والدوال المرتبطة بها في وحدة واحدة هي الكلاس.",
+"الوراثة (Inheritance) تتيح إعادة استخدام الكود والخصائص من فئة لأخرى.",
+"b1 هو كائن (Object) من الفئة LibraryBook.",
+"كل كائن يمتلك نسخته الخاصة من البيانات، فتغيير account1 لا يؤثر على account2.",
+"تضمن const أن الدالة للعرض فقط ولا تقوم بتعديل بيانات الكائن.",
+"الفئة هي التصميم/القالب والكائن هو المثيل الفعلي المنشأ منها.",
+"لأن دوال الأعضاء داخل نفس الفئة تمتلك صلاحية الوصول المباشر للأعضاء الخاصة.",
+"تم إنشاء كائنين، فيُستدعى المُنشئ مرتين.",
+"تُنشأ الكائنات وتطبع AA ثم تُهدم وتطبع BB.",
+"بمجرد تعريف مُنشئ بمعاملات، لا يولد المترجم المُنشئ الافتراضي تلقائياً فيحدث خطأ ترجمة.",
+"المحدد private يمنع الوصول من خارج الفئة.",
+"يُستخدم معامل النقطة (.) مع الكائن العادي للوصول للأعضاء العامة.",
+"دالة الإسناد (Setter/Mutator) لتعديل القيم الخاصة.",
+"دالة الاسترجاع (Getter/Accessor) لقراءة القيم الخاصة.",
+"المُنشئ يجب أن يطابق اسم الفئة تماماً.",
+"الهادم يبدأ دائماً برمز (~).",
+"نعم، عبر التحميل الزائد للمُنشئات (Constructor Overloading).",
+"لا، كل فئة تمتلك هادمًا واحدًا فقط بدون معاملات.",
+"معامل تحديد النطاق (::) يربط الدالة بفئتها.",
+"الوضع الافتراضي في class هو private.",
+"ترث الفئة المشتقة من الفئة الأساسية (Base Class).",
+"الكلمة المفتاحية class تُستخدم لتعريف الفئات.",
+"في الوراثة العامة تبقى الأعضاء المحمية كما هي protected.",
+"في الوراثة المحمية تتحول العامة إلى protected.",
+"في الوراثة الخاصة تتحول العامة إلى private.",
+"إخفاء البيانات يتم بجعل المتغيرات private وإتاحة دوال public.",
+"مُنشئ النسخ (Copy Constructor) يهيئ كائنًا من آخر.",
+"يُستدعى الهادم تلقائيًا عند انتهاء نطاق الكائن أو حذفه.",
+"المُنشئات تقبل التحميل الزائد ولا تملك نوع إرجاع.",
+"تُهدم الكائنات المحلية بترتيب عكسي (LIFO).",
+"توضع تصريحات الفئات عادةً في ملفات (.h).",
+"البرمجة كائنية التوجه (OOP) تمثل الكيانات ككائنات.",
+"المُنشئ ذو المعاملات يهيئ الكائن بقيم ممررة إليه.",
+"الأعضاء المحمية متاحة داخل الفئة الأساسية والمشتقة فقط.",
+"المُنشئ الافتراضي يمكن استدعاؤه بدون معاملات.",
+"معامل تحديد النطاق هو (::).",
+"public متاح للخارج بينما private محصور داخل الفئة.",
+"المُنشئ الافتراضي لا يأخذ أي معاملات.",
+"الوراثة المتعددة تعني وراثة فئة من أكثر من فئة أساسية واحدة.",
+"لا، لا يمكن الوصول المباشر للأعضاء الخاصة في الفئة الأساسية.",
+"الفئة الأساسية هي الفئة الأم التي يُورث منها.",
+"الفئة المشتقة هي الفئة الابنة التي ترث الخصائص.",
+"التحميل الزائد للمُنشئات (Constructor Overloading) يتيح تعدد المُنشئات.",
+"التجريد يخفي التفاصيل الداخلية ويعرض الوظائف الأساسية فقط.",
+"نعم، يمكن للفئة أن تمتلك أكثر من مُنشئ بقوائم معاملات مختلفة."
+];
+
+// ==================== ADDED: 61 TRUE / FALSE QUESTIONS ====================
+const tfData = [
+// L1 (8)
+["L1 • OOP Basics", "C++ was originally developed by Bjarne Stroustrup to add OOP features to C.", "طُوّرت لغة C++ في الأصل لإضافة ميزات البرمجة كائنية التوجه إلى لغة C.", 0, "صحيح: C++ بُنيت كامتداد كائني التوجه فوق لغة C."],
+["L1 • OOP Basics", "Smalltalk is considered the first truly object-oriented programming language.", "تُعد لغة Smalltalk أول لغة برمجة كائنية التوجه بالكامل.", 0, "صحيح: Smalltalk هي أول لغة Pure OOP."],
+["L1 • OOP Basics", "An object only contains data and cannot contain functions.", "يحتوي الكائن على البيانات فقط ولا يمكنه احتواء الدوال.", 1, "خطأ: الكائن يجمع بين البيانات (Attributes) والدوال/السلوكيات (Methods)."],
+["L1 • OOP Basics", "A class is an instance created in memory at runtime.", "الفئة (Class) هي نسخة فعلية تُنشأ في الذاكرة وقت التشغيل.", 1, "خطأ: الكائن (Object) هو النسخة الفعلية، أما الفئة فهي المخطط (Blueprint)."],
+["L1 • OOP Basics", "Inheritance helps achieve code reusability.", "تساعد الوراثة في تحقيق إعادة استخدام الشيفرة البرمجية.", 0, "صحيح: هذا هو الهدف الرئيسي من الوراثة."],
+["L1 • OOP Basics", "Polymorphism means hiding internal details of a class.", "تعدد الأشكال يعني إخفاء التفاصيل الداخلية للفئة.", 1, "خطأ: هذا تعريف التجريد/التغليف، أما تعدد الأشكال فيعني أداء مهمة واحدة بطرق مختلفة."],
+["L1 • OOP Basics", "Abstraction shows only necessary functionality and hides details.", "التجريد يُظهر الوظائف الضرورية فقط ويخفي التفاصيل.", 0, "صحيح: يفصل التجريد الواجهة عن التفاصيل."],
+["L1 • OOP Basics", "Encapsulation wraps data and functions into a single unit.", "التغليف يدمج البيانات والدوال معًا في وحدة واحدة.", 0, "صحيح: الوحدة الواحدة هي الفئة (Class)."],
+// L2 (8)
+["L2 • Classes & Objects", "int, float, and double are examples of user-defined objects.", "تُعد int وfloat وdouble أمثلة على كائنات معرفّة من المستخدم.", 1, "خطأ: هي أنواع بيانات أساسية (Primitive Data Types)."],
+["L2 • Classes & Objects", "Multiple objects can be created from a single class.", "يمكن إنشاء عدة كائنات من فئة واحدة.", 0, "صحيح: الفئة قالب يمكن إنشاء أي عدد من الكائنات منه."],
+["L2 • Classes & Objects", "An object is an instance of a class.", "الكائن هو نسخة فعلية (Instance) من الفئة.", 0, "صحيح."],
+["L2 • Classes & Objects", "A class allocates memory for data members immediately when defined.", "تحجز الفئة ذاكرة لأعضاء البيانات فور تعريفها.", 1, "خطأ: تُحجز الذاكرة عند إنشاء كائن (Object) منها."],
+["L2 • Classes & Objects", "Attributes represent the state of an object.", "تمثل السمات (Attributes) حالة الكائن.", 0, "صحيح."],
+["L2 • Classes & Objects", "Behaviors of an object are implemented using member functions.", "تُنفّذ سلوكيات الكائن باستخدام دوال الأعضاء.", 0, "صحيح."],
+["L2 • Classes & Objects", "Student s1; is valid C++ syntax to create an object.", "العبارة Student s1; صحيحة لإنشاء كائن في C++.", 0, "صحيح."],
+["L2 • Classes & Objects", "By default, class members in C++ are public.", "افتراضيًا، أعضاء الفئة في C++ تكون عامة (public).", 1, "خطأ: الافتراضي في class هو private."],
+// L3 (8)
+["L3 • Encapsulation & Access", "The default access specifier in a C++ class is private.", "محدد الوصول الافتراضي داخل الفئة في C++ هو private.", 0, "صحيح."],
+["L3 • Encapsulation & Access", "A const member function is allowed to modify data members.", "يُسمح للدالة العضو الموسومة بـ const بتعديل أعضاء البيانات.", 1, "خطأ: const تمنع تعديل الكائن."],
+["L3 • Encapsulation & Access", "The scope resolution operator (::) defines member functions outside the class.", "يُستخدم معامل النطاق (::) لتعريف الدوال خارج الفئة.", 0, "صحيح."],
+["L3 • Encapsulation & Access", "A getter/accessor modifies private data members.", "دالة الاسترجاع (Getter) تعدّل أعضاء البيانات الخاصة.", 1, "خطأ: الـ Setter هو من يعدّل، والـ Getter يقرأ فقط."],
+["L3 • Encapsulation & Access", "The dot operator (.) accesses public members of an object.", "يُستخدم معامل النقطة (.) للوصول للأعضاء العامة للكائن.", 0, "صحيح."],
+["L3 • Encapsulation & Access", "Making data members private improves data protection.", "جعل أعضاء البيانات خاصة يحسّن حماية البيانات.", 0, "صحيح."],
+["L3 • Encapsulation & Access", "Class declarations are typically placed in header files (.h).", "توضع تصريحات الفئات عادةً في ملفات الترويسة (.h).", 0, "صحيح."],
+["L3 • Encapsulation & Access", "Private members can be accessed directly from main().", "يمكن الوصول للأعضاء الخاصة مباشرة من main().", 1, "خطأ: يجب الوصول إليها عبر دوال عامة."],
+// L4 (7)
+["L4 • Constructors & Destructors", "A constructor is called automatically when an object is created.", "يُستدعى المُنشئ تلقائيًا عند إنشاء كائن.", 0, "صحيح."],
+["L4 • Constructors & Destructors", "A constructor can have a void return type.", "يمكن أن يمتلك المُنشئ نوع إرجاع void.", 1, "خطأ: المُنشئ لا يملك أي نوع إرجاع إطلاقًا."],
+["L4 • Constructors & Destructors", "A destructor name begins with a tilde (~).", "يبدأ اسم الهادم بعلامة المدة (~).", 0, "صحيح."],
+["L4 • Constructors & Destructors", "Destructors can be overloaded in C++.", "يمكن تحميل الهوادم زائدًا في C++.", 1, "خطأ: كل فئة تملك هادمًا واحدًا فقط بلا معاملات."],
+["L4 • Constructors & Destructors", "A copy constructor initializes an object from another object of the same class.", "يهيئ مُنشئ النسخ كائنًا من كائن آخر من نفس الفئة.", 0, "صحيح."],
+["L4 • Constructors & Destructors", "Destructors take parameters just like parameterized constructors.", "تأخذ الهوادم معاملات مثل المُنشئات.", 1, "خطأ: الهوادم لا تقبل أي معاملات."],
+["L4 • Constructors & Destructors", "Local objects are destroyed in reverse order of creation (LIFO).", "تُهدم الكائنات المحلية بترتيب عكسي لإنشائها (LIFO).", 0, "صحيح."],
+// L5 (11)
+["L5 • Inheritance", "Inheritance allows a derived class to acquire features of a base class.", "تسمح الوراثة للفئة المشتقة باكتساب خصائص الفئة الأساسية.", 0, "صحيح."],
+["L5 • Inheritance", "The class being inherited from is called the derived class.", "الفئة التي يُورث منها تُسمى الفئة المشتقة.", 1, "خطأ: تُسمى الفئة الأساسية (Base Class)."],
+["L5 • Inheritance", "C++ supports circular inheritance as one of its five main types.", "تدعم C++ الوراثة الدائرية كأحد أنواعها الخمسة.", 1, "خطأ: الأنواع الخمسة هي المفردة، المتعددة، متعددة المستويات، الهرمية، والهجينة."],
+["L5 • Inheritance", "Private members of the base class are directly accessible in the derived class.", "الأعضاء الخاصة في الفئة الأساسية متاحة مباشرة في المشتقة.", 1, "خطأ: لا يمكن الوصول إليها مباشرة، بل بشكل غير مباشر عبر دوال عامة."],
+["L5 • Inheritance", "Protected members are accessible in both base and derived classes.", "الأعضاء المحمية متاحة في الفئة الأساسية والمشتقة معًا.", 0, "صحيح."],
+["L5 • Inheritance", "In public inheritance, public base members remain public.", "في الوراثة العامة، تبقى الأعضاء العامة عامة.", 0, "صحيح."],
+["L5 • Inheritance", "In protected inheritance, public base members become protected.", "في الوراثة المحمية، تتحول الأعضاء العامة إلى محمية.", 0, "صحيح."],
+["L5 • Inheritance", "In private inheritance, public base members become private.", "في الوراثة الخاصة، تتحول الأعضاء العامة إلى خاصة.", 0, "صحيح."],
+["L5 • Inheritance", "The default inheritance visibility mode for a class is public.", "وضع الرؤية الافتراضي للوراثة في الفئة هو public.", 1, "خطأ: الافتراضي في class هو private."],
+["L5 • Inheritance", "Inheritance reduces code duplication.", "تقلل الوراثة من تكرار الكود.", 0, "صحيح."],
+["L5 • Inheritance", "A derived class cannot add its own new members.", "لا يمكن للفئة المشتقة إضافة أعضاء جديدة خاصة بها.", 1, "خطأ: يمكنها إضافة بيانات ودوال جديدة."],
+// L6 (10)
+["L6 • Inheritance (cont.)", "In single inheritance, a derived class has exactly one direct base class.", "في الوراثة المفردة، تمتلك الفئة المشتقة فئة أساسية مباشرة واحدة.", 0, "صحيح."],
+["L6 • Inheritance (cont.)", "If C inherits from B and B inherits from A, this is multilevel inheritance.", "إذا ورثت C من B وB من A فهي وراثة متعددة المستويات.", 0, "صحيح."],
+["L6 • Inheritance (cont.)", "Multiple inheritance means one class inherits from multiple base classes.", "الوراثة المتعددة تعني وراثة فئة من عدة فئات أساسية.", 0, "صحيح."],
+["L6 • Inheritance (cont.)", "Two base classes with identical function names never cause ambiguity.", "وجود دالتين بنفس الاسم في فئتين أساسيتين لا يسبب أي التباس.", 1, "خطأ: يسبب خطأ التباس (Ambiguity Error)."],
+["L6 • Inheritance (cont.)", "The scope resolution operator (::) resolves ambiguity in multiple inheritance.", "معامل النطاق (::) يحل مشكلة الالتباس في الوراثة المتعددة.", 0, "صحيح."],
+["L6 • Inheritance (cont.)", "Hybrid inheritance is a combination of two or more inheritance types.", "الوراثة الهجينة هي دمج بين نوعين أو أكثر من الوراثة.", 0, "صحيح."],
+["L6 • Inheritance (cont.)", "The extends keyword is used in C++ for inheritance.", "تُستخدم الكلمة extends للوراثة في C++.", 1, "خطأ: C++ تستخدم النقطتين (:)."],
+["L6 • Inheritance (cont.)", "Protected members can be accessed directly through an outside object in main().", "يمكن الوصول للأعضاء المحمية مباشرة عبر كائن خارجي في main().", 1, "خطأ: محمية من الوصول الخارجي المباشر."],
+["L6 • Inheritance (cont.)", "Private base members can be accessed indirectly via public base methods.", "يمكن الوصول للأعضاء الخاصة الأساسية بشكل غير مباشر عبر دوال عامة.", 0, "صحيح."],
+["L6 • Inheritance (cont.)", "Encapsulation combines data hiding with controlled access.", "يجمع التغليف بين إخفاء البيانات والتحكم في الوصول إليها.", 0, "صحيح."],
+// L9 (10)
+["L9 • Virtual & Abstract", "The virtual keyword enables runtime polymorphism.", "الكلمة virtual تفعّل تعدد الأشكال وقت التشغيل.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "Late binding resolves function calls at compile time.", "الربط المتأخر يحسم استدعاء الدوال وقت الترجمة.", 1, "خطأ: يحسمها وقت التشغيل (Runtime)."],
+["L9 • Virtual & Abstract", "A base-class pointer can point to a derived-class object.", "يمكن لمؤشر الفئة الأساسية أن يشير إلى كائن مشتق.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "A pure virtual function is declared using = 0.", "يُصرّح عن الدالة الافتراضية الخالصة باستخدام = 0.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "A class with at least one pure virtual function is an abstract class.", "الفئة التي تحوي دالة افتراضية خالصة واحدة على الأقل تُسمى مجردة.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "You can create objects directly from an abstract class.", "يمكن إنشاء كائنات مباشرة من فئة مجردة.", 1, "خطأ: يمنع المترجم ذلك."],
+["L9 • Virtual & Abstract", "You can declare a pointer of an abstract class type.", "يمكن تعريف مؤشر من نوع فئة مجردة.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "A derived class that does not override a pure virtual function remains abstract.", "الفئة المشتقة التي لا تنفذ الدالة الخالصة تبقى مجردة.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "Data abstraction separates interface from implementation details.", "تجريد البيانات يفصل الواجهة عن تفاصيل التنفيذ.", 0, "صحيح."],
+["L9 • Virtual & Abstract", "Calling pow() without knowing its internal algorithm is an example of abstraction.", "استدعاء pow() دون معرفة خوارزميتها الداخلية مثال على التجريد.", 0, "صحيح."]
+];
+
+const outputs = [
+{
+  section:"L4 • Constructors",
+  q:"Predict the output: two local Test objects are created; each constructor prints “Constructor called” and each destructor prints “Destructor called”.",
+  ar:"توقع ناتج تنفيذ الكود: تم إنشاء كائنين محليين من الفئة Test؛ كل مُنشئ يطبع “Constructor called” وكل هادم يطبع “Destructor called”.",
+  code:`class Test {\npublic:\n    Test() { cout << "Constructor called" << endl; }\n    ~Test() { cout << "Destructor called" << endl; }\n};\nint main() {\n    Test t1;\n    Test t2;\n    return 0;\n}`,
+  options:[
+    "Constructor called\nConstructor called\nDestructor called\nDestructor called",
+    "Constructor called\nDestructor called\nConstructor called\nDestructor called",
+    "Constructor called\nConstructor called",
+    "Destructor called\nDestructor called\nConstructor called\nConstructor called"
+  ],
+  correct:0,
+  exp:"عند إنشاء t1 ثم t2، يُستدعى المُنشئ لكل منهما فورًا بالترتيب. وعند نهاية دالة main، يُستدعى الهادم لكل كائن بترتيب عكسي (t2 ثم t1)، وبما أن الاثنين يطبعان نفس الجملة يظهر سطران للبناء يليهما سطران للهدم.",
+  wrong:"الخيار الثاني يفترض هدم t1 قبل إنشاء t2 وهذا غير صحيح لأن كلاهما محلي داخل main. الخيار الثالث يتجاهل استدعاء الهادم تلقائيًا، والرابع يعكس ترتيب البناء والهدم.",
+  traceSummary:"هذا البرنامج يوضح دورة حياة الكائنات (Object Lifecycle) في C++: متى يُستدعى المُنشئ (Constructor) تلقائيًا عند الإنشاء، ومتى يُستدعى الهادم (Destructor) تلقائيًا عند انتهاء نطاق الدالة main()."
+},
+{
+  section:"L4 • Constructors",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Employee {\npublic:\n    Employee() { cout << "Default Constructor Invoked" << endl; }\n    Employee(int id) { cout << "Parameterized Constructor Invoked" << endl; }\n};\nint main() {\n    Employee e1;\n    Employee e2(101);\n    return 0;\n}`,
+  options:[
+    "Default Constructor Invoked\nParameterized Constructor Invoked",
+    "Parameterized Constructor Invoked\nDefault Constructor Invoked",
+    "Default Constructor Invoked\nDefault Constructor Invoked",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"الكائن e1 لم تُمرر له أي معاملات فيستدعي المُنشئ الافتراضي، أما الكائن e2 فمُرر له العدد الصحيح 101 فيستدعي المُنشئ ذا المعاملات.",
+  wrong:"الترتيب في الخيار الثاني معكوس. الخيار الثالث يتجاهل أن e2 يستقبل معاملًا، والرابع خطأ لأن التحميل الزائد للمُنشئات مسموح تمامًا.",
+  traceSummary:"يوضح هذا الكود فكرة التحميل الزائد للمُنشئات (Constructor Overloading) داخل الفئة Employee؛ وكيف يختار المترجم المُنشئ المناسب بناءً على وجود معاملات أو عدم وجودها عند إنشاء الكائن."
+},
+{
+  section:"L4 • Constructors",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Student {\n    string name;\npublic:\n    Student(string n) : name(n) {\n        cout << "Constructor for " << name << endl;\n    }\n    ~Student() { cout << "Destructor for " << name << endl; }\n};\nint main() {\n    Student s1("Ali");\n    Student s2("Sara");\n    return 0;\n}`,
+  options:[
+    "Constructor for Ali\nConstructor for Sara\nDestructor for Ali\nDestructor for Sara",
+    "Constructor for Ali\nConstructor for Sara\nDestructor for Sara\nDestructor for Ali",
+    "Constructor for Sara\nConstructor for Ali\nDestructor for Ali\nDestructor for Sara",
+    "Constructor for Ali\nDestructor for Ali\nConstructor for Sara\nDestructor for Sara"
+  ],
+  correct:1,
+  exp:"الكائنات المحلية في المكدس (Stack) تُنشأ بالترتيب (Ali ثم Sara) وتُهدم بترتيب عكسي LIFO (Sara أولًا ثم Ali).",
+  wrong:"الخيار الأول يفترض هدم Ali قبل Sara وهذا يخالف قاعدة LIFO في C++. الخيار الثالث يعكس ترتيب الإنشاء، والرابع يفترض أن كل كائن يُهدم قبل إنشاء التالي.",
+  traceSummary:"يُثبت هذا الكود قاعدة LIFO (آخر ما يُبنى هو أول ما يُهدم) في ذاكرة المكدس (Stack)، حيث نمرر اسم كل طالب حتى نميّز بالضبط أي كائن يتم بناؤه وأي كائن يتم هدمه."
+},
+{
+  section:"L6 • Inheritance",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Vehicle {\npublic:\n    int wheels = 4;\n    void move() { cout << "Moving\\n"; }\n};\nclass Car : public Vehicle {\npublic:\n    void show() {\n        cout << wheels << " wheels\\n";\n        move();\n    }\n};\nint main() {\n    Car c;\n    c.show();\n}`,
+  options:[
+    "4 wheels\nMoving",
+    "Moving\n4 wheels",
+    "4 wheels",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"الفئة Car ترث وراثيًا بشكل عام من Vehicle، لذلك تمتلك العضو wheels بقيمة 4 والدالة move(). الدالة show() تطبع عدد العجلات ثم تستدعي move().",
+  wrong:"الخيار الثاني يعكس ترتيب الطباعة داخل show(). الثالث يتجاهل استدعاء move()، والرابع خطأ لأن الوراثة العامة تجعل الوصول صحيحًا تمامًا.",
+  traceSummary:"مثال عملي على الوراثة العامة المفردة (Single Public Inheritance): الفئة Car ترث خاصية wheels والدالة move() من الفئة الأم Vehicle وتستخدمهما داخل دالتها الخاصة show()."
+},
+{
+  section:"L6 • Inheritance",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class A { public: void first() { cout << "A "; } };\nclass B : public A { public: void second() { cout << "B "; } };\nclass C : public B { public: void third() { cout << "C"; } };\nint main() {\n    C obj;\n    obj.first();\n    obj.second();\n    obj.third();\n}`,
+  options:[
+    "A B C",
+    "C B A",
+    "B C",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"هذه وراثة متعددة المستويات (Multilevel Inheritance): الفئة C ترث B، وB ترث A، لذا يستطيع الكائن obj من الفئة C استدعاء الدوال الثلاث بالترتيب: A B C.",
+  wrong:"الخيار الثاني يعكس ترتيب الاستدعاء. الثالث يفترض عدم وراثة C من A وهذا غير صحيح لأن الوراثة متعددة المستويات.",
+  traceSummary:"يوضح الكود الوراثة متعددة المستويات (Multilevel Inheritance) عبر سلسلة A → B → C، وكيف يكتسب الكائن النهائي obj جميع الدوال العامة من كل الطبقات الأعلى منه."
+},
+{
+  section:"L6 • Multiple Inheritance",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Camera {\npublic: void start() { cout << "Camera\\n"; }\n};\nclass GPS {\npublic: void start() { cout << "GPS\\n"; }\n};\nclass Drone : public Camera, public GPS {};\nint main() {\n    Drone d;\n    d.Camera::start();\n    d.GPS::start();\n}`,
+  options:[
+    "Camera\nGPS",
+    "GPS\nCamera",
+    "Ambiguity compilation error",
+    "Camera"
+  ],
+  correct:0,
+  exp:"استخدام معامل تحديد النطاق (::) مثل Camera::start() وGPS::start() أزال أي التباس (Ambiguity) في الوراثة المتعددة، فطُبعت Camera ثم GPS.",
+  wrong:"الخيار الثالث كان سيحدث لو كُتبت d.start() فقط دون تحديد الفئة. الخيار الثاني يعكس الترتيب، والرابع يتجاهل السطر الثاني.",
+  traceSummary:"يشرح هذا الكود كيفية حل مشكلة التباس الأسماء (Name Ambiguity) في الوراثة المتعددة باستخدام معامل النطاق (::) عندما ترث الفئة Drone دالتين بنفس الاسم start() من فئتين مختلفتين."
+},
+{
+  section:"L6 • Inheritance",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Counter {\nprivate:\n    int value = 2;\npublic:\n    void increment(int n) { value += n; }\n    void show() { cout << value << endl; }\n};\nint main() {\n    Counter c;\n    c.increment(3);\n    c.increment(4);\n    c.show();\n}`,
+  options:[
+    "9",
+    "7",
+    "2",
+    "6"
+  ],
+  correct:0,
+  exp:"تبدأ القيمة الابتدائية للمتغير value بالرقم 2. بعد increment(3) تصبح 5، ثم بعد increment(4) تصبح 9.",
+  wrong:"الخيار 7 يتجاهل القيمة الابتدائية 2 (يحسب 3+4 فقط). الخيار 2 يتجاهل الزيادتين، والرابع يحسب 2+4 فقط.",
+  traceSummary:"يوضح الكود مبدأ التغليف (Encapsulation): المتغير value محمي (private) ولا يمكن تعديله مباشرةً من main، بل يتغير فقط عبر الدالة العامة increment(n) ويُقرأ عبر show()."
+},
+{
+  section:"L7 • Overriding",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Parent {\npublic: void show() { cout << "Parent"; }\n};\nclass Child : public Parent {\npublic: void show() { cout << "Child"; }\n};\nint main() {\n    Child c;\n    c.show();\n}`,
+  options:[
+    "Child",
+    "Parent",
+    "ParentChild",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"الكائن c من نوع الفئة المشتقة Child، وقد أعادت الفئة Child تعريف الدالة show()؛ لذا فإن الاستدعاء المباشر c.show() ينفذ نسخة الفئة المشتقة Child.",
+  wrong:"نسخة Parent لا تُستدعى إلا لو طُلبت صراحةً عبر c.Parent::show(). ولا يحدث خطأ ترجمة لأن تجاوز الدوال (Overriding) مسموح.",
+  traceSummary:"مثال مباشر على تجاوز الدوال (Function Overriding): عند استدعاء دالة show() من كائن ابن Child مباشرةً، تقوم نسخته بإخفاء نسخة الفئة الأب Parent."
+},
+{
+  section:"L7 • Function Overloading",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Calculator {\npublic:\n    int sum(int a, int b) { return a + b; }\n    double sum(double a, double b) { return a + b; }\n};\nint main() {\n    Calculator calc;\n    cout << calc.sum(4, 5) << " ";\n    cout << calc.sum(2.5, 3.5);\n}`,
+  options:[
+    "9 6",
+    "9 6.0",
+    "9.0 6.0",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"الاستدعاء الأول (4, 5) يطابق النسخة التي تستقبل int ويعيد 9. الاستدعاء الثاني (2.5, 3.5) يطابق النسخة التي تستقبل double ويعيد 6.0، وcout في حالتها الافتراضية تطبع الأصفار العشرية الزائدة محذوفة فتظهر 6.",
+  wrong:"التحميل الزائد للدوال مسموح تمامًا عند اختلاف نوع المعاملات، وكائن cout الافتراضي لا يطبع .0 للأعداد الصحيحة القيمة.",
+  traceSummary:"يشرح هذا الكود تعدد الأشكال وقت الترجمة (Compile-time Polymorphism) عبر التحميل الزائد لدالة sum() لتعمل مع الأعداد الصحيحة (int) والعشرية (double)."
+},
+{
+  section:"L7 • Virtual Function",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Animal {\npublic:\n    virtual void sound() { cout << "Animal sound"; }\n};\nclass Cat : public Animal {\npublic:\n    void sound() override { cout << "Meow"; }\n};\nint main() {\n    Animal* ptr = new Cat();\n    ptr->sound();\n}`,
+  options:[
+    "Meow",
+    "Animal sound",
+    "Animal sound Meow",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"لأن الدالة sound() افتراضية (virtual) في الفئة الأساسية، يحدث ربط ديناميكي وقت التشغيل (Runtime Binding) ويجري استدعاء دالة الكائن الفعلي الذي يشير إليه المؤشر وهو Cat فتُطبع Meow.",
+  wrong:"لو لم تكن الكلمة virtual موجودة لكان الناتج Animal sound، لكن وجودها يوجه التنفيذ نحو نسخة الفئة المشتقة Cat.",
+  traceSummary:"أهم مثال على تعدد الأشكال وقت التشغيل (Runtime Polymorphism): استخدام مؤشر من نوع الفئة الأساسية Animal* مع الدالة الافتراضية virtual لتنفيذ دالة الفئة المشتقة Cat."
+},
+{
+  section:"L8 • Operator Overloading",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Box {\n    int length;\npublic:\n    Box(int l = 0) : length(l) {}\n    Box operator+(Box b) {\n        return Box(length + b.length);\n    }\n    void show() { cout << length << " "; }\n};\nint main() {\n    Box b1(10), b2(20), b3;\n    b3 = b1 + b2;\n    b1.show();\n    b2.show();\n    b3.show();\n}`,
+  options:[
+    "10 20 30",
+    "30 20 30",
+    "10 20 20",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"المعامل المحمّل زائدًا operator+ ينشئ كائن Box جديدًا ويُعيده دون تعديل قيم b1 أو b2 الأصلية. لذلك تبقى b1 بقيمة 10 وb2 بقيمة 20 وb3 تصبح 30.",
+  wrong:"الخيار الثاني يفترض خطأً أن b1 تعدلت لتصبح 30. الثالث يفترض عدم تنفيذ الجمع.",
+  traceSummary:"يشرح هذا الكود التحميل الزائد لمعامل الجمع الثنائي (+) في الفئة Box بحيث يمكنك جمع كائنين (b1 + b2) وإرجاع الناتج في كائن ثالث b3 دون المساس بالكائنين الأصليين."
+},
+{
+  section:"L8 • Operator Overloading",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Number {\n    int n;\npublic:\n    Number(int x = 0) : n(x) {}\n    Number operator-() { return -n; }\n    void display() { cout << n << endl; }\n};\nint main() {\n    Number num(15);\n    Number neg = -num;\n    num.display();\n    neg.display();\n}`,
+  options:[
+    "15\n-15",
+    "-15\n-15",
+    "-15\n15",
+    "15\n15"
+  ],
+  correct:0,
+  exp:"الدالة operator-() تعكس الإشارة وتُنشئ كائنًا جديدًا بالقيمة المعكوسة -15 يُخزن في neg، بينما الكائن الأصلي num يحتفظ بقيمته 15 دون تغيير.",
+  wrong:"الخطأ الشائع هو اعتقاد أن -num تغيّر قيمة num نفسها، والصحيح أنها تعيد كائنًا جديدًا فقط.",
+  traceSummary:"يوضح الكود التحميل الزائد لمعامل السالب الأحادي (Unary Minus operator-) وكيف يعيد كائنًا جديدًا بإشارة معكوسة مع بقاء الكائن الأصلي num كما هو."
+},
+{
+  section:"L9 • Virtual Functions",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class A {\npublic:\n    void display() { cout << "A" << endl; }\n};\nclass B : public A {\npublic:\n    void display() { cout << "B" << endl; }\n};\nint main() {\n    A* ptr;\n    B object;\n    ptr = &object;\n    ptr->display();\n}`,
+  options:[
+    "A",
+    "B",
+    "A\nB",
+    "Compilation error"
+  ],
+  correct:0,
+  exp:"الدالة display() غير افتراضية (ليست virtual)، لذا يتم اختيار الدالة وقت الترجمة اعتمادًا على نوع المؤشر الساكن (A*) لا نوع الكائن الفعلي (B)، فتُطبع A.",
+  wrong:"الخيار B يكون صحيحًا فقط إذا أضفنا الكلمة المفتاحية virtual أمام display() في الفئة A.",
+  traceSummary:"مثال فخ شهير في الامتحانات: بدون الكلمة المفتاحية virtual، يلتزم المترجم بالربط المبكر (Early Binding) ويستدعي دالة نوع المؤشر A* وليس نوع الكائن B."
+},
+{
+  section:"L9 • Virtual Functions",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Shape {\npublic:\n    virtual void draw() { cout << "Shape" << endl; }\n};\nclass Circle : public Shape {\npublic:\n    void draw() override { cout << "Circle" << endl; }\n};\nclass Square : public Shape {\npublic:\n    void draw() override { cout << "Square" << endl; }\n};\nint main() {\n    Shape* p1;\n    Shape* p2;\n    Shape shp;\n    Square sqr;\n    p1 = &shp;\n    p2 = &sqr;\n    p1->draw();\n    p2->draw();\n}`,
+  options:[
+    "Shape\nSquare",
+    "Shape\nShape",
+    "Circle\nSquare",
+    "Square\nShape"
+  ],
+  correct:0,
+  exp:"الدالة draw() افتراضية (virtual). المؤشر p1 يشير إلى كائن فعلي من نوع Shape فيطبع Shape، والمؤشر p2 يشير إلى كائن فعلي من نوع Square فيطبع Square.",
+  wrong:"الخيار Shape Shape يحدث فقط لو أُلغيت كلمة virtual. أما Circle فلم يُنشأ منها أي كائن في main.",
+  traceSummary:"يُطبق هذا الكود تعدد الأشكال (Polymorphism) عبر مؤشرين من نفس الفئة الأساسية Shape*؛ الأول يشير إلى Shape والثاني إلى Square، وبفضل virtual تُنفذ الدالة المناسبة لكل كائن فعلي."
+},
+{
+  section:"L5 • Inheritance",
+  q:"Predict the output and explain why the commented direct access is invalid:",
+  ar:"توقع ناتج تنفيذ الكود (ولماذا يُعد السطر المُعلّق r.sides خطأً برمجيًا):",
+  code:`class Shape {\npublic:\n    int sides = 4;\nprotected:\n    int colorCode = 255;\n};\nclass Rectangle : protected Shape {\npublic:\n    void printInfo() { cout << sides << " " << colorCode << endl; }\n};\nint main() {\n    Rectangle r;\n    r.printInfo();\n    // cout << r.sides; // Error\n    return 0;\n}`,
+  options:[
+    "4 255",
+    "255 4",
+    "4 0",
+    "Compilation error inside printInfo()"
+  ],
+  correct:0,
+  exp:"داخل الفئة Rectangle (وراثة protected) يمكن للدوال العضو الوصول إلى كل من sides وcolorCode وطباعتهما: 4 255. لكن من داخل main يُمنع r.sides لأن sides تحول إلى protected.",
+  wrong:"الترتيب في الخيار الثاني معكوس. ولا يحدث أي خطأ ترجمة داخل الدالة printInfo() نفسها.",
+  traceSummary:"يوضح الكود تأثير الوراثة المحمية (Protected Inheritance): الأعضاء العامة والمحمية في Shape تظل متاحة داخل دوال Rectangle مثل printInfo() لكنها تُمنع من الوصول المباشر في main."
+},
+{
+  section:"L8 • Operator Overloading",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Time {\n    int hours, minutes;\npublic:\n    Time(int h = 0, int m = 0) : hours(h), minutes(m) {}\n    Time operator+(Time t) {\n        minutes = minutes + t.minutes;\n        hours = hours + t.hours + minutes / 60;\n        minutes %= 60;\n        return Time(hours, minutes);\n    }\n    void display() { cout << hours << "h " << minutes << "m" << endl; }\n};\nint main() {\n    Time t1(2, 50), t2(1, 30), t3;\n    t3 = t1 + t2;\n    t3.display();\n    return 0;\n}`,
+  options:[
+    "4h 20m",
+    "3h 80m",
+    "3h 20m",
+    "4h 80m"
+  ],
+  correct:0,
+  exp:"مجموع الدقائق 50 + 30 = 80 دقيقة. القسمة الصحيحة 80 / 60 تضيف ساعة واحدة، وتصبح الدقائق المتبقية 80 % 60 = 20. والساعات 2 + 1 + 1 = 4، فيكون الناتج 4h 20m.",
+  wrong:"الخيار 3h 80m يتجاهل تحويل الدقائق لساعات. و3h 20m يتجاهل إضافة الساعة الناتجة من الدقائق.",
+  traceSummary:"مثال تطبيقي لتحميل معامل الجمع (+) لجمع وقتين (ساعات ودقائق) مع تحويل الدقائق الزائدة عن 60 إلى ساعات باستخدام القسمة الصحيحة (/) وباقي القسمة (%)."
+},
+{
+  section:"L9 • Virtual Functions",
+  q:"Will this code compile? Explain:",
+  ar:"هل سيُترجم (Compile) هذا الكود بنجاح؟",
+  code:`class Base {\npublic:\n    virtual void show() = 0;\n};\nint main() {\n    Base b;\n}`,
+  options:[
+    "Compilation error: Base is an abstract class; an object of it cannot be created.",
+    "Compiles and prints nothing.",
+    "Runtime error when main finishes.",
+    "Compiles and calls show() safely."
+  ],
+  correct:0,
+  exp:"الفئة Base تحتوي على دالة افتراضية خالصة (virtual void show() = 0)، ما يجعلها فئة مجردة (Abstract Class). في C++ يمنع المترجم إنشاء أي كائن مباشر من فئة مجردة.",
+  wrong:"هذا خطأ وقت الترجمة (Compilation Error) وليس خطأ وقت التشغيل، ولا يمكن تشغيل البرنامج إطلاقًا.",
+  traceSummary:"يوضح الكود قاعدة الفئة المجردة (Abstract Class): بمجرد وضع دالة افتراضية خالصة (= 0) داخل الفئة Base، تصبح غير قابلة للإنشاء المباشر (Cannot Instantiate)."
+},
+{
+  section:"L9 • Virtual Functions",
+  q:"Will this code compile? Explain:",
+  ar:"هل سيُترجم (Compile) هذا الكود بنجاح؟",
+  code:`class Base {\npublic:\n    virtual void show() = 0;\n};\nclass Derived : public Base { };\nint main() {\n    Derived d;\n}`,
+  options:[
+    "Compilation error: Derived is still abstract because it does not override show().",
+    "Compiles cleanly because Derived is empty.",
+    "Compiles and calls Base::show().",
+    "Runtime error only."
+  ],
+  correct:0,
+  exp:"بما أن الفئة المشتقة Derived لم تُعد تعريف (Override) الدالة الافتراضية الخالصة الموروثة show()، فإنها تظل فئة مجردة (Abstract Class) ولا يجوز إنشاء كائن منها.",
+  wrong:"لا يمكن إنشاء كائن من Derived إلا بعد تقديم تنفيذ كامل لكل دالة افتراضية خالصة موروثة.",
+  traceSummary:"استكمال لقاعدة الفئة المجردة: إذا ورثت فئة مشتقة Derived من فئة مجردة Base دون أن تعيد تعريف الدالة الخالصة show()، فإن Derived تبقى مجردة بدورها."
+},
+{
+  section:"L9 • Virtual Functions",
+  q:"Predict the output:",
+  ar:"توقع ناتج تنفيذ الكود التالي:",
+  code:`class Base {\npublic:\n    virtual void show() = 0;\n};\nclass Derived : public Base {\npublic:\n    void show() override { cout << "Derived"; }\n};\nint main() {\n    Base* ptr;\n    Derived object;\n    ptr = &object;\n    ptr->show();\n}`,
+  options:[
+    "Derived",
+    "Compilation error: Base is abstract.",
+    "Base",
+    "Prints nothing."
+  ],
+  correct:0,
+  exp:"لا يجوز إنشاء كائن من Base، لكن يجوز إنشاء مؤشر من نوعها (Base*) ليشير إلى كائن مشتق مكتمل التنفيذ (Derived). وعند استدعاء ptr->show() تُنفذ نسخة Derived.",
+  wrong:"خطأ الترجمة يحدث عند إنشاء كائن مثل Base b; وليس عند تعريف مؤشر Base* ptr.",
+  traceSummary:"الطريقة الصحيحة لاستخدام الفئات المجردة (Abstract Classes): تعريف مؤشر من الفئة المجردة Base* يشير إلى كائن من الفئة المشتقة Derived التي نفّذت الدالة show()."
+}
+];
+
+const allData = [
+  ...mcq.map((q, i) => ({
+    id: 'mcq_' + i,
+    type: 'mcq',
+    section: q[0],
+    question: q[1],
+    ar: mcqAr[i],
+    options: q[2],
+    correct: q[3],
+    exp: mcqExp[i],
+    wrong: "باقي الخيارات غير مطابقة للتعريف العلمي أو القواعد القياسية في لغة C++."
+  })),
+  ...tfData.map((q, i) => ({
+    id: 'tf_' + i,
+    type: 'tf',
+    section: q[0],
+    question: q[1],
+    ar: q[2],
+    options: ["True", "False"],
+    correct: q[3],
+    exp: q[4],
+    wrong: q[3] === 0 ? "العبارة صحيحة علميًا وفق قواعد لغة C++." : "العبارة خاطئة علميًا وفق قواعد لغة C++."
+  })),
+  ...outputs.map((q, i) => ({
+    id: 'out_' + i,
+    type: 'output',
+    section: q.section,
+    question: q.q,
+    ar: q.ar,
+    code: q.code,
+    options: q.options,
+    correct: q.correct,
+    exp: q.exp,
+    wrong: q.wrong,
+    traceSummary: q.traceSummary
+  }))
+];
+
+function sectionFilterKey(sec){
+  const s = String(sec);
+  const m = s.match(/\bL\s*0*(\d+)\b/i);
+  if (m) return String(Number(m[1]));
+  if (/midterm/i.test(s)) return 'midterm';
+  if (/oral/i.test(s)) return 'oral';
+  return '';
+}
+
+// Init dropdown & stats
+const keys = [...new Set(allData.map(x => sectionFilterKey(x.section)).filter(Boolean))];
+const numKeys = keys.filter(k => /^\d+$/.test(k)).sort((a,b)=>Number(a)-Number(b));
+const extraKeys = keys.filter(k => !/^\d+$/.test(k));
+const lecSel = document.getElementById('lectureFilter');
+[...numKeys, ...extraKeys].forEach(k => {
+  const o = document.createElement('option');
+  o.value = k;
+  o.textContent = /^\d+$/.test(k) ? `Lecture ${k}` : (k === 'midterm' ? 'Midterm' : 'Oral Quiz');
+  lecSel.appendChild(o);
+});
+
+function updateMenuCounts(){
+  const lv = lecSel.value;
+  const f = arr => lv === 'all' ? arr : arr.filter(x => sectionFilterKey(x.section) === lv);
+  const mc = f(allData.filter(x=>x.type==='mcq')).length;
+  const tf = f(allData.filter(x=>x.type==='tf')).length;
+  const oc = f(allData.filter(x=>x.type==='output')).length;
+  document.getElementById('menuMcqCount').textContent = `${mc} سؤال`;
+  document.getElementById('menuTfCount').textContent = `${tf} سؤال`;
+  document.getElementById('menuOutCount').textContent = `${oc} سؤال`;
+  document.getElementById('menuAllCount').textContent = `${mc+tf+oc} سؤال`;
+}
+lecSel.addEventListener('change', updateMenuCounts);
+
+document.getElementById('statTotal').textContent = `إجمالي الأسئلة: ${allData.length}`;
+document.getElementById('statMcq').textContent = `اختيار من متعدد (MCQ): ${mcq.length}`;
+document.getElementById('statTf').textContent = `صح أو خطأ (T/F): ${tfData.length}`;
+document.getElementById('statOut').textContent = `تتبع ناتج الكود (Output): ${outputs.length}`;
+document.getElementById('footInfo').textContent = `Programming Language II • Total: ${allData.length} questions (${mcq.length} MCQ + ${tfData.length} T/F + ${outputs.length} Output)`;
+updateMenuCounts();
+
+// Quiz state
+let activeList = [];
+let curIdx = 0;
+let answers = {};
+let traceStep = 0;
+let traceMeta = [];
+let traceTimer = null;
+
+function startQuiz(mode){
+  document.getElementById('menuNotice').innerHTML = '';
+  const lv = lecSel.value;
+  let list = allData.filter(x => {
+    if (mode !== 'all' && x.type !== mode) return false;
+    if (lv !== 'all' && sectionFilterKey(x.section) !== lv) return false;
+    return true;
+  });
+  if (!list.length){
+    const label = lv === 'all' ? '' : (/^\d+$/.test(lv) ? ' ضمن Lecture '+lv : ' ضمن '+lv);
+    document.getElementById('menuNotice').innerHTML =
+      `<div class="empty-msg">لا توجد أسئلة متوفرة في هذا القسم${label}.</div>`;
+    return;
+  }
+  activeList = list;
+  curIdx = 0;
+  answers = {};
+  showView('quizView');
+  renderCurrent();
+}
+
+function startWrongOnly(){
+  const wrongs = activeList.filter((q, i) => answers[i] !== undefined && answers[i] !== q.correct);
+  if (!wrongs.length) return;
+  activeList = wrongs;
+  curIdx = 0;
+  answers = {};
+  showView('quizView');
+  renderCurrent();
+}
+
+function retryCurrentQuiz(){
+  curIdx = 0;
+  answers = {};
+  showView('quizView');
+  renderCurrent();
+}
+
+function goHome(){
+  stopTracePlay();
+  showView('menuView');
+}
+
+function showView(id){
+  ['menuView','quizView','resultView'].forEach(v => {
+    document.getElementById(v).classList.toggle('hidden', v !== id);
+  });
+}
+
+function renderGrid(){
+  const grid = document.getElementById('qGrid');
+  grid.innerHTML = '';
+  let ok=0, bad=0;
+  activeList.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.className = 'qnum';
+    b.textContent = i + 1;
+    if (answers[i] !== undefined){
+      if (answers[i] === q.correct){ b.classList.add('answered-correct'); ok++; }
+      else { b.classList.add('answered-wrong'); bad++; }
+    }
+    if (i === curIdx) b.classList.add('current');
+    b.onclick = () => { stopTracePlay(); curIdx = i; renderCurrent(); };
+    grid.appendChild(b);
+  });
+  document.getElementById('scoreOk').textContent = `✓ صحيح: ${ok}`;
+  document.getElementById('scoreBad').textContent = `✗ خطأ: ${bad}`;
+  document.getElementById('scoreLeft').textContent = `متبقي: ${activeList.length - ok - bad}`;
+}
+
+function renderCurrent(){
+  stopTracePlay();
+  const q = activeList[curIdx];
+  document.getElementById('qCounter').textContent = `سؤال ${curIdx + 1} من ${activeList.length}`;
+  const typeLabel = q.type === 'mcq' ? 'MCQ' : (q.type === 'tf' ? 'TRUE/FALSE' : 'OUTPUT');
+  document.getElementById('qTag').textContent = `${q.section} • ${typeLabel}`;
+  document.getElementById('qTextEn').textContent = q.question;
+  document.getElementById('qTextAr').textContent = q.ar;
+
+  const codeEl = document.getElementById('qCode');
+  const traceWrap = document.getElementById('traceTriggerWrap');
+  const traceBox = document.getElementById('traceBox');
+  traceBox.classList.remove('open');
+
+  if (q.code){
+    codeEl.textContent = q.code;
+    codeEl.classList.remove('hidden');
+    traceWrap.classList.remove('hidden');
+  } else {
+    codeEl.classList.add('hidden');
+    traceWrap.classList.add('hidden');
+  }
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = '';
+  const answered = answers[curIdx] !== undefined;
+  const chosen = answers[curIdx];
+
+  q.options.forEach((opt, j) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (q.type === 'output' ? ' is-output' : '');
+    btn.innerHTML = `<span class="opt-letter">${'ABCD'[j]}</span><span class="opt-text">${esc(opt)}</span>`;
+    if (answered){
+      btn.disabled = true;
+      if (j === q.correct) btn.classList.add('correct');
+      else if (j === chosen) btn.classList.add('wrong');
+      else btn.classList.add('disabled-dim');
+    } else {
+      btn.onclick = () => selectAnswer(j);
+    }
+    optsWrap.appendChild(btn);
+  });
+
+  const exBox = document.getElementById('explainBox');
+  if (answered){
+    const isOk = chosen === q.correct;
+    exBox.className = `explain-box open ${isOk ? 'good' : 'bad'}`;
+    document.getElementById('explainTitle').textContent = isOk
+      ? '✓ إجابة صحيحة'
+      : `✗ إجابة خاطئة — الإجابة الصحيحة هي (${'ABCD'[q.correct]})`;
+    document.getElementById('explainBody').innerHTML = `<strong>سبب صحة الإجابة:</strong> ${esc(q.exp)}`;
+    document.getElementById('explainWrong').innerHTML = `<strong>تحليل الخيارات الأخرى:</strong> ${esc(q.wrong)}`;
+  } else {
+    exBox.className = 'explain-box';
+  }
+
+  document.getElementById('btnPrev').disabled = curIdx === 0;
+  document.getElementById('btnNext').textContent =
+    curIdx === activeList.length - 1 ? 'عرض النتيجة النهائية ←' : 'السؤال التالي (Next) ←';
+
+  renderGrid();
+}
+
+function selectAnswer(j){
+  answers[curIdx] = j;
+  renderCurrent();
+}
+
+function moveQ(delta){
+  if (delta === 1 && curIdx === activeList.length - 1){
+    finishQuiz();
+    return;
+  }
+  const n = curIdx + delta;
+  if (n >= 0 && n < activeList.length){
+    curIdx = n;
+    renderCurrent();
+  }
+}
+
+function finishQuiz(){
+  stopTracePlay();
+  let ok = 0, bad = 0, skipped = 0;
+  activeList.forEach((q, i) => {
+    if (answers[i] === undefined) skipped++;
+    else if (answers[i] === q.correct) ok++;
+    else bad++;
+  });
+  const total = activeList.length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+
+  document.getElementById('resTotal').textContent = total;
+  document.getElementById('resCorrect').textContent = ok;
+  document.getElementById('resWrong').textContent = bad;
+  document.getElementById('resSkipped').textContent = skipped;
+  document.getElementById('resultPercent').textContent = pct + '%';
+  document.getElementById('resultHeading').textContent = pct >= 85 ? 'أداء ممتاز' : (pct >= 60 ? 'نتيجة جيدة جدًا' : 'تحتاج لمراجعة الأخطاء');
+  document.getElementById('resultSubtitle').textContent = `أجبت إجابة صحيحة على ${ok} من أصل ${total} سؤال.`;
+  document.getElementById('btnRetryWrong').classList.toggle('hidden', bad === 0);
+  showView('resultView');
+}
+
+// ==================== SMART C++ CODE TRACER ====================
+function buildSmartTrace(q){
+  const raw = q.code.replace(/\r/g,'');
+  const lines = [];
+
+  if (!/#include\s*<iostream>/.test(raw)){
+    lines.push({
+      text:'#include <iostream>',
+      isAuto:true,
+      role:'البنية الأساسية لـ C++',
+      desc:'أُضيف تلقائيًا لأن الكود يستخدم cout للطباعة: هذه المكتبة القياسية هي المسؤولة عن عمليات الإدخال والإخراج في C++.'
+    });
+  }
+  if (/\bstring\b/.test(raw) && !/#include\s*<string>/.test(raw)){
+    lines.push({
+      text:'#include <string>',
+      isAuto:true,
+      role:'البنية الأساسية لـ C++',
+      desc:'أُضيف تلقائيًا لأن الكود يتعامل مع نصوص من نوع string (مثل أسماء الطلاب أو البيانات النصية).'
+    });
+  }
+  if (!/using\s+namespace\s+std/.test(raw)){
+    lines.push({
+      text:'using namespace std;',
+      isAuto:true,
+      role:'البنية الأساسية لـ C++',
+      desc:'أُضيف تلقائيًا للسماح باستخدام cout وendl وstring مباشرةً دون كتابة البادئة std:: قبل كل أمر.'
+    });
+  }
+  if (lines.length) lines.push({text:'', isAuto:true, role:'تنظيم الكود', desc:'فاصل بين ترويسات المكتبات القياسية وبداية تعريف الكلاسات.'});
+
+  let currentClass = null;
+  let inMain = false;
+  const rawLines = raw.split('\n');
+
+  rawLines.forEach(line => {
+    const t = line.trim();
+    let role = 'تنفيذ';
+    let desc = '';
+
+    const classInherit = t.match(/^class\s+(\w+)\s*:\s*(.+?)(?:\{|;|$)/);
+    const classSimple = t.match(/^class\s+(\w+)/);
+
+    if (!t){
+      role = 'تنظيم';
+      desc = 'سطر فارغ للفصل البصري بين أجزاء الكود.';
+    } else if (t.startsWith('//')){
+      role = 'ملاحظة / خطأ مقصود';
+      desc = `تعليق توضيحي يوضح للمبرمج سببًا مهمًا أو سطرًا سيسبب خطأً لو أزلنا علامة // (${t.replace(/^\/\//,'').trim()}).`;
+    } else if (classInherit){
+      currentClass = classInherit[1];
+      const inh = classInherit[2].trim();
+      role = `تعريف فئة مشتقة (${currentClass})`;
+      desc = `هنا نبني الكلاس المشتق <b>${currentClass}</b> ليرث من <b>${esc(inh)}</b>، بحيث يكتسب خصائصه ودواله دون إعادة كتابتها.`;
+    } else if (classSimple){
+      currentClass = classSimple[1];
+      role = `تعريف فئة (${currentClass})`;
+      desc = `هنا نعرّف القالب الأساسي <b>${currentClass}</b> الذي سيحدد البيانات والسلوكيات التي سيمتلكها كل كائن ننشئه منه داخل main().`;
+    } else if (/^int\s+main\s*\(/.test(t)){
+      inMain = true; currentClass = null;
+      role = 'نقطة انطلاق البرنامج';
+      desc = 'هنا يبدأ التنفيذ الفعلي للبرنامج في الذاكرة؛ كل الكلاسات السابقة كانت مجرد تصميم، وداخل main() سننشئ الكائنات ونستدعي الدوال.';
+    } else if (/^(public|private|protected)\s*:/.test(t)){
+      const acc = t.replace(':','').trim();
+      const map = {
+        public:'عامة (public): يمكن استدعاؤها واستخدامها من أي كائن داخل main() أو خارج الكلاس.',
+        private:'خاصة (private): محمية داخل الكلاس فقط لتطبيق مبدأ التغليف (Encapsulation) ومنع التعديل العشوائي من الخارج.',
+        protected:'محمية (protected): متاحة داخل الكلاس الحالي والكلاسات التي ترث منه فقط، وممنوعة على الكائنات الخارجية.'
+      };
+      role = `محدد وصول (${acc})`;
+      desc = `نحدد أن الأعضاء القادمة داخل <b>${currentClass||'الكلاس'}</b> ستكون ${map[acc]}`;
+    } else if (/^~\w+\s*\(/.test(t)){
+      const nm = t.match(/^~(\w+)/)[1];
+      role = `هادم (Destructor) لـ ${nm}`;
+      desc = `هذه الدالة الخاصة <b>~${nm}()</b> تُستدعى تلقائيًا عند انتهاء عمر الكائن في main() لتنظيف الذاكرة؛ وعند وجود أكثر من كائن محلي تُستدعى بترتيب عكسي (LIFO).`;
+    } else if (currentClass && new RegExp(`^${currentClass}\\s*\\(`).test(t)){
+      const hasParams = !new RegExp(`^${currentClass}\\s*\\(\\s*\\)`).test(t);
+      role = hasParams ? `مُنشئ بمعاملات (${currentClass})` : `مُنشئ افتراضي (${currentClass})`;
+      desc = hasParams
+        ? `مُنشئ (Constructor) يستقبل قيمًا ابتدائية عند إنشاء كائن من <b>${currentClass}</b> لتهيئة بياناته مباشرةً.`
+        : `مُنشئ افتراضي (Default Constructor) يعمل تلقائيًا لحظة إنشاء أي كائن من <b>${currentClass}</b> بدون تمرير معاملات.`;
+    } else if (/operator\s*\+/.test(t)){
+      role = 'تحميل زائد لمعامل (+)';
+      desc = `هنا نعيد تعريف معامل الجمع (+) ليعرف المترجم كيف يجمع كائنين من نوع <b>${currentClass||'الكلاس'}</b> كما لو كانا أرقامًا عادية.`;
+    } else if (/operator\s*-/.test(t)){
+      role = 'تحميل زائد لمعامل (-)';
+      desc = `هنا نعيد تعريف علامة السالب الأحادية (-) لتُرجع نسخة جديدة من كائن <b>${currentClass||'الكلاس'}</b> بإشارة معكوسة دون إفساد الكائن الأصلي.`;
+    } else if (/virtual\b.*=\s*0/.test(t)){
+      const fn = (t.match(/(\w+)\s*\(/)||['','الدالة'])[1];
+      role = 'دالة افتراضية خالصة (Pure Virtual)';
+      desc = `بكتابة <b>= 0</b> في نهاية <b>${fn}()</b>، تحوّلت الفئة <b>${currentClass||'الأساسية'}</b> إلى فئة مجردة (Abstract Class) لا يمكن إنشاء كائن مباشر منها، ويجب على أي فئة مشتقة تنفيذها.`;
+    } else if (/\bvirtual\b/.test(t)){
+      const fn = (t.match(/(\w+)\s*\(/)||['','الدالة'])[1];
+      role = 'دالة افتراضية (virtual)';
+      desc = `الكلمة <b>virtual</b> أمام <b>${fn}()</b> تُفعّل الربط المتأخر (Dynamic Binding)؛ أي عندما نستدعيها عبر مؤشر فئة أساسية، سيختار البرنامج نسخة الكائن الفعلي وقت التشغيل.`;
+    } else if (/\boverride\b/.test(t)){
+      const fn = (t.match(/(\w+)\s*\(/)||['','الدالة'])[1];
+      role = 'تجاوز دالة (override)';
+      desc = `الفئة المشتقة <b>${currentClass||''}</b> تقدم هنا نسختها الخاصة من الدالة <b>${fn}()</b> لتستبدل سلوك الفئة الأساسية عند استدعائها لكائن من نوعها.`;
+    } else if (/\bcout\s*<</.test(t)){
+      role = 'أمر طباعة للمخرجات (cout)';
+      desc = inMain
+        ? `نستدعي أمر الطباعة <b>cout</b> داخل main() لإظهار النتيجة الناتجة على شاشة المخرجات القياسية.`
+        : `أمر الطباعة <b>cout</b> هنا موضوع داخل جسم دالة في <b>${currentClass||'الكلاس'}</b>، وسينفذ فعليًا لحظة استدعاء هذه الدالة من داخل main().`;
+    } else if (inMain && /^return\b/.test(t)){
+      role = 'إنهاء البرنامج';
+      desc = 'تُعيد الدالة main() القيمة 0 لنظام التشغيل للدلالة على انتهاء البرنامج بنجاح؛ وقبل الإغلاق مباشرةً تُستدعى الهوادم (Destructors) لأي كائنات محلية بترتيب عكسي.';
+    } else if (inMain && /\bnew\s+(\w+)/.test(t)){
+      const cls = t.match(/\bnew\s+(\w+)/)[1];
+      role = 'إنشاء كائن ديناميكي (Heap)';
+      desc = `ننشئ هنا كائنًا فعليًا من الفئة <b>${cls}</b> في الذاكرة الديناميكية (Heap) ونجعل مؤشر الفئة الأساسية يشير إليه لتطبيق تعدد الأشكال (Polymorphism).`;
+    } else if (inMain && /(\w+)\s*\*\s*(\w+)/.test(t)){
+      const m = t.match(/(\w+)\s*\*\s*(\w+)/);
+      role = `تعريف مؤشر (${m[2]})`;
+      desc = `نعرّف مؤشرًا باسم <b>${m[2]}</b> من نوع الفئة <b>${m[1]}</b>. ملاحظة: المؤشر مسموح تعريفه حتى لو كانت الفئة مجردة (Abstract).`;
+    } else if (inMain && /(\w+)\s*->\s*(\w+)\s*\(/.test(t)){
+      const m = t.match(/(\w+)\s*->\s*(\w+)/);
+      role = `استدعاء عبر مؤشر (${m[1]}->${m[2]})`;
+      desc = `نستدعي الدالة <b>${m[2]}()</b> عبر المؤشر <b>${m[1]}</b>. إذا كانت الدالة <b>virtual</b> ستُنفذ نسخة الكائن الفعلي الذي يشير إليه المؤشر، وإلا ستُنفذ نسخة نوع المؤشر نفسه.`;
+    } else if (inMain && /(\w+)\.(\w+::)?(\w+)\s*\(/.test(t)){
+      const m = t.match(/(\w+)\.(\w+::)?(\w+)/);
+      role = `استدعاء دالة عضو (${m[3]})`;
+      desc = m[2]
+        ? `نستدعي الدالة <b>${m[3]}()</b> الخاصة بالفئة الأساسية <b>${m[2].replace('::','')}</b> تحديدًا عبر الكائن <b>${m[1]}</b> لتجنب التباس الأسماء.`
+        : `نستدعي الدالة العضو <b>${m[3]}()</b> على الكائن <b>${m[1]}</b> لتنفيذ السلوك الخاص بها.`;
+    } else if (inMain && /^\s*([A-Z]\w*)\s+(\w+)/.test(t)){
+      const m = t.match(/^\s*([A-Z]\w*)\s+(\w+)/);
+      role = `إنشاء كائن (${m[2]})`;
+      desc = `ننشئ الكائن <b>${m[2]}</b> من الفئة <b>${m[1]}</b>؛ فيتم حجز مساحة له في الذاكرة واستدعاء مُنشئه (Constructor) فورًا إذا كان الكلاس ليس مجردًا (Abstract).`;
+    } else if (/^(\};|\})$/.test(t)){
+      role = 'إغلاق نطاق';
+      desc = currentClass && !inMain ? `نهاية تعريف الفئة <b>${currentClass}</b>.` : 'نهاية الكتلة البرمجية الحالية.';
+    } else if (/^return\b/.test(t)){
+      role = 'إرجاع قيمة من الدالة';
+      desc = 'تُعيد الدالة القيمة الناتجة إلى المكان الذي تم استدعاؤها منه في الكود.';
+    } else if (/(int|double|string)\s+(\w+)/.test(t)){
+      const m = t.match(/(int|double|string)\s+(\w+)/);
+      role = `تعريف متغير (${m[2]})`;
+      desc = `نعرّف متغيرًا باسم <b>${m[2]}</b> من النوع <b>${m[1]}</b> لتخزين بيانات الكائن.`;
+    } else {
+      role = 'عملية برمجية';
+      desc = 'تنفيذ هذه التعليمة ضمن سياق الكلاس أو الدالة الحالية لتجهيز البيانات أو استدعاء السلوك المطلوب.';
+    }
+
+    lines.push({text:line, isAuto:false, role, desc});
+  });
+
+  return lines;
+}
+
+function toggleTrace(){
+  const box = document.getElementById('traceBox');
+  if (box.classList.contains('open')){ stopTracePlay(); box.classList.remove('open'); return; }
+  const q = activeList[curIdx];
+  if (!q.code) return;
+
+  traceMeta = buildSmartTrace(q);
+  traceStep = 0;
+
+  document.getElementById('traceOverview').innerHTML =
+    `<b>فكرة هذا الكود:</b> ${esc(q.traceSummary || 'تتبع تنفيذ فئات ودوال C++ داخل main().')}`;
+
+  document.getElementById('traceCode').innerHTML = traceMeta.map((item, n) =>
+    `<span class="trace-line ${item.isAuto?'auto-header':''}" id="tl_${n}"><span class="trace-ln">${n+1}</span><span>${esc(item.text) || ' '}</span></span>`
+  ).join('');
+
+  box.classList.add('open');
+  updateTrace();
+}
+
+function updateTrace(){
+  traceMeta.forEach((_, k) => {
+    const el = document.getElementById('tl_' + k);
+    if (el) el.classList.toggle('active', k === traceStep);
+  });
+  const cur = traceMeta[traceStep];
+  const q = activeList[curIdx];
+  document.getElementById('traceCount').textContent = `سطر ${traceStep + 1} / ${traceMeta.length}`;
+  document.getElementById('traceExplain').innerHTML =
+    `<span class="role-tag">${esc(cur.role)}</span><br>${cur.desc}`;
+
+  const ratio = traceStep / Math.max(1, traceMeta.length - 1);
+  const consoleEl = document.getElementById('traceOutput');
+  const fullAns = q.options[q.correct];
+  if (ratio < 0.65){
+    consoleEl.textContent = '— قيد تعريف الكلاسات / التحضير للتنفيذ —';
+  } else if (ratio < 0.92){
+    consoleEl.textContent = /Compilation error/.test(fullAns)
+      ? '⚠ خطأ وقت الترجمة (Compilation Error) قبل التشغيل'
+      : String(fullAns).split('\n')[0] + (String(fullAns).includes('\n') ? '\n...' : '');
+  } else {
+    consoleEl.textContent = fullAns;
+  }
+}
+
+function traceMove(dir){
+  stopTracePlay();
+  if (dir === 'restart') traceStep = 0;
+  else traceStep = Math.max(0, Math.min(traceMeta.length - 1, traceStep + dir));
+  updateTrace();
+}
+
+function stopTracePlay(){
+  if (traceTimer){ clearInterval(traceTimer); traceTimer = null; }
+  const b = document.getElementById('tracePlayBtn');
+  if (b) b.textContent = '▶ تشغيل تلقائي';
+}
+
+function toggleTracePlay(){
+  if (traceTimer){ stopTracePlay(); return; }
+  document.getElementById('tracePlayBtn').textContent = 'Ⅱ إيقاف مؤقت';
+  traceTimer = setInterval(() => {
+    if (traceStep >= traceMeta.length - 1){ stopTracePlay(); return; }
+    traceStep++;
+    updateTrace();
+  }, 1100);
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ==================== STUDY GUIDE COMPLETE MODULE ====================
+function showView(id){
+  ['menuView','quizView','resultView','studyMenuView','studyReaderView'].forEach(v => {
+    const el = document.getElementById(v);
+    if (el) el.classList.toggle('hidden', v !== id);
+  });
+}
+
+function checkChallenge(btn, isCorrect, feedbackId, msg){
+  const parent = btn.closest('.challenge-box');
+  parent.querySelectorAll('.ch-opt').forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'right' : 'wrong');
+  const fb = document.getElementById(feedbackId);
+  fb.style.display = 'block';
+  fb.innerHTML = (isCorrect ? '✅ <b>إجابة صح يا بطل!</b> ' : '❌ <b>قريبة، ركّز في دي:</b> ') + msg;
+}
+
+const studyChapters = [
+  {
+    id: 1,
+    tag: "Chapter 1",
+    title: "C++ Object-Oriented Programming Concepts",
+    subtitle: "النص الإنجليزي الأصلي + الترجمة البرمجية + الأكواد + تحدي سريع",
+    html: `
+      <div class="study-header-banner">
+        <span class="tag">CHAPTER 1</span>
+        <h2>C++ Object-Oriented Programming Concepts</h2>
+        <div class="sub-ar">مفاهيم البرمجة كائنية التوجه في C++ — الفئات، الكائنات، محددات الوصول، دوال const، و Getters/Setters</div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">1.0</span><h3>مقدمة البرمجة كائنية التوجه</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Original Text (English)</span>
+          <p>The main purpose of C++ is to introduce object-oriented programming to the C programming language. Object-oriented programming is a paradigm that provides concepts such as inheritance, data binding, polymorphism, etc. We call the programming paradigm where everything is represented as an object a truly object-oriented programming language. People consider Smalltalk the first truly object-oriented programming language.</p>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الترجمة البرمجية والشرح</span>
+          <p>الهدف الرئيسي من لغة C++ هو إدخال نمط البرمجة كائنية التوجه (Object-Oriented Programming - OOP) إلى لغة C الإجرائية. الـ OOP هو نمط برمجي يقدّم مفاهيم مثل الوراثة، ربط البيانات، وتعدد الأشكال. اللغة التي يُمثَّل فيها كل شيء ككائن تُسمى لغة كائنية التوجه بالكامل، وتُعد لغة <b>Smalltalk</b> أول لغة OOP حقيقية.</p>
+        </div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">1.1</span><h3>What is Object-Oriented Programming?</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Original Text (English)</span>
+          <p><strong>OOP (Object-Oriented Programming System):</strong> An object means a real-world computational entity such as a pen, chair, table, etc. Object-Oriented Programming is a methodology or paradigm to design a program using classes and objects. It simplifies software development and maintenance by providing some concepts: Object, Class, Inheritance, Polymorphism, Abstraction, Encapsulation.</p>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الترجمة البرمجية والشرح</span>
+          <p>نظام البرمجة كائنية التوجه هو منهجية لتصميم البرامج باستخدام الفئات (Classes) والكائنات (Objects)، ويُبسّط عملية تطوير وصيانة البرمجيات عبر 6 مفاهيم أساسية: الكائن، الفئة، الوراثة، تعدد الأشكال، التجريد، والتغليف.</p>
+        </div>
+      </div>
+
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Object &amp; Class</span>
+          <ul>
+            <li><strong>Object:</strong> An object is any entity with state and behavior. For example: chair, pen, table, keyboard, bike, etc. It can be physical and logical. An object is an entity created at runtime.</li>
+            <li><strong>Class:</strong> A collection of objects is called a class. It is a logical entity. A Class in C++ is the foundational element that leads to Object-Oriented programming. A class must access and use the user-defined data type's data members and member functions. An object's class acts as its blueprint.</li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الكائن والفئة</span>
+          <ul>
+            <li><strong>الكائن (Object):</strong> أي كيان يمتلك حالة/بيانات (State) وسلوكاً/وظائف (Behavior)، وقد يكون مادياً أو منطقياً. الأهم برمجياً: الكائن يُنشأ فعلياً في الذاكرة وقت التشغيل (Runtime).</li>
+            <li><strong>الفئة (Class):</strong> هي مجموعة الكائنات المتشابهة، وهي كيان منطقي (Logical Entity) يعمل كمخطط أو قالب (Blueprint) لتعريف أعضاء البيانات (Data Members) ودوال الأعضاء (Member Functions).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Inheritance, Polymorphism, Abstraction &amp; Encapsulation</span>
+          <ul>
+            <li><strong>Inheritance:</strong> When one object acquires all the properties and behaviors of the parent object. It provides code reusability. It is used to achieve runtime polymorphism. (Subclass / Derived Class inherits from Superclass / Base Class).</li>
+            <li><strong>Polymorphism:</strong> When one task is performed in separate ways. For example: to draw something e.g., shape or rectangle etc. The type of data utilized in the operation determines the behavior.</li>
+            <li><strong>Abstraction:</strong> Hiding internal details and showing functionality is known as abstraction. Data abstraction exposes only necessary information while concealing implementation or background information (e.g., phone call). In C++, we use abstract class and interface.</li>
+            <li><strong>Encapsulation:</strong> Binding (or wrapping) code and data into a unit. For example, different medicines are wrapped in a capsule, or divisions in a company (sales, finance, accounting).</li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">المفاهيم الأربعة الأساسية</span>
+          <ul>
+            <li><strong>الوراثة (Inheritance):</strong> اكتساب فئة مشتقة (Derived Class / Subclass) لخصائص وسلوكيات فئة أساسية (Base Class / Superclass). فائدتها الأساسية إعادة استخدام الكود (Code Reusability) وتحقيق تعدد الأشكال وقت التشغيل.</li>
+            <li><strong>تعدد الأشكال (Polymorphism):</strong> تنفيذ نفس المهمة أو الأمر بطرق مختلفة حسب نوع البيانات أو الكائن الذي يتعامل معه.</li>
+            <li><strong>التجريد (Abstraction):</strong> إخفاء تفاصيل التنفيذ الداخلية وإظهار الوظيفة الأساسية فقط للمستخدم (مثل إجراء مكالمة دون معرفة دوائر الهاتف الداخلية). يتحقق في C++ بـ Abstract Class و Interface.</li>
+            <li><strong>التغليف (Encapsulation):</strong> دمج البيانات والدوال التي تعالجها في وحدة واحدة (الكلاس)، تماماً مثل كبسولة الدواء أو أقسام الشركة المستقلة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="challenge-box">
+        <span class="ch-badge">🎮 Quick Challenge #1</span>
+        <div class="ch-q">لو بنوصف "المخطط الهندسي للسيارة" اللي مش بيحجز مساحة في الذاكرة لوحده، مقابل "العربية الـ BMW 1999" اللي اتنشأت فعلياً وقت التشغيل، أنهي مصطلح بيعبّر عن إيه؟</div>
+        <div class="ch-opts">
+          <button class="ch-opt" onclick="checkChallenge(this, true, 'fb1_1', 'المخطط المنطقي هو Class، والعربية الفعلية اللي اتنشأت في Runtime هي Object (Instance).')">المخطط = Class، والعربية الفعلية = Object</button>
+          <button class="ch-opt" onclick="checkChallenge(this, false, 'fb1_1', 'العكس! الـ Class هو القالب المنطقي، والـ Object هو الكيان الفعلي وقت التشغيل.')">المخطط = Object، والعربية الفعلية = Class</button>
+          <button class="ch-opt" onclick="checkChallenge(this, false, 'fb1_1', 'لا، Encapsulation هو تغليف البيانات والدوال داخل الفئة.')">الاثنين يُسمَّيا Encapsulation</button>
+        </div>
+        <div class="ch-feedback" id="fb1_1"></div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">1.2</span><h3>Advantages of OOP &amp; Overloading</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Original Text (English)</span>
+          <ul>
+            <li>OOPs make development and maintenance easier, whereas in Procedure-oriented programming language, it is difficult to manage if code grows as project size grows.</li>
+            <li>OOPs hide data, whereas procedure-oriented programming languages allow access to global data from anywhere.</li>
+            <li>OOPs provide the ability to simulate real-world events much more effectively.</li>
+            <li><strong>Overloading:</strong> Polymorphism also has a subset known as overloading. An existing operator or function is said to be overloaded when it is forced to operate on a new data type.</li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الترجمة البرمجية والشرح</span>
+          <ul>
+            <li>الـ OOP بتسهل التطوير والصيانة لما المشروع يكبر، بعكس البرمجة الإجرائية التي تصعب إدارتها.</li>
+            <li>الـ OOP تحمي البيانات وتخفيها (Data Hiding)، بينما البرمجة الإجرائية تسمح بالوصول للبيانات العامة (Global Data) من أي مكان.</li>
+            <li>الـ OOP تحاكي المشكلات الواقعية بكفاءة أكبر.</li>
+            <li><strong>التحميل الزائد (Overloading):</strong> جزء فرعي من تعدد الأشكال، ويعني جعل دالة أو معامل (Operator) موجود مسبقاً يعمل مع أنواع بيانات جديدة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">1.3</span><h3>Programming Paradigms (أنماط البرمجة)</h3></div>
+      <div class="study-table-wrap">
+        <table class="study-table">
+          <tr><th>Paradigm</th><th>Languages</th><th>Description (EN)</th><th>الشرح البرمجي</th></tr>
+          <tr><td class="ltr">Procedural</td><td class="ltr">BASIC, Pascal, COBOL, FORTRAN, Ada</td><td class="ltr">Emphasizes linear steps to solve a problem.</td><td>يركز على خطوات خطية متسلسلة لإعطاء أوامر للحاسب.</td></tr>
+          <tr><td class="ltr">Object-oriented</td><td class="ltr">Smalltalk, C++, Java</td><td class="ltr">Formulates programs as objects and methods interacting.</td><td>يبني البرنامج ككائنات ودوال تتفاعل معاً.</td></tr>
+          <tr><td class="ltr">Declarative</td><td class="ltr">Prolog</td><td class="ltr">Focuses on facts and rules to describe a problem.</td><td>يركز على الحقائق والقواعد لوصف المشكلة.</td></tr>
+          <tr><td class="ltr">Functional</td><td class="ltr">LISP, Scheme, Haskell</td><td class="ltr">Emphasizes evaluation of expressions called functions.</td><td>يركز على تقييم التعبيرات والدوال.</td></tr>
+          <tr><td class="ltr">Event-driven</td><td class="ltr">Visual Basic, C#</td><td class="ltr">Selects UI elements and event-handling routines.</td><td>يركز على عناصر الواجهة ومعالجات الأحداث (ماوس/كيبورد).</td></tr>
+        </table>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">1.4</span><h3>Class Examples: Student &amp; Rectangle</h3></div>
+      <div class="code-card">
+        <div class="code-head"><span>C++ — Creating Class &amp; Object (Student)</span><span>oop1.pdf p.22</span></div>
+        <pre>#include &lt;iostream&gt;
+using namespace std;
+class Student {
+public:
+    int id;      // data member (also instance variable)
+    string name; // data member (also instance variable)
+};
+int main() {
+    Student s1;  // creating an object of Student
+    s1.id = 201;
+    s1.name = "Mohamed ahmed";
+    cout &lt;&lt; s1.id &lt;&lt; endl;
+    cout &lt;&lt; s1.name &lt;&lt; endl;
+    return 0;
+}</pre>
+        <div class="code-out">201<br>Mohamed ahmed</div>
+      </div>
+
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Access Specifiers, const &amp; Scope Resolution (::)</span>
+          <ul>
+            <li>Access specifiers (<code>private</code>, <code>public</code>) can be listed in any order and appear multiple times. If not specified, the default is <strong>private</strong>.</li>
+            <li><code>const</code> appearing after the parentheses in a member function declaration specifies that the function will not change any data in the calling object.</li>
+            <li>When defining a member function outside the class: put the prototype in the class declaration, and define it using class name and scope resolution operator (<code>::</code>).</li>
+            <li><strong>Mutator / Setter:</strong> a member function that stores a value in a private member variable or changes its value.</li>
+            <li><strong>Accessor / Getter:</strong> a function that retrieves a value from a private member variable. Should be marked <code>const</code>.</li>
+            <li><strong>Why private?</strong> Making data members private provides data protection. Code outside the class must use public member functions (the public interface).</li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">محددات الوصول والدوال الثابتة و Getters/Setters</span>
+          <ul>
+            <li>يمكن كتابة <code>private</code> و<code>public</code> بأي ترتيب وتكرارهما، والوضع الافتراضي داخل الـ class هو <b>private</b>.</li>
+            <li>كتابة <code>const</code> بعد أقواس الدالة تضمن أن الدالة لن تعدّل أي متغير داخل الكائن المستدعي.</li>
+            <li>معامل تحديد النطاق <code>::</code> يُستخدم عند تعريف جسم الدالة خارج الفئة بعد وضع نموذجها الأولي (Prototype) داخلها.</li>
+            <li><b>Mutator (Setter):</b> دالة تعدّل قيمة متغير خاص. <b>Accessor (Getter):</b> دالة تقرأ قيمة متغير خاص فقط ويجب وسمها بـ <code>const</code>.</li>
+            <li>الوصول لعضو <code>private</code> مباشرة من خارج الكلاس عبر معامل النقطة <code>.</code> يُسبب <b>Compiler Error</b>، وهذا يحقق حماية البيانات (Data Protection).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head"><span>C++ — Program 13-1 (Rectangle Class)</span><span>oop1.pdf p.26–28</span></div>
+        <pre>class Rectangle {
+private:
+    double width;
+    double length;
+public:
+    void setWidth(double);
+    void setLength(double);
+    double getWidth() const;
+    double getLength() const;
+    double getArea() const;
+};
+void Rectangle::setWidth(double w) { width = w; }
+void Rectangle::setLength(double len) { length = len; }
+double Rectangle::getWidth() const { return width; }
+double Rectangle::getLength() const { return length; }
+double Rectangle::getArea() const { return width * length; }</pre>
+        <div class="code-out">Width: 10 | Length: 5 | Area: 50</div>
+      </div>
+    `
+  },
+  {
+    id: 2,
+    tag: "Chapter 2",
+    title: "C++ Constructor & Destructor",
+    subtitle: "فصل ملفات (.h / .cpp)، المُنشئات الثلاثة، الهادم، وتحدي سريع",
+    html: `
+      <div class="study-header-banner">
+        <span class="tag">CHAPTER 2</span>
+        <h2>C++ Constructor &amp; Destructor</h2>
+        <div class="sub-ar">فصل التوصيف عن التنفيذ، المُنشئات (Default, Parameterized, Copy)، والهادم (Destructor)</div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">2.1</span><h3>Separating Specification from Implementation</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Original Text (English)</span>
+          <ul>
+            <li>Place class declaration in a header file that serves as the class specification file. Name the file <code>ClassName.h</code>, e.g., <code>Rectangle.h</code>.</li>
+            <li>Place member function definitions in <code>ClassName.cpp</code>, e.g., <code>Rectangle.cpp</code>. File should <code>#include</code> the class specification file.</li>
+            <li>Programs that use the class must <code>#include</code> the class specification file and be compiled and linked with the member function definitions.</li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الترجمة البرمجية والشرح</span>
+          <ul>
+            <li>نضع تصريح الفئة (Declaration) داخل ملف ترويسة <code>ClassName.h</code> (ملف التوصيف - Specification File) محمياً بـ <code>#ifndef / #define / #endif</code>.</li>
+            <li>نضع تعريف دوال الأعضاء داخل ملف <code>ClassName.cpp</code> (ملف التنفيذ - Implementation File) مع تضمين ملف الهيدر بـ <code>#include "Rectangle.h"</code>.</li>
+            <li>أي برنامج يستخدم الفئة يضمّن ملف <code>.h</code> ثم يُترجم ويُربط (Compiled &amp; Linked) مع ملف <code>.cpp</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">2.2</span><h3>Constructors (المُنشئات)</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Original Text (English)</span>
+          <ul>
+            <li>Member function that is automatically called when an object is created to construct an object.</li>
+            <li>The constructor's function name is the class name.</li>
+            <li>Has no return type (not even <code>void</code>). Constructors may not return any values.</li>
+            <li>Constructors are typically <code>public</code>. Normally used to initialize the data members of the new object (start of the lifetime of the object).</li>
+            <li>Syntax inside class: <code>class-name(arguments) { }</code></li>
+            <li>Syntax outside class: <code>class-name::class-name(arguments) { }</code></li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الترجمة البرمجية والشرح</span>
+          <ul>
+            <li>دالة عضو خاصة تُستدعى <b>تلقائياً</b> بمجرد إنشاء الكائن (بداية عمر الكائن) دون حاجة لاستدعائها صراحةً.</li>
+            <li>تحمل نفس اسم الكلاس تماماً، و<b>ليس لها أي نوع إرجاع</b> (ولا حتى <code>void</code>) ولا تعيد أي قيمة.</li>
+            <li>تكون عادةً <code>public</code>، ووظيفتها الأساسية تهيئة أعضاء البيانات (Initialization).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">2.3</span><h3>Three Types of Constructors in C++</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">1. Default Constructor</span>
+          <p>A default constructor is a constructor that takes no arguments. If you write a class with no constructor at all, C++ will write a default constructor for you, one that does nothing. A simple instantiation of a class (with no arguments) calls the default constructor: <code>Rectangle r;</code></p>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">المُنشئ الافتراضي (Default Constructor)</span>
+          <p>لا يستقبل أي معاملات (Arguments). لو لم تكتب أي مُنشئ في الكلاس، المترجم يولّد واحداً تلقائياً لا يفعل شيئاً. يُستدعى عند تعريف الكائن بدون أقواس أو معاملات مثل <code>Rectangle r;</code>.</p>
+        </div>
+      </div>
+
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">2. Parameterized Constructor</span>
+          <p>A constructor that has parameters is called the parameterized constructor. It is used to provide different values for distinct objects.</p>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">المُنشئ ذو المعاملات (Parameterized Constructor)</span>
+          <p>يستقبل معاملات (Parameters) لتمرير قيم ابتدائية مختلفة لكل كائن جديد عند إنشائه.</p>
+        </div>
+      </div>
+
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">3. Copy Constructor</span>
+          <p>A member function known as a copy constructor initializes an item using another object from the same class. Every time we specify one or more non-default constructors (with parameters) for a class, we also need to include a default constructor (without parameters) if we want to create an object without parameters, as the compiler won't supply one in this circumstance.</p>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">مُنشئ النسخ (Copy Constructor)</span>
+          <p>يهيّئ كائناً جديداً كنسخة من كائن آخر من نفس الفئة (مثل <code>Student student2 = student1;</code>). <b>تنبيه مهم جداً:</b> لو عرّفت مُنشئاً بمعاملات، المترجم <b>يتوقف</b> عن توليد الـ Default Constructor تلقائياً؛ لذا يُفضَّل دائماً كتابته يدوياً.</p>
+        </div>
+      </div>
+
+      <div class="challenge-box">
+        <span class="ch-badge">🎮 Quick Challenge #2</span>
+        <div class="ch-q">لو كتبت كلاس <code>Student</code> وجواه <code>Student(string n, int a)</code> فقط، وبعدها كتبت في <code>main()</code> السطر: <code>Student s;</code> إيه اللي هيحصل؟</div>
+        <div class="ch-opts">
+          <button class="ch-opt" onclick="checkChallenge(this, false, 'fb2_1', 'لا! طالما كتبت Parameterized Constructor، المترجم مش بيولّد Default Constructor تلقائياً.')">هيشتغل عادي ويحط قيم افتراضية</button>
+          <button class="ch-opt" onclick="checkChallenge(this, true, 'fb2_1', 'عاش! لأن تعريف أي Parameterized Constructor بيمنع المترجم من توليد Default Constructor تلقائياً.')">هيدي Compiler Error لأنه مفيش Default Constructor</button>
+          <button class="ch-opt" onclick="checkChallenge(this, false, 'fb2_1', 'الـ Copy Constructor بيشتغل لما تنسخ كائن موجود بالفعل مش لما تنشئ كائن فاضي.')">هيستدعي Copy Constructor تلقائياً</button>
+        </div>
+        <div class="ch-feedback" id="fb2_1"></div>
+      </div>
+
+      <div class="sec-title"><span class="sec-badge">2.4</span><h3>Destructor (الهادم)</h3></div>
+      <div class="bi-block">
+        <div class="en-box">
+          <span class="box-label">Original Text (English)</span>
+          <ul>
+            <li>A destructor is a special member function that is automatically called when an object's lifetime ends (leaves the scope).</li>
+            <li>The destructor name is <code>~classname</code>, e.g., <code>~Rectangle</code>.</li>
+            <li>You can only define one destructor per class. Destructors cannot be overloaded.</li>
+            <li>Like constructors, it has no return type and takes no arguments.</li>
+            <li>The most common use of destructors is to deallocate (free up) memory that was allocated for the object by the constructor.</li>
+          </ul>
+        </div>
+        <div class="ar-box">
+          <span class="box-label">الترجمة البرمجية والشرح</span>
+          <ul>
+            <li>دالة عضو خاصة تُستدعى <b>تلقائياً عند انتهاء عمر الكائن</b> (خروجه من الـ Scope)، وهي عكس عمل المُنشئ.</li>
+            <li>اسمها نفس اسم الكلاس مسبوقاً بعلامة المدة <code>~</code> (Tilde)، مثل <code>~Employee()</code>.</li>
+            <li>يوجد <b>هادم واحد فقط</b> لكل كلاس ولا يمكن تحميله زائدًا (Cannot be overloaded)، وليس له نوع إرجاع ولا يأخذ أي معاملات.</li>
+            <li>استخدامه الأساسي: تحرير الذاكرة (Deallocate Memory) التي حُجزت للكائن.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head"><span>C++ — Constructor &amp; Destructor Example</span><span>oop1.pdf p.36–37</span></div>
+        <pre>class Employee {
+public:
+    Employee()  { cout &lt;&lt; "Constructor Invoked" &lt;&lt; endl; }
+    ~Employee() { cout &lt;&lt; "Destructor Invoked" &lt;&lt; endl; }
+};
+int main() {
+    Employee e1;
+    Employee e2;
+    return 0;
+}</pre>
+        <div class="code-out">Constructor Invoked<br>Constructor Invoked<br>Destructor Invoked<br>Destructor Invoked</div>
+      </div>
+    `
+  }
+];
+
+let curChIdx = 0;
+
+function openStudyMenu(){
+  if (typeof stopTracePlay === 'function') stopTracePlay();
+  const grid = document.getElementById('studyGrid');
+  if (!grid) return alert('خطأ: عنصر studyGrid غير موجود في الـ HTML');
+
+  grid.innerHTML = studyChapters.map((ch, i) => `
+    <div class="chapter-card" onclick="openChapter(${i})">
+      <span class="ch-num">${ch.tag}</span>
+      <h3>${ch.title}</h3>
+      <p>${ch.subtitle}</p>
+    </div>
+  `).join('');
+
+  showView('studyMenuView');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openChapter(idx){
+  curChIdx = idx;
+  const ch = studyChapters[idx];
+  if (!ch) return;
+  document.getElementById('studyReaderTitle').textContent = `${ch.tag} — ${ch.title}`;
+  document.getElementById('studyContent').innerHTML = ch.html;
+  document.getElementById('btnPrevCh').disabled = idx === 0;
+  document.getElementById('btnNextCh').disabled = idx === studyChapters.length - 1;
+  showView('studyReaderView');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function moveChapter(delta){
+  const n = curChIdx + delta;
+  if (n >= 0 && n < studyChapters.length) openChapter(n);
+}
+
+const sc = document.getElementById('menuStudyCount');
+if (sc) sc.textContent = `${studyChapters.length} شباتر متاحة حاليًا`;
+
+</script>
+</body>
+</html>
