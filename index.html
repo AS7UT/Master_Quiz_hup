@@ -89,6 +89,12 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
 .subject-card,.mode-card,.panel{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:var(--radius);box-shadow:var(--shadow)}
 .subject-card{padding:24px;min-height:220px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.25s;cursor:pointer}
 .subject-card:hover{transform:translateY(-4px);border-color:#4dd7c455}
+.subject-card.unavailable{border-color:rgba(244,198,107,.18);cursor:pointer;filter:saturate(.78)}
+.subject-card.unavailable:hover{transform:translateY(-2px);border-color:rgba(244,198,107,.42);background:rgba(35,34,29,.42)}
+.subject-card.unavailable:active{transform:scale(.992)}
+.subject-card.unavailable .open-arrow{opacity:.35}
+.subject-card .status.soon{color:#f4d18a;background:rgba(244,198,107,.09);border-color:rgba(244,198,107,.2)}
+.subject-card .status.ready{color:#73e8cb}
 .subject-card:before{content:"";position:absolute;inset:auto -40px -80px auto;width:170px;height:170px;border-radius:50%;background:var(--glow,#3bd5c2);opacity:.08;filter:blur(4px)}
 .card-top{display:flex;justify-content:space-between;align-items:center}
 .subject-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:rgba(55,205,190,.12);font-size:23px;border:1px solid #4ed7c52b}
@@ -367,6 +373,114 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
   .footer-brand{flex-direction:column;text-align:center}
   .footer-credit{text-align:center}
 }
+
+/* Department identities and new study / quiz controls */
+.department-section{margin:34px 0 46px;padding:26px;border:1px solid var(--line);border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(16,36,61,.72),rgba(8,18,32,.82));}
+.department-section:before{content:"";position:absolute;inset:-100px auto auto -80px;width:260px;height:260px;border-radius:50%;filter:blur(75px);opacity:.22;pointer-events:none}
+.ai-department:before{background:#37c9f4}.cyber-department:before{background:#8b6bff}
+.department-heading{display:flex;gap:18px;align-items:center;margin-bottom:24px;position:relative}.department-symbol{width:62px;height:62px;display:grid;place-items:center;border-radius:19px;font-size:30px;background:rgba(55,201,244,.12);border:1px solid rgba(55,201,244,.35);color:#69dcff;box-shadow:0 0 35px rgba(55,201,244,.13)}
+.cyber-department .department-symbol{background:rgba(139,107,255,.13);border-color:rgba(139,107,255,.4);color:#b5a1ff;box-shadow:0 0 35px rgba(139,107,255,.16)}
+.department-heading h2{margin:5px 0;font-size:clamp(22px,3vw,32px)}.department-heading h2 small{font-size:14px;color:var(--muted);margin-inline-start:8px}.department-heading p{margin:4px 0;color:var(--muted);font-size:13px}.ai-department .eyebrow{color:#65d9fa}.cyber-department .eyebrow{color:#b6a1ff}
+.quiz-settings{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 20px;margin:20px 0}.quiz-settings>div:first-child{display:flex;flex-direction:column;gap:4px;margin-inline-end:auto}.quiz-settings small,.study-mode-launch small{color:var(--muted);font-size:12px}.setting-check{display:flex;align-items:center;gap:8px;font-size:13px;direction:ltr}.setting-check input{accent-color:var(--teal);width:17px;height:17px}.time-setting{display:flex;align-items:center;gap:9px;font-size:13px}.time-setting input{width:125px;padding:9px 11px}.study-mode-launch{width:100%;display:flex;align-items:center;gap:15px;text-align:start;padding:18px 22px;border-radius:20px;border:1px solid rgba(54,214,194,.32);background:linear-gradient(110deg,rgba(54,214,194,.13),rgba(89,200,239,.06));color:var(--text);cursor:pointer;margin:18px 0 28px}.study-mode-launch>span:first-child{font-size:27px}.study-mode-launch>span:nth-child(2){display:flex;flex-direction:column;gap:4px}.study-mode-launch>strong{margin-inline-start:auto;color:var(--teal);font-size:13px}.timer-pill{border-color:rgba(244,198,107,.3);color:var(--gold)}
+.answer-reasons{display:grid;gap:12px}.answer-reason-card,.study-reason-card{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(5,14,26,.55);min-width:0}.answer-reason-card b,.study-reason-card b{display:block;color:var(--cyan);margin-bottom:7px;font-size:13px}.answer-reason-card p,.study-reason-card p{margin:0;line-height:1.9;overflow-wrap:anywhere}.answer-reason-card.reason-correct{border-color:rgba(56,217,154,.32);background:rgba(56,217,154,.07)}.answer-reason-card.reason-correct b{color:var(--green)}
+.study-question-card{padding:22px;margin:0 0 22px;border:1px solid var(--line);border-radius:20px;background:rgba(12,26,43,.72)}.study-question-card h3{line-height:1.8;text-align:left;margin:14px 0}.study-question-ar{padding:12px 15px;border-radius:12px;background:rgba(89,200,239,.07);border-right:3px solid var(--cyan);line-height:1.9;margin:12px 0 18px}.study-answer-list{display:grid;gap:9px;margin:16px 0}.study-answer-option{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;min-width:0}.study-answer-option span{flex:1;overflow-wrap:anywhere}.study-answer-option em{font-size:11px;color:var(--muted);font-style:normal}.study-answer-option.is-correct{border-color:rgba(56,217,154,.45);background:rgba(56,217,154,.08)}.study-answer-option.is-correct em{color:var(--green)}.study-explanation-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.study-explanation-box>p{line-height:1.9}.study-explanation-box .study-reason-card{margin:10px 0}.study-keyword{color:var(--gold)}.study-mode-note{padding:14px;color:var(--teal);font-weight:700}
+@media(max-width:700px){.department-section{padding:17px;margin-inline:-4px}.department-heading{align-items:flex-start}.department-symbol{width:48px;height:48px;flex:0 0 48px}.department-heading h2 small{display:block;margin:4px 0}.quiz-settings{align-items:flex-start;gap:14px}.quiz-settings>div:first-child{width:100%}.time-setting{width:100%;justify-content:space-between}.time-setting input{width:46%}.study-mode-launch{padding:15px}.study-mode-launch>strong{font-size:11px}.study-answer-option{flex-wrap:wrap}.study-answer-option em{width:100%;margin-inline-start:30px}}
+
+
+/* ===== Department selection, visual identities & bilingual clarity ===== */
+.department-choice-grid,.access-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0 52px}
+.department-choice{position:relative;min-height:330px;padding:30px;text-align:right;border:1px solid var(--line);border-radius:28px;overflow:hidden;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;transition:transform .25s,border-color .25s,box-shadow .25s}
+.department-choice:hover,.access-mode-card:hover{transform:translateY(-5px)}
+.ai-choice{background:radial-gradient(circle at 78% 18%,#176b91 0,transparent 36%),linear-gradient(140deg,#071d35,#092c48 55%,#071322);border-color:#2ba8d477;box-shadow:inset 0 0 70px #1599c31a}
+.cyber-choice{background:radial-gradient(circle at 78% 18%,#49318e 0,transparent 36%),linear-gradient(140deg,#100d24,#1b1639 55%,#090d1c);border-color:#9b7bff77;box-shadow:inset 0 0 70px #8b6bff1a}
+.choice-art{height:112px;width:100%;display:flex;align-items:center;justify-content:flex-end;gap:15px;margin-bottom:22px;position:relative}
+.choice-art i{font-style:normal;display:grid;place-items:center;border:1px solid currentColor;border-radius:18px;width:54px;height:54px;font-size:25px;box-shadow:0 0 28px currentColor;animation:floatNode 4s ease-in-out infinite}
+.choice-art i:nth-child(2){transform:translateY(20px);animation-delay:.5s}.choice-art i:nth-child(3){transform:translateY(-12px);animation-delay:1s}.choice-art i:nth-child(4){font:700 15px var(--font-mono);animation-delay:1.5s}
+.ai-art{color:#64dfff}.cyber-art{color:#b5a0ff}
+@keyframes floatNode{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.choice-kicker{font:700 10px var(--font-mono);letter-spacing:1.5px;color:#8edfff}.cyber-choice .choice-kicker{color:#c5b7ff}
+.department-choice>strong{font:900 clamp(22px,3vw,32px) var(--font-en);direction:ltr;text-align:left;margin:8px 0}
+.department-choice>small{color:#c2d4e8;font-size:14px}.choice-cta{margin-top:auto;padding-top:25px;color:#8de7ff;font:700 13px var(--font-en)}.cyber-choice .choice-cta{color:#c5b7ff}
+.access-mode-card{border:1px solid var(--line);border-radius:24px;padding:28px;text-align:right;color:var(--text);background:linear-gradient(145deg,rgba(16,35,57,.94),rgba(7,17,30,.96));display:flex;flex-direction:column;align-items:flex-start;min-height:290px;transition:.25s;cursor:pointer}
+.access-icon{font-size:32px;margin-bottom:14px}.access-mode-card strong{font:900 26px var(--font-en);direction:ltr}.access-mode-card>b{color:var(--teal);font-size:14px}.access-mode-card p{color:var(--muted);line-height:1.9}.access-mode-card>span:last-child{margin-top:auto;color:var(--teal);font-weight:800}.exam-access>span:last-child{color:var(--gold)}
+body[data-department="ai"]{--teal:#42d9f5;--cyan:#64cfff;--blue:#78aaff;--line:rgba(91,190,239,.18)}
+body[data-department="cyber"]{--teal:#a78bfa;--cyan:#b5a0ff;--blue:#8b9cff;--line:rgba(164,139,250,.2)}
+body[data-department="ai"] .app{background-image:radial-gradient(circle at 8% 22%,#1689b51c,transparent 27%)}
+body[data-department="cyber"] .app{background-image:radial-gradient(circle at 8% 22%,#8157d51c,transparent 27%)}
+body[data-department="cyber"] .brand-mark,body[data-department="cyber"] .footer-mark{background:linear-gradient(145deg,#b8a4ff,#6652c7);color:#100b25;box-shadow:0 8px 26px #8c6bff35}
+body[data-department="ai"] .brand-mark,body[data-department="ai"] .footer-mark{background:linear-gradient(145deg,#74e5ff,#2388c5);color:#04202a}
+.study-single-card{margin:0}.study-question-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}.study-index{font:700 13px var(--font-mono);color:var(--teal);background:#36d6c21a;border:1px solid var(--line);border-radius:30px;padding:6px 12px;direction:ltr}
+.study-progress-track{height:5px;background:#ffffff12;border-radius:10px;overflow:hidden;margin:15px 0 24px}.study-progress-track i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--teal));border-radius:10px;transition:width .25s}
+.study-question-en{font:700 clamp(19px,2.4vw,25px)/1.75 var(--font-en);direction:ltr;text-align:left;margin:18px 0;color:#fff;unicode-bidi:isolate}
+.study-question-ar{direction:rtl;text-align:right;unicode-bidi:plaintext}.study-question-ar small,.study-idea-block small{display:block;color:var(--teal);font-size:11px;font-weight:800;margin-bottom:6px}
+.study-answer-option{direction:ltr;text-align:left;unicode-bidi:isolate;display:grid;grid-template-columns:36px minmax(0,1fr) auto}.study-option-letter,.reason-letter{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ffffff0b;border:1px solid var(--line);font:800 13px var(--font-mono);color:var(--cyan);flex:0 0 30px}.study-answer-option span{direction:auto;unicode-bidi:plaintext;text-align:start}.study-answer-option em{direction:ltr;text-align:right}.study-explanation-box{direction:rtl;text-align:right}.study-idea-block{padding:14px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;margin:12px 0}.study-idea-block p,.reason-body,.study-keyword p{direction:auto;unicode-bidi:plaintext;text-align:start;line-height:2;margin:0;overflow-wrap:anywhere}
+.study-reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.study-reason-card,.answer-reason-card{direction:rtl;text-align:right;min-width:0}.reason-card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}.reason-card-head b{margin:0!important}.reason-card-head small{color:var(--muted);margin-inline-start:auto}.reason-body{padding-inline-start:2px}.study-reason-card.reason-correct,.answer-reason-card.reason-correct{border-color:#38d99a66;background:#38d99a0d}.study-step-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.study-step-controls>span{font:700 12px var(--font-mono);color:var(--muted)}
+.answer-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.answer-reason-card .reason-card-head{direction:rtl}.answer-reason-card .reason-body{direction:auto;unicode-bidi:plaintext}
+.quiz-stats .score-pill{min-width:104px;text-align:center;padding:11px 16px}.question-meta{background:linear-gradient(90deg,#ffffff08,transparent);border-radius:14px;padding:13px 15px}.counter{font-weight:700}.counter b{font-size:19px}.tag{max-width:100%;overflow-wrap:anywhere}
+.site-footer{position:relative}.site-footer:before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--teal),transparent);opacity:.65}.footer-inner{padding:32px 34px}.footer-credit{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.footer-copy{font-size:12px;color:#91a5ba}.footer-eng{letter-spacing:.4px}.footer-eng span{font-weight:900}
+@media(max-width:760px){.department-choice-grid,.access-mode-grid{grid-template-columns:1fr;gap:15px}.department-choice{min-height:285px;padding:22px}.access-mode-card{min-height:250px;padding:22px}.study-question-card{padding:16px}.study-answer-option{grid-template-columns:32px minmax(0,1fr);gap:9px}.study-answer-option em{grid-column:2;text-align:left}.study-step-controls{flex-wrap:wrap}.study-step-controls .btn{flex:1}.footer-inner{padding:24px 18px}.footer-credit{align-items:flex-start;text-align:right}.quiz-stats{width:100%}.quiz-stats .score-pill{flex:1;min-width:0}}
+
+
+/* ===== MASTER QUIZ HUB · VISUAL REFINEMENT ===== */
+:root{--radius:20px;--surface:rgba(12,25,42,.88);--surface-line:rgba(157,194,225,.16)}
+body{background-color:#050b14;background-image:radial-gradient(ellipse at 5% 8%,rgba(36,190,211,.12),transparent 29%),radial-gradient(ellipse at 95% 12%,rgba(123,94,222,.13),transparent 30%),linear-gradient(145deg,#050b14,#09182a 58%,#070d19)}
+.app{max-width:1480px;padding-inline:clamp(16px,3vw,42px)}
+.topbar{height:82px;border-bottom-color:rgba(166,197,226,.13)}
+.brand-mark,.footer-mark{border-radius:14px;box-shadow:0 8px 28px rgba(49,190,207,.2)}
+.panel,.department-choice,.access-mode-card,.study-question-card{border:1px solid var(--surface-line);box-shadow:0 18px 48px rgba(0,0,0,.19);backdrop-filter:blur(14px)}
+.department-choice{position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.department-choice:after{content:"";position:absolute;inset:auto -30px -70px auto;width:190px;height:190px;border:1px solid currentColor;border-radius:50%;opacity:.08;box-shadow:0 0 0 24px currentColor,0 0 0 48px currentColor;pointer-events:none}
+.department-choice:hover{transform:translateY(-5px);border-color:var(--teal)}
+.department-heading{gap:18px}
+.department-symbol{width:54px;height:54px;border:1px solid var(--line);border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff13,#ffffff04)}
+.filter-panel{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(260px,1.2fr);align-items:center;gap:22px;padding:22px 24px;margin-bottom:16px}
+.filter-panel>div:first-child b,.quiz-settings>div:first-child b{font-size:16px;letter-spacing:.1px}
+.filter-label{font-size:13px;color:var(--muted);margin-top:4px}
+.filter-controls{display:flex;align-items:center;gap:10px;min-width:0}
+.filter-controls .select{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:13px;background:#0a1728;color:var(--text);padding:10px 14px}
+.quiz-settings{display:grid;grid-template-columns:minmax(190px,1.15fr) repeat(2,minmax(150px,.8fr)) minmax(180px,1fr);align-items:center;gap:12px;padding:18px 22px}
+.quiz-settings>div:first-child small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.setting-check{display:flex;align-items:center;gap:11px;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025);font:600 12px var(--font-en);direction:ltr;transition:.2s}
+.setting-check:has(input:checked){border-color:color-mix(in srgb,var(--teal) 48%,transparent);background:color-mix(in srgb,var(--teal) 9%,transparent)}
+.setting-check input{accent-color:var(--teal);width:17px;height:17px}
+.time-setting{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}
+.time-setting input{width:100%;min-height:43px;background:#0a1728;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:8px 12px}
+.study-mode-launch{border:1px solid color-mix(in srgb,var(--teal) 28%,transparent);border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--teal) 10%,#0b1a2c),rgba(17,35,56,.85));padding:18px 22px;box-shadow:0 12px 34px #0002}
+.timer-pill{min-width:130px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 11%,#0b1a2c),#0b1728);font-variant-numeric:tabular-nums}
+.timer-pill b{font:800 19px var(--font-mono);letter-spacing:1px;color:var(--teal);direction:ltr}
+.timer-pill:before{content:"◷";font-size:18px;color:var(--cyan)}
+.timer-pill.timer-warning{border-color:#f4c66b88;background:#f4c66b12}
+.timer-pill.timer-warning b{color:var(--gold)}
+.timer-pill.timer-critical{border-color:#ff777d88;background:#ff777d12;animation:timerPulse 1s infinite alternate}
+.timer-pill.timer-critical b{color:var(--red)}
+@keyframes timerPulse{to{box-shadow:0 0 20px #ff777d22}}
+.quiz-top{position:sticky;top:8px;z-index:5;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(5,13,24,.88);backdrop-filter:blur(18px);box-shadow:0 12px 35px #0003}
+.navigator{margin-top:18px}
+.site-footer{margin-top:65px;border-top:1px solid rgba(153,190,222,.15);background:linear-gradient(135deg,rgba(8,19,33,.98),rgba(11,25,43,.94));overflow:hidden}
+.site-footer:before{height:3px;opacity:1}
+.footer-inner{max-width:1400px;margin:auto;padding:34px clamp(18px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.footer-brand{display:flex;align-items:center;gap:15px}
+.footer-mark{width:49px;height:49px;display:grid;place-items:center;font:900 22px var(--font-en);background:linear-gradient(145deg,var(--cyan),var(--teal));color:#041722}
+.footer-title{font:900 15px var(--font-en);letter-spacing:1.1px}
+.footer-desc{font-size:12px;color:var(--muted);margin-top:3px}
+.footer-credit{align-items:flex-end;text-align:end;gap:7px}
+.footer-eng{font:600 11px var(--font-en);color:var(--muted);letter-spacing:.7px}
+.footer-eng span{color:var(--text);font-size:13px}
+.footer-copy{font-size:11px;color:#8297ad}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+select,input{accent-color:var(--teal)}
+[dir="ltr"]{unicode-bidi:isolate}
+@media(max-width:900px){.quiz-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-settings>div:first-child{grid-column:1/-1}.filter-panel{grid-template-columns:1fr}}
+@media(max-width:600px){.app{padding-inline:14px}.filter-controls{flex-direction:column;align-items:stretch}.filter-controls .select{width:100%}.quiz-settings{grid-template-columns:1fr}.quiz-settings>div:first-child{grid-column:auto}.quiz-top{position:static;flex-wrap:wrap}.footer-inner{flex-direction:column;align-items:flex-start}.footer-credit{align-items:flex-start;text-align:start;width:100%;border-top:1px solid var(--line);padding-top:15px}.footer-copy{line-height:1.8}}
+
+
+.study-nav-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.study-chapter-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.study-chapter-card{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:10px;min-height:150px;padding:20px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:18px;background:var(--panel,rgba(255,255,255,.04));color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.study-chapter-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.study-chapter-card span{color:var(--muted)}
+.study-chapter-card em{font-style:normal;color:var(--teal);margin-top:auto;font-weight:700}
+@media(max-width:640px){.study-nav-actions{width:100%}.study-nav-actions .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -386,14 +500,32 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
 </header>
 
 <main>
+<!-- DEPARTMENT LANDING -->
+<section class="view active" id="departmentView">
+  <div class="hero landing-hero"><div class="eyebrow">MASTER QUIZ HUB • SELECT YOUR TRACK</div><h1>ابدأ رحلتك الأكاديمية</h1><p>اختر القسم الدراسي للانتقال إلى المواد والأدوات المصممة خصيصًا لمسارك.</p></div>
+  <div class="department-choice-grid">
+    <button class="department-choice ai-choice" onclick="selectDepartment('ai')"><span class="choice-art ai-art"><i>✦</i><i>⌘</i><i>◈</i><i>∿</i></span><span class="choice-kicker">INTELLIGENCE • DATA • FUTURE</span><strong>Artificial Intelligence</strong><small>قسم الذكاء الاصطناعي</small><span class="choice-cta">Explore AI <b>←</b></span></button>
+    <button class="department-choice cyber-choice" onclick="selectDepartment('cyber')"><span class="choice-art cyber-art"><i>⌁</i><i>▣</i><i>⌖</i><i>01</i></span><span class="choice-kicker">SECURITY • NETWORKS • DEFENSE</span><strong>Cyber Security</strong><small>قسم الأمن السيبراني</small><span class="choice-cta">Enter Cyber <b>←</b></span></button>
+  </div>
+</section>
+
+<!-- STUDY OR EXAM MODE -->
+<section class="view" id="accessModeView">
+  <div class="page-title"><div><div class="eyebrow" id="accessDepartmentKicker">SELECT YOUR EXPERIENCE</div><h1 id="accessDepartmentTitle">Choose your learning mode</h1><p>حدد طريقة استخدام المنصة قبل اختيار المادة.</p></div><button class="btn" onclick="backToDepartments()">← تغيير القسم</button></div>
+  <div class="access-mode-grid">
+    <button class="access-mode-card study-access" onclick="chooseAccessMode('study')"><span class="access-icon">📖</span><strong>Study Mode</strong><b>وضع المذاكرة</b><p>اعرض الأسئلة واحدًا تلو الآخر، مع الإجابات الصحيحة والترجمة والشرح التفصيلي لكل اختيار، لتتعلم خطوة بخطوة.</p><span>ابدأ المذاكرة ←</span></button>
+    <button class="access-mode-card exam-access" onclick="chooseAccessMode('exam')"><span class="access-icon">⏱</span><strong>Exam Mode</strong><b>وضع الاختبارات</b><p>اختبر نفسك في أسئلة المواد، مع ترتيب عشوائي للأسئلة والاختيارات، ووقت اختياري، وشرح بعد تسجيل إجابتك.</p><span>انتقل إلى الاختبارات ←</span></button>
+  </div>
+</section>
+
 <!-- HUB VIEW -->
-<section class="view active" id="hubView">
+<section class="view" id="hubView">
   <div class="hero">
     <div class="eyebrow">YOUR SMART STUDY SPACE</div>
     <h1>ذاكر بذكاء. اختبر نفسك. <span style="color:var(--teal)">واتقن المنهج.</span></h1>
     <p>منصة واحدة تجمع أسئلة المواد، وتفصل بين أنواع الاختبارات، وتقدّم قسم شرح منظم ومختبر أكواد متكيّف مع كل مادة — مع تتبّع دقيق وشرح تفصيلي لكل سطر.</p>
     <div class="stats">
-      <div class="stat-pill">إجمالي المواد <strong id="totalSubjects">06</strong></div>
+      <div class="stat-pill">إجمالي المواد <strong id="totalSubjects">12</strong></div>
       <div class="stat-pill">مواد جاهزة <strong id="readySubjects">00</strong></div>
       <div class="stat-pill">أسئلة محمّلة <strong id="loadedQuestions">00</strong></div>
     </div>
@@ -402,7 +534,14 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
     <div><h2>المواد الدراسية</h2><p>اختر المادة لعرض أقسام الاختبارات وقسم الشرح المتاح</p></div>
     <span class="eyebrow">SEMESTER LIBRARY</span>
   </div>
-  <div class="subject-grid" id="subjectGrid"></div>
+  <section class="department-section ai-department">
+    <div class="department-heading"><span class="department-symbol">✦</span><div><span class="eyebrow">ARTIFICIAL INTELLIGENCE</span><h2>Artificial Intelligence <small>قسم الذكاء الاصطناعي</small></h2><p>Explore intelligent systems, data, modeling and computational applications.</p></div></div>
+    <div class="subject-grid" id="aiSubjectGrid"></div>
+  </section>
+  <section class="department-section cyber-department">
+    <div class="department-heading"><span class="department-symbol">⌁</span><div><span class="eyebrow">CYBER SECURITY</span><h2>Cyber Security <small>قسم الأمن السيبراني</small></h2><p>Explore computing foundations, security, databases and programming.</p></div></div>
+    <div class="subject-grid" id="cyberSubjectGrid"></div>
+  </section>
 </section>
 
 <!-- SUBJECT MENU VIEW -->
@@ -413,7 +552,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
       <h1 id="subjectTitle">Subject</h1>
       <p id="subjectSubtitle">اختر نوع الاختبار أو حدّد جزءًا من المنهج.</p>
     </div>
-    <button class="btn" onclick="goHub()">كل المواد ←</button>
+    <button class="btn" onclick="backToSubjectList()">← المواد</button>
   </div>
 
   <div class="panel filter-panel">
@@ -429,6 +568,13 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
     </div>
   </div>
 
+  <div class="panel quiz-settings">
+    <div><b>إعدادات المحاولة</b><small>غيّر ترتيب الأسئلة والاختيارات وحدد وقتًا اختياريًا.</small></div>
+    <label class="setting-check"><input type="checkbox" id="randomQuestions" checked> Random Questions</label>
+    <label class="setting-check"><input type="checkbox" id="randomOptions" checked> Random Options</label>
+    <label class="time-setting">وقت الاختبار (بالدقائق)<input class="select" type="number" id="quizDuration" min="1" max="240" placeholder="بدون وقت"></label>
+  </div>
+  <button class="study-mode-launch" onclick="startStudyMode()"><span>📖</span><span><b>Study Mode — وضع المذاكرة</b><small>كل الأسئلة محلولة مع الإجابة الصحيحة والترجمة والشرح.</small></span><strong>ابدأ المذاكرة ←</strong></button>
   <div class="section-head">
     <div><h2>أقسام الاختبار</h2><p>يتم تصنيف الأسئلة تلقائيًا حسب نوعها عند إضافتها إلى بنك الأسئلة.</p></div>
   </div>
@@ -457,7 +603,10 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
       <h1 id="studySubjectTitle">Study Guide</h1>
       <p>اختر الشابتر من القائمة لعرض الشرح والمفاهيم الأساسية.</p>
     </div>
-    <button class="btn" onclick="goMenu()">← العودة لأقسام المادة</button>
+    <div class="study-nav-actions">
+      <button class="btn" onclick="goMenu()">← العودة للمادة</button>
+      <button class="btn btn-quiet" onclick="backToSubjectList()">اختيار مادة أخرى</button>
+    </div>
   </div>
   <div class="study-layout">
     <aside class="panel study-sidebar">
@@ -476,6 +625,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
       <div class="score-pill good">صحيح <b id="correctLive">0</b></div>
       <div class="score-pill bad">خطأ <b id="wrongLive">0</b></div>
       <div class="score-pill left">متبقي <b id="remainingLive">0</b></div>
+      <div class="score-pill timer-pill" id="timerPill">الوقت <b id="timerDisplay">--:--</b></div>
     </div>
     <button class="btn btn-primary" onclick="finishQuiz()">إنهاء وعرض النتيجة</button>
   </div>
@@ -542,7 +692,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-
 
 <script>
 /* ============================================================
-   PLUG-AND-PLAY SUBJECT REGISTRY (6 RESERVED SLOTS)
+   PLUG-AND-PLAY SUBJECT REGISTRY (8 SUBJECTS / 2 DEPARTMENTS)
    لا تحتاج لتعديل ready يدويًا!
    بمجرد إضافة أي سؤال داخل questions أو أي شابتر داخل studyChapters،
    المنصة تتعرف تلقائيًا على أن المادة أصبحت جاهزة وتفتحها فورًا.
@@ -555,6 +705,7 @@ const SUBJECTS = [
   ---------------------------------------------------------- */
   {
     id: 'db',
+    departments: ['cyber'],
     code: 'SQL',
     name: 'Database Fundamentals',
     arName: 'نظم وقواعد البيانات',
@@ -3989,6 +4140,7 @@ const SUBJECTS = [
   ---------------------------------------------------------- */
   {
     id: 'prog',
+    departments: ['ai','cyber'],
     code: 'C++ / OOP',
     name: 'Programming 2',
     arName: 'البرمجة 2',
@@ -4010,7 +4162,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_1",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "What is the main purpose of introducing OOP in C++?",
   "ar": "ما الهدف الرئيسي من إدخال البرمجة كائنية التوجه (OOP) في لغة C++؟",
   "options": [
@@ -4027,7 +4179,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_2",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Which is considered the first truly object-oriented programming language?",
   "ar": "أي لغة تُعد أول لغة برمجة كائنية التوجه بالكامل (True OOP)؟",
   "options": [
@@ -4044,7 +4196,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_3",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "An object is:",
   "ar": "الكائن (Object) هو:",
   "options": [
@@ -4061,7 +4213,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_4",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "A class is:",
   "ar": "الفئة (Class) هي:",
   "options": [
@@ -4078,7 +4230,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_5",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "What does inheritance primarily provide?",
   "ar": "ماذا توفر الوراثة (Inheritance) بشكل أساسي؟",
   "options": [
@@ -4095,7 +4247,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_6",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Polymorphism means:",
   "ar": "تعدد الأشكال (Polymorphism) يعني:",
   "options": [
@@ -4112,7 +4264,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_7",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Abstraction is:",
   "ar": "التجريد (Abstraction) هو:",
   "options": [
@@ -4129,7 +4281,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_8",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Encapsulation means:",
   "ar": "التغليف (Encapsulation) يعني:",
   "options": [
@@ -4146,7 +4298,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_9",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "The class from which another class inherits is called:",
   "ar": "تُسمى الفئة التي ترث منها فئة أخرى:",
   "options": [
@@ -4163,7 +4315,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_10",
   "type": "mcq",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "An advantage of OOP over procedural programming is:",
   "ar": "من مزايا البرمجة كائنية التوجه (OOP) مقارنة بالبرمجة الإجرائية (Procedural):",
   "options": [
@@ -4180,7 +4332,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_11",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Which can be an object in a College Management Program?",
   "ar": "أي مما يلي يمكن اعتباره كائنًا (Object) في برنامج إدارة كلية؟",
   "options": [
@@ -4197,7 +4349,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_12",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "An object is composed of:",
   "ar": "يتكون الكائن (Object) من:",
   "options": [
@@ -4214,7 +4366,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_13",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Which is an operation/behavior of a Book object?",
   "ar": "أي مما يلي يمثل عملية/سلوكًا (Operation/Behavior) لكائن الكتاب (Book)؟",
   "options": [
@@ -4231,7 +4383,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_14",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "In C++, a class is:",
   "ar": "في لغة C++، الفئة (Class) هي:",
   "options": [
@@ -4248,7 +4400,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_15",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "An object is an ______ of a class.",
   "ar": "الكائن (Object) هو ______ من الفئة (Class).",
   "options": [
@@ -4265,7 +4417,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_16",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Which statement creates an object of Student?",
   "ar": "أي عبارة برمجية تُنشئ كائنًا من الفئة Student؟",
   "options": [
@@ -4282,7 +4434,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_17",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "How many objects can be created from a class?",
   "ar": "كم عدد الكائنات (Objects) التي يمكن إنشاؤها من فئة واحدة (Class)؟",
   "options": [
@@ -4299,7 +4451,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_18",
   "type": "mcq",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "If no access specifier is mentioned in a C++ class, members are:",
   "ar": "إذا لم يُذكر محدد الوصول (Access Specifier) داخل الفئة في C++، تكون الأعضاء:",
   "options": [
@@ -4316,7 +4468,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_19",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "In the Rectangle class, width and length are declared under:",
   "ar": "في الفئة Rectangle، يُصرّح عن العرض (width) والطول (length) تحت:",
   "options": [
@@ -4333,7 +4485,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_20",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "The default access specifier in a C++ class is:",
   "ar": "محدد الوصول الافتراضي (Default Access Specifier) داخل الفئة في C++ هو:",
   "options": [
@@ -4350,7 +4502,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_21",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "const after a member function's parentheses means:",
   "ar": "وضع الكلمة المفتاحية const بعد أقواس دالة عضو (Member Function) يعني:",
   "options": [
@@ -4367,7 +4519,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_22",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "To define a member function outside the class, we use:",
   "ar": "لتعريف دالة عضو (Member Function) خارج الفئة (Class)، نستخدم:",
   "options": [
@@ -4384,7 +4536,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_23",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "A mutator/setter:",
   "ar": "دالة التعديل/الإسناد (Mutator / Setter):",
   "options": [
@@ -4401,7 +4553,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_24",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "An accessor/getter should usually be marked:",
   "ar": "دالة القراءة/الاسترجاع (Accessor / Getter) يُفضل عادةً وسمها بـ:",
   "options": [
@@ -4418,7 +4570,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_25",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "To access a public object member, use:",
   "ar": "للوصول إلى عضو عام (Public Member) خاص بكائن (Object)، نستخدم:",
   "options": [
@@ -4435,7 +4587,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_26",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "Why are data members often private?",
   "ar": "لماذا تُجعل أعضاء البيانات (Data Members) خاصة (Private) غالبًا؟",
   "options": [
@@ -4452,7 +4604,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_27",
   "type": "mcq",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "A class declaration is usually placed in a:",
   "ar": "يوضع التصريح عن الفئة (Class Declaration) عادةً في:",
   "options": [
@@ -4469,7 +4621,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_28",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Which special member function is automatically called when an object is created?",
   "ar": "أي دالة عضو خاصة تُستدعى تلقائيًا عند إنشاء كائن (Object)؟",
   "options": [
@@ -4486,7 +4638,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_29",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Which is NOT a constructor characteristic?",
   "ar": "أي مما يلي ليس من خصائص المُنشئ (Constructor)؟",
   "options": [
@@ -4503,7 +4655,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_30",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "If no constructor is defined, the compiler generally:",
   "ar": "إذا لم يُعرَّف مُنشئ (Constructor) داخل الفئة، يقوم المترجم (Compiler) عمومًا بـ:",
   "options": [
@@ -4520,7 +4672,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_31",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "A constructor that accepts parameters is:",
   "ar": "المُنشئ (Constructor) الذي يقبل معاملات (Parameters) هو:",
   "options": [
@@ -4537,7 +4689,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_32",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "The destructor of Employee is:",
   "ar": "الهادم (Destructor) الخاص بالفئة Employee هو:",
   "options": [
@@ -4554,7 +4706,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_33",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Which statement about destructors is correct?",
   "ar": "أي عبارة صحيحة بشأن الهوادم (Destructors)؟",
   "options": [
@@ -4571,7 +4723,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_34",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Employee e1; Employee e2; — how many times is the constructor called?",
   "ar": "Employee e1; Employee e2; — كم مرة يُستدعى المُنشئ (Constructor)؟",
   "options": [
@@ -4588,7 +4740,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_35",
   "type": "mcq",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "For Student s2 = s1;, which constructor is called?",
   "ar": "في العبارة Student s2 = s1; أي مُنشئ (Constructor) يُستدعى؟",
   "options": [
@@ -4605,7 +4757,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_36",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "What is inheritance in C++?",
   "ar": "ما هي الوراثة (Inheritance) في لغة C++؟",
   "options": [
@@ -4622,7 +4774,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_37",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "The class that inherits members is called:",
   "ar": "تُسمى الفئة التي ترث الأعضاء:",
   "options": [
@@ -4639,7 +4791,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_38",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "The main advantage of inheritance is:",
   "ar": "الميزة الرئيسية للوراثة (Inheritance) هي:",
   "options": [
@@ -4656,7 +4808,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_39",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Which is NOT one of the five inheritance types supported by C++?",
   "ar": "أي مما يلي ليس من أنواع الوراثة الخمسة المدعومة في C++؟",
   "options": [
@@ -4673,7 +4825,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_40",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Correct syntax for a derived class:",
   "ar": "الصيغة الصحيحة لتعريف فئة مشتقة (Derived Class) هي:",
   "options": [
@@ -4690,7 +4842,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_41",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Inheritance visibility modes can be:",
   "ar": "أوضاع الرؤية في الوراثة (Visibility Modes) يمكن أن تكون:",
   "options": [
@@ -4707,7 +4859,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_42",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "A private base-class data member:",
   "ar": "عضو البيانات الخاص (Private Data Member) في الفئة الأساسية (Base Class):",
   "options": [
@@ -4724,7 +4876,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_43",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "A protected base member can be accessed by:",
   "ar": "العضو المحمي (Protected Member) في الفئة الأساسية يمكن الوصول إليه من قِبل:",
   "options": [
@@ -4741,7 +4893,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_44",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "In public inheritance, a public base member remains:",
   "ar": "في الوراثة العامة (Public Inheritance)، العضو العام في الفئة الأساسية يبقى:",
   "options": [
@@ -4758,7 +4910,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_45",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "In protected inheritance, a public base member becomes:",
   "ar": "في الوراثة المحمية (Protected Inheritance)، العضو العام في الفئة الأساسية يصبح:",
   "options": [
@@ -4775,7 +4927,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_46",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "In private inheritance, public and protected base members become:",
   "ar": "في الوراثة الخاصة (Private Inheritance)، الأعضاء العامة والمحمية في الفئة الأساسية تصبح:",
   "options": [
@@ -4792,7 +4944,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_47",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "The default inheritance visibility for a class is:",
   "ar": "وضع الرؤية الافتراضي للوراثة (Default Inheritance Visibility) في الفئة (Class) هو:",
   "options": [
@@ -4809,7 +4961,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_48",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Private data with public getters/setters is useful because:",
   "ar": "وجود بيانات خاصة (Private) مع دوال قراءة وكتابة عامة (Getters/Setters) مفيد لأنه:",
   "options": [
@@ -4826,7 +4978,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_49",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Which access modifier is available in the class and its derived classes, but not through an ordinary outside object?",
   "ar": "أي محدد وصول متاح داخل الفئة والفئات المشتقة منها، ولا يمكن الوصول إليه عبر كائن خارجي عادي؟",
   "options": [
@@ -4843,7 +4995,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_50",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "In single inheritance, a derived class has:",
   "ar": "في الوراثة المفردة (Single Inheritance)، تمتلك الفئة المشتقة:",
   "options": [
@@ -4860,7 +5012,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_51",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "If C inherits from B and B inherits from A, this is:",
   "ar": "إذا ورثت الفئة C من B، وورثت B من A، فهذا يُسمى:",
   "options": [
@@ -4877,7 +5029,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_52",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Correct declaration of Report derived publicly from Document:",
   "ar": "التصريح الصحيح لفئة Report مشتقة وراثيًا بشكل عام من Document:",
   "options": [
@@ -4894,7 +5046,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_53",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Same-named public functions from two base classes may cause:",
   "ar": "وجود دالتين عامتين بنفس الاسم في فئتين أساسيتين (في الوراثة المتعددة) قد يسبب:",
   "options": [
@@ -4911,7 +5063,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_54",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Which operator selects a specific base-class member?",
   "ar": "أي معامل (Operator) يُستخدم لاختيار عضو محدد من فئة أساسية معينة؟",
   "options": [
@@ -4928,7 +5080,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_55",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "With private inheritance, public Parent members become ______ in Child:",
   "ar": "مع الوراثة الخاصة (Private Inheritance)، تصبح الأعضاء العامة لـ Parent في Child:",
   "options": [
@@ -4945,7 +5097,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_56",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Private data plus public member functions supports:",
   "ar": "البيانات الخاصة مع دوال الأعضاء العامة تدعم مبدأ:",
   "options": [
@@ -4962,7 +5114,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_57",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Hybrid inheritance is:",
   "ar": "الوراثة الهجينة (Hybrid Inheritance) هي:",
   "options": [
@@ -4979,7 +5131,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_58",
   "type": "mcq",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "A private base member can normally be accessed in a derived class:",
   "ar": "العضو الخاص (Private) في الفئة الأساسية يمكن الوصول إليه عادةً في الفئة المشتقة:",
   "options": [
@@ -4996,7 +5148,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_59",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Polymorphism means:",
   "ar": "تعدد الأشكال (Polymorphism) يعني:",
   "options": [
@@ -5013,7 +5165,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_60",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Hierarchical inheritance means:",
   "ar": "الوراثة الهرمية (Hierarchical Inheritance) تعني:",
   "options": [
@@ -5030,7 +5182,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_61",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "An example of compile-time polymorphism is:",
   "ar": "مثال على تعدد الأشكال وقت الترجمة (Compile-time Polymorphism):",
   "options": [
@@ -5047,7 +5199,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_62",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "An example of runtime polymorphism is:",
   "ar": "مثال على تعدد الأشكال وقت التشغيل (Runtime Polymorphism):",
   "options": [
@@ -5064,7 +5216,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_63",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Compile-time polymorphism is also called:",
   "ar": "يُسمى تعدد الأشكال وقت الترجمة (Compile-time Polymorphism) أيضًا بـ:",
   "options": [
@@ -5081,7 +5233,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_64",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Runtime polymorphism is also called:",
   "ar": "يُسمى تعدد الأشكال وقت التشغيل (Runtime Polymorphism) أيضًا بـ:",
   "options": [
@@ -5098,7 +5250,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_65",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "In function overloading, functions have:",
   "ar": "في التحميل الزائد للدوال (Function Overloading)، تمتلك الدوال:",
   "options": [
@@ -5115,7 +5267,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_66",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Function overriding occurs when:",
   "ar": "تجاوز الدوال (Function Overriding) يحدث عندما:",
   "options": [
@@ -5132,7 +5284,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_67",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Which keyword commonly enables runtime polymorphism?",
   "ar": "أي كلمة مفتاحية (Keyword) تُستخدم عادةً لتفعيل تعدد الأشكال وقت التشغيل؟",
   "options": [
@@ -5149,7 +5301,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_68",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Which comparison is true?",
   "ar": "أي مقارنة مما يلي صحيحة؟",
   "options": [
@@ -5166,7 +5318,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_69",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Methods can be overloaded when they differ in:",
   "ar": "يمكن التحميل الزائد للدوال (Method Overloading) عندما تختلف في:",
   "options": [
@@ -5183,7 +5335,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_70",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Main advantage of function overloading:",
   "ar": "الميزة الرئيسية للتحميل الزائد للدوال (Function Overloading):",
   "options": [
@@ -5200,7 +5352,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_71",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "With a base pointer to a derived object and a virtual function, which function runs?",
   "ar": "مع وجود مؤشر للفئة الأساسية يشير إلى كائن مشتق ودالة افتراضية (virtual)، أي دالة تُنفّذ؟",
   "options": [
@@ -5217,7 +5369,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_72",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Hierarchical inheritance is useful when:",
   "ar": "الوراثة الهرمية (Hierarchical Inheritance) مفيدة عندما:",
   "options": [
@@ -5234,7 +5386,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_73",
   "type": "mcq",
-  "section": "L7 • Polymorphism",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Which is NOT a C++ polymorphism type?",
   "ar": "أي مما يلي ليس من أنواع تعدد الأشكال (Polymorphism) في C++؟",
   "options": [
@@ -5251,7 +5403,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_74",
   "type": "mcq",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "Which operator cannot be overloaded in C++?",
   "ar": "أي معامل (Operator) لا يمكن تحميله زائدًا (Overload) في C++؟",
   "options": [
@@ -5268,7 +5420,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_75",
   "type": "mcq",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "A binary operator overloaded as a member function takes how many explicit parameters?",
   "ar": "المعامل الثنائي (Binary Operator) المُحمّل زائدًا كدالة عضو (Member Function) يأخذ كم معاملًا صريحًا؟",
   "options": [
@@ -5285,7 +5437,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_76",
   "type": "mcq",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "Which statement about operator overloading is false?",
   "ar": "أي عبارة خاطئة بشأن التحميل الزائد للمعاملات (Operator Overloading)؟",
   "options": [
@@ -5302,7 +5454,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_77",
   "type": "mcq",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "Correct member prototype for pre-increment ++ is:",
   "ar": "النموذج الأولي الصحيح (Prototype) لدالة عضو للزيادة القَبلية (Pre-increment ++):",
   "options": [
@@ -5319,7 +5471,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_78",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Main purpose of virtual in a base class:",
   "ar": "الغرض الرئيسي من الكلمة المفتاحية virtual في الفئة الأساسية:",
   "options": [
@@ -5336,7 +5488,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_79",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Late binding means:",
   "ar": "الربط المتأخر (Late Binding) يعني:",
   "options": [
@@ -5353,7 +5505,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_80",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which pointer commonly accesses different derived objects through one interface?",
   "ar": "أي مؤشر يُستخدم عادةً للوصول إلى كائنات مشتقة مختلفة عبر واجهة موحدة؟",
   "options": [
@@ -5370,7 +5522,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_81",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A pure virtual function is declared using:",
   "ar": "يُصرّح عن الدالة الافتراضية الخالصة (Pure Virtual Function) باستخدام:",
   "options": [
@@ -5387,7 +5539,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_82",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A class with at least one pure virtual function is:",
   "ar": "الفئة التي تحتوي على دالة افتراضية خالصة واحدة على الأقل هي:",
   "options": [
@@ -5404,7 +5556,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_83",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Correct pure virtual declaration:",
   "ar": "التصريح الصحيح لدالة افتراضية خالصة (Pure Virtual Function):",
   "options": [
@@ -5421,7 +5573,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_84",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which access specifier allows access from anywhere permitted by the program?",
   "ar": "أي محدد وصول يسمح بالوصول إلى العضو من أي مكان مسموح به في البرنامج؟",
   "options": [
@@ -5438,7 +5590,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_85",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Private data members can normally be accessed directly by:",
   "ar": "أعضاء البيانات الخاصة (Private Data Members) يمكن الوصول إليها مباشرةً عادةً من قِبل:",
   "options": [
@@ -5455,7 +5607,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_86",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Data abstraction is best described as:",
   "ar": "أفضل وصف لتجريد البيانات (Data Abstraction) هو:",
   "options": [
@@ -5472,7 +5624,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_87",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "An example of abstraction through a header/library interface:",
   "ar": "مثال على التجريد (Abstraction) من خلال واجهة مكتبة/ملف ترويسة (Header):",
   "options": [
@@ -5489,7 +5641,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_88",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which statement about a pure virtual function is correct?",
   "ar": "أي عبارة صحيحة بشأن الدالة الافتراضية الخالصة (Pure Virtual Function)؟",
   "options": [
@@ -5506,7 +5658,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_89",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A class containing at least one pure virtual function is generally called:",
   "ar": "تُسمى الفئة التي تحتوي على دالة افتراضية خالصة واحدة على الأقل عادةً بـ:",
   "options": [
@@ -5523,7 +5675,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_90",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which is a correct pure virtual function declaration?",
   "ar": "أي مما يلي تصريح صحيح لدالة افتراضية خالصة؟",
   "options": [
@@ -5540,7 +5692,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_91",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which access specifier allows a member to be accessed from anywhere permitted by the program?",
   "ar": "أي محدد وصول يسمح بالوصول للعضو من أي مكان مسموح به في البرنامج؟",
   "options": [
@@ -5557,7 +5709,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_92",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Private data members of a class can normally be accessed directly by:",
   "ar": "أعضاء البيانات الخاصة للفئة يمكن الوصول إليها مباشرةً عادةً من قِبل:",
   "options": [
@@ -5574,7 +5726,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_93",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which statement best describes data abstraction?",
   "ar": "أي عبارة تصف تجريد البيانات (Data Abstraction) بأفضل شكل؟",
   "options": [
@@ -5591,7 +5743,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_94",
   "type": "mcq",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Which is an example of abstraction through a header file?",
   "ar": "أي مما يلي مثال على التجريد من خلال ملف ترويسة (Header File)؟",
   "options": [
@@ -5608,7 +5760,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_95",
   "type": "mcq",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Which statement about private members of the base class is correct?",
   "ar": "أي عبارة صحيحة حول الأعضاء الخاصة (private) في الفئة الأساسية؟",
   "options": [
@@ -5625,7 +5777,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_96",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which of the following is considered a blueprint or template for creating objects?",
   "ar": "أي مما يلي يُعد قالبًا أو مخططًا لإنشاء الكائنات؟",
   "options": [
@@ -5642,7 +5794,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_97",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "An object in OOP is best described as:",
   "ar": "أفضل وصف للكائن (Object) في OOP هو:",
   "options": [
@@ -5659,7 +5811,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_98",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which OOP concept focuses on hiding internal implementation details and showing only essential features?",
   "ar": "أي مفهوم يركز على إخفاء التفاصيل الداخلية وإظهار الميزات الأساسية فقط؟",
   "options": [
@@ -5676,7 +5828,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_99",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Wrapping data members and member functions together into a single unit is called:",
   "ar": "دمج البيانات والدوال المرتبطة بها في وحدة واحدة يُسمى:",
   "options": [
@@ -5693,7 +5845,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_100",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which OOP feature enables a new class to reuse properties and behaviors of an existing class?",
   "ar": "أي ميزة تسمح لفئة جديدة بإعادة استخدام خصائص وسلوكيات فئة موجودة؟",
   "options": [
@@ -5710,7 +5862,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_101",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "If a programmer defines LibraryBook b1; inside main(), what is b1?",
   "ar": "إذا كتب المبرمج LibraryBook b1; داخل main()، فما هو b1؟",
   "options": [
@@ -5727,7 +5879,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_102",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "If account1 and account2 are objects of BankAccount, changing account1's balance affects:",
   "ar": "إذا كان account1 و account2 كائنين من BankAccount، فإن تغيير رصيد account1 يؤثر على:",
   "options": [
@@ -5744,7 +5896,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_103",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "In class Product, why is getPrice() typically declared with const?",
   "ar": "في الفئة Product، لماذا تُعرّف الدالة getPrice() عادةً بالكلمة const؟",
   "options": [
@@ -5761,7 +5913,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_104",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "What is the main difference between a Class and an Object?",
   "ar": "ما الفرق الرئيسي بين الفئة (Class) والكائن (Object)؟",
   "options": [
@@ -5778,7 +5930,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_105",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "In class Patient, why can the public member function displayID() access private member patientID?",
   "ar": "في الفئة Patient، لماذا تستطيع الدالة العامة displayID() الوصول إلى العضو الخاص patientID؟",
   "options": [
@@ -5795,7 +5947,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_106",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "If a program creates Ticket t1; Ticket t2;, how many times is the Ticket constructor called?",
   "ar": "إذا أنشأ البرنامج Ticket t1; Ticket t2;، كم مرة يُستدعى المُنشئ؟",
   "options": [
@@ -5812,7 +5964,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_107",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "If class Device's constructor prints 'A' and destructor prints 'B', what does creating two local Device objects print?",
   "ar": "إذا كان مُنشئ الفئة Device يطبع 'A' وهادمها يطبع 'B'، فما ناتج إنشاء كائنين محليين؟",
   "options": [
@@ -5829,7 +5981,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_108",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "If a programmer defines ONLY a parameterized constructor in Employee and then writes Employee e1;, what happens?",
   "ar": "إذا عرّف المبرمج مُنشئًا بمعاملات فقط في Employee ثم كتب Employee e1;، ماذا يحدث؟",
   "options": [
@@ -5846,7 +5998,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_109",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which access specifier restricts access strictly to the class itself (and its friends)?",
   "ar": "أي محدد وصول يقصر الوصول على الفئة نفسها فقط؟",
   "options": [
@@ -5863,7 +6015,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_110",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which operator is used with an object to access its public member functions?",
   "ar": "أي معامل يُستخدم مع الكائن للوصول إلى دواله العامة؟",
   "options": [
@@ -5880,7 +6032,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_111",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which member function is used to assign or update the value of a private attribute?",
   "ar": "أي دالة عضو تُستخدم لإسناد أو تحديث قيمة سمة خاصة؟",
   "options": [
@@ -5897,7 +6049,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_112",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which member function is used to read or return the value of a private attribute?",
   "ar": "أي دالة عضو تُستخدم لقراءة أو إرجاع قيمة سمة خاصة؟",
   "options": [
@@ -5914,7 +6066,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_113",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "A constructor must have:",
   "ar": "يجب أن يمتلك المُنشئ (Constructor):",
   "options": [
@@ -5931,7 +6083,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_114",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "A destructor name starts with which symbol?",
   "ar": "بأي رمز يبدأ اسم الهادم (Destructor)؟",
   "options": [
@@ -5948,7 +6100,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_115",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Can a class have multiple constructors with different parameter lists?",
   "ar": "هل يمكن أن تمتلك الفئة أكثر من مُنشئ بقوائم معاملات مختلفة؟",
   "options": [
@@ -5965,7 +6117,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_116",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Can a class have multiple destructors?",
   "ar": "هل يمكن أن تمتلك الفئة أكثر من هادم (Destructor)؟",
   "options": [
@@ -5982,7 +6134,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_117",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which operator defines a member function outside its class body?",
   "ar": "أي معامل يُستخدم لتعريف دالة عضو خارج جسم الفئة؟",
   "options": [
@@ -5999,7 +6151,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_118",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "What is the default access specifier inside a C++ class?",
   "ar": "ما محدد الوصول الافتراضي داخل الفئة في C++؟",
   "options": [
@@ -6016,7 +6168,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_119",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "In C++, a derived class inherits from a:",
   "ar": "في C++، ترث الفئة المشتقة من:",
   "options": [
@@ -6033,7 +6185,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_120",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which keyword is used to declare a class in C++?",
   "ar": "أي كلمة مفتاحية تُستخدم للتصريح عن فئة في C++؟",
   "options": [
@@ -6050,7 +6202,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_121",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "In public inheritance, protected members of the base class become ______ in the derived class.",
   "ar": "في الوراثة العامة، الأعضاء المحمية في الفئة الأساسية تصبح ______ في المشتقة:",
   "options": [
@@ -6067,7 +6219,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_122",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "In protected inheritance, public members of the base class become ______ in the derived class.",
   "ar": "في الوراثة المحمية، الأعضاء العامة في الفئة الأساسية تصبح ______ في المشتقة:",
   "options": [
@@ -6084,7 +6236,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_123",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "In private inheritance, public members of the base class become ______ in the derived class.",
   "ar": "في الوراثة الخاصة، الأعضاء العامة في الفئة الأساسية تصبح ______ في المشتقة:",
   "options": [
@@ -6101,7 +6253,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_124",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Data hiding is achieved primarily using:",
   "ar": "يتحقق إخفاء البيانات (Data Hiding) بشكل أساسي باستخدام:",
   "options": [
@@ -6118,7 +6270,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_125",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which constructor initializes a new object using an existing object of the same class?",
   "ar": "أي مُنشئ يهيئ كائنًا جديدًا باستخدام كائن موجود من نفس الفئة؟",
   "options": [
@@ -6135,7 +6287,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_126",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "A destructor is called automatically when:",
   "ar": "يُستدعى الهادم (Destructor) تلقائيًا عندما:",
   "options": [
@@ -6152,7 +6304,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_127",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which of the following is TRUE about constructors?",
   "ar": "أي عبارة صحيحة بشأن المُنشئات (Constructors)؟",
   "options": [
@@ -6169,7 +6321,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_128",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "When local objects are destroyed at the end of a function, they are destroyed in:",
   "ar": "عند تدمير الكائنات المحلية في نهاية دالة، تُدمَّر بترتيب:",
   "options": [
@@ -6186,7 +6338,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_129",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Header files (.h) in C++ OOP projects usually contain:",
   "ar": "تحتوي ملفات الترويسة (.h) في مشاريع C++ OOP عادةً على:",
   "options": [
@@ -6203,7 +6355,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_130",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which concept treats real-world entities as software objects with attributes and behaviors?",
   "ar": "أي نموذج يتعامل مع الكيانات الواقعية ككائنات برمجية لها سمات وسلوكيات؟",
   "options": [
@@ -6220,7 +6372,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_131",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "A parameterized constructor:",
   "ar": "المُنشئ ذو المعاملات (Parameterized Constructor):",
   "options": [
@@ -6237,7 +6389,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_132",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Protected members are accessible inside:",
   "ar": "الأعضاء المحمية (Protected) متاحة داخل:",
   "options": [
@@ -6254,7 +6406,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_133",
   "type": "mcq",
-  "section": "Midterm • OOP & C++",
+  "section": "Midterm",
   "question": "Which statement accurately describes a default constructor?",
   "ar": "أي عبارة تصف المُنشئ الافتراضي بدقة؟",
   "options": [
@@ -6271,7 +6423,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_134",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is the scope resolution operator?",
   "ar": "ما هو معامل تحديد النطاق (Scope Resolution Operator)؟",
   "options": [
@@ -6288,7 +6440,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_135",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is the difference between public and private members?",
   "ar": "ما الفرق بين الأعضاء العامة (public) والخاصة (private)؟",
   "options": [
@@ -6305,7 +6457,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_136",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is a default constructor?",
   "ar": "ما هو المُنشئ الافتراضي (Default Constructor)؟",
   "options": [
@@ -6322,7 +6474,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_137",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is multiple inheritance?",
   "ar": "ما هي الوراثة المتعددة (Multiple Inheritance)؟",
   "options": [
@@ -6339,7 +6491,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_138",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "Can a derived class access private members of its base class directly?",
   "ar": "هل تستطيع الفئة المشتقة الوصول إلى الأعضاء الخاصة للفئة الأساسية مباشرةً؟",
   "options": [
@@ -6356,7 +6508,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_139",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is a base class?",
   "ar": "ما هي الفئة الأساسية (Base Class)؟",
   "options": [
@@ -6373,7 +6525,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_140",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is a derived class?",
   "ar": "ما هي الفئة المشتقة (Derived Class)؟",
   "options": [
@@ -6390,7 +6542,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_141",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "Which concept allows a class to have more than one constructor?",
   "ar": "أي مفهوم يسمح للفئة بامتلاك أكثر من مُنشئ واحد؟",
   "options": [
@@ -6407,7 +6559,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_142",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "What is abstraction in OOP?",
   "ar": "ما هو التجريد (Abstraction) في OOP؟",
   "options": [
@@ -6424,7 +6576,7 @@ const SUBJECTS = [
 {
   "id": "prog_mcq_143",
   "type": "mcq",
-  "section": "Oral Quiz • C++ / OOP",
+  "section": "Oral",
   "question": "Can a class have more than one constructor?",
   "ar": "هل يمكن للفئة أن تمتلك أكثر من مُنشئ واحد؟",
   "options": [
@@ -6441,7 +6593,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_1",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "C++ was originally developed by Bjarne Stroustrup to add OOP features to C.",
   "ar": "طُوّرت لغة C++ في الأصل لإضافة ميزات البرمجة كائنية التوجه إلى لغة C.",
   "options": [
@@ -6456,7 +6608,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_2",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Smalltalk is considered the first truly object-oriented programming language.",
   "ar": "تُعد لغة Smalltalk أول لغة برمجة كائنية التوجه بالكامل.",
   "options": [
@@ -6471,7 +6623,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_3",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "An object only contains data and cannot contain functions.",
   "ar": "يحتوي الكائن على البيانات فقط ولا يمكنه احتواء الدوال.",
   "options": [
@@ -6486,7 +6638,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_4",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "A class is an instance created in memory at runtime.",
   "ar": "الفئة (Class) هي نسخة فعلية تُنشأ في الذاكرة وقت التشغيل.",
   "options": [
@@ -6501,7 +6653,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_5",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Inheritance helps achieve code reusability.",
   "ar": "تساعد الوراثة في تحقيق إعادة استخدام الشيفرة البرمجية.",
   "options": [
@@ -6516,7 +6668,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_6",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Polymorphism means hiding internal details of a class.",
   "ar": "تعدد الأشكال يعني إخفاء التفاصيل الداخلية للفئة.",
   "options": [
@@ -6531,7 +6683,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_7",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Abstraction shows only necessary functionality and hides details.",
   "ar": "التجريد يُظهر الوظائف الضرورية فقط ويخفي التفاصيل.",
   "options": [
@@ -6546,7 +6698,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_8",
   "type": "tf",
-  "section": "L1 • OOP Basics",
+  "section": "Chapter 1 • OOP Basics",
   "question": "Encapsulation wraps data and functions into a single unit.",
   "ar": "التغليف يدمج البيانات والدوال معًا في وحدة واحدة.",
   "options": [
@@ -6561,7 +6713,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_9",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "int, float, and double are examples of user-defined objects.",
   "ar": "تُعد int وfloat وdouble أمثلة على كائنات معرفّة من المستخدم.",
   "options": [
@@ -6576,7 +6728,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_10",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Multiple objects can be created from a single class.",
   "ar": "يمكن إنشاء عدة كائنات من فئة واحدة.",
   "options": [
@@ -6591,7 +6743,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_11",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "An object is an instance of a class.",
   "ar": "الكائن هو نسخة فعلية (Instance) من الفئة.",
   "options": [
@@ -6606,7 +6758,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_12",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "A class allocates memory for data members immediately when defined.",
   "ar": "تحجز الفئة ذاكرة لأعضاء البيانات فور تعريفها.",
   "options": [
@@ -6621,7 +6773,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_13",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Attributes represent the state of an object.",
   "ar": "تمثل السمات (Attributes) حالة الكائن.",
   "options": [
@@ -6636,7 +6788,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_14",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Behaviors of an object are implemented using member functions.",
   "ar": "تُنفّذ سلوكيات الكائن باستخدام دوال الأعضاء.",
   "options": [
@@ -6651,7 +6803,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_15",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "Student s1; is valid C++ syntax to create an object.",
   "ar": "العبارة Student s1; صحيحة لإنشاء كائن في C++.",
   "options": [
@@ -6666,7 +6818,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_16",
   "type": "tf",
-  "section": "L2 • Classes & Objects",
+  "section": "Chapter 2 • Classes & Objects",
   "question": "By default, class members in C++ are public.",
   "ar": "افتراضيًا، أعضاء الفئة في C++ تكون عامة (public).",
   "options": [
@@ -6681,7 +6833,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_17",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "The default access specifier in a C++ class is private.",
   "ar": "محدد الوصول الافتراضي داخل الفئة في C++ هو private.",
   "options": [
@@ -6696,7 +6848,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_18",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "A const member function is allowed to modify data members.",
   "ar": "يُسمح للدالة العضو الموسومة بـ const بتعديل أعضاء البيانات.",
   "options": [
@@ -6711,7 +6863,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_19",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "The scope resolution operator (::) defines member functions outside the class.",
   "ar": "يُستخدم معامل النطاق (::) لتعريف الدوال خارج الفئة.",
   "options": [
@@ -6726,7 +6878,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_20",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "A getter/accessor modifies private data members.",
   "ar": "دالة الاسترجاع (Getter) تعدّل أعضاء البيانات الخاصة.",
   "options": [
@@ -6741,7 +6893,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_21",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "The dot operator (.) accesses public members of an object.",
   "ar": "يُستخدم معامل النقطة (.) للوصول للأعضاء العامة للكائن.",
   "options": [
@@ -6756,7 +6908,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_22",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "Making data members private improves data protection.",
   "ar": "جعل أعضاء البيانات خاصة يحسّن حماية البيانات.",
   "options": [
@@ -6771,7 +6923,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_23",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "Class declarations are typically placed in header files (.h).",
   "ar": "توضع تصريحات الفئات عادةً في ملفات الترويسة (.h).",
   "options": [
@@ -6786,7 +6938,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_24",
   "type": "tf",
-  "section": "L3 • Encapsulation & Access",
+  "section": "Chapter 3 • Encapsulation & Access",
   "question": "Private members can be accessed directly from main().",
   "ar": "يمكن الوصول للأعضاء الخاصة مباشرة من main().",
   "options": [
@@ -6801,7 +6953,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_25",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "A constructor is called automatically when an object is created.",
   "ar": "يُستدعى المُنشئ تلقائيًا عند إنشاء كائن.",
   "options": [
@@ -6816,7 +6968,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_26",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "A constructor can have a void return type.",
   "ar": "يمكن أن يمتلك المُنشئ نوع إرجاع void.",
   "options": [
@@ -6831,7 +6983,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_27",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "A destructor name begins with a tilde (~).",
   "ar": "يبدأ اسم الهادم بعلامة المدة (~).",
   "options": [
@@ -6846,7 +6998,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_28",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Destructors can be overloaded in C++.",
   "ar": "يمكن تحميل الهوادم زائدًا في C++.",
   "options": [
@@ -6861,7 +7013,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_29",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "A copy constructor initializes an object from another object of the same class.",
   "ar": "يهيئ مُنشئ النسخ كائنًا من كائن آخر من نفس الفئة.",
   "options": [
@@ -6876,7 +7028,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_30",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Destructors take parameters just like parameterized constructors.",
   "ar": "تأخذ الهوادم معاملات مثل المُنشئات.",
   "options": [
@@ -6891,7 +7043,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_31",
   "type": "tf",
-  "section": "L4 • Constructors & Destructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Local objects are destroyed in reverse order of creation (LIFO).",
   "ar": "تُهدم الكائنات المحلية بترتيب عكسي لإنشائها (LIFO).",
   "options": [
@@ -6906,7 +7058,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_32",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Inheritance allows a derived class to acquire features of a base class.",
   "ar": "تسمح الوراثة للفئة المشتقة باكتساب خصائص الفئة الأساسية.",
   "options": [
@@ -6921,7 +7073,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_33",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "The class being inherited from is called the derived class.",
   "ar": "الفئة التي يُورث منها تُسمى الفئة المشتقة.",
   "options": [
@@ -6936,7 +7088,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_34",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "C++ supports circular inheritance as one of its five main types.",
   "ar": "تدعم C++ الوراثة الدائرية كأحد أنواعها الخمسة.",
   "options": [
@@ -6951,7 +7103,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_35",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Private members of the base class are directly accessible in the derived class.",
   "ar": "الأعضاء الخاصة في الفئة الأساسية متاحة مباشرة في المشتقة.",
   "options": [
@@ -6966,7 +7118,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_36",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Protected members are accessible in both base and derived classes.",
   "ar": "الأعضاء المحمية متاحة في الفئة الأساسية والمشتقة معًا.",
   "options": [
@@ -6981,7 +7133,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_37",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "In public inheritance, public base members remain public.",
   "ar": "في الوراثة العامة، تبقى الأعضاء العامة عامة.",
   "options": [
@@ -6996,7 +7148,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_38",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "In protected inheritance, public base members become protected.",
   "ar": "في الوراثة المحمية، تتحول الأعضاء العامة إلى محمية.",
   "options": [
@@ -7011,7 +7163,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_39",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "In private inheritance, public base members become private.",
   "ar": "في الوراثة الخاصة، تتحول الأعضاء العامة إلى خاصة.",
   "options": [
@@ -7026,7 +7178,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_40",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "The default inheritance visibility mode for a class is public.",
   "ar": "وضع الرؤية الافتراضي للوراثة في الفئة هو public.",
   "options": [
@@ -7041,7 +7193,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_41",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Inheritance reduces code duplication.",
   "ar": "تقلل الوراثة من تكرار الكود.",
   "options": [
@@ -7056,7 +7208,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_42",
   "type": "tf",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "A derived class cannot add its own new members.",
   "ar": "لا يمكن للفئة المشتقة إضافة أعضاء جديدة خاصة بها.",
   "options": [
@@ -7071,7 +7223,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_43",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "In single inheritance, a derived class has exactly one direct base class.",
   "ar": "في الوراثة المفردة، تمتلك الفئة المشتقة فئة أساسية مباشرة واحدة.",
   "options": [
@@ -7086,7 +7238,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_44",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "If C inherits from B and B inherits from A, this is multilevel inheritance.",
   "ar": "إذا ورثت C من B وB من A فهي وراثة متعددة المستويات.",
   "options": [
@@ -7101,7 +7253,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_45",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Multiple inheritance means one class inherits from multiple base classes.",
   "ar": "الوراثة المتعددة تعني وراثة فئة من عدة فئات أساسية.",
   "options": [
@@ -7116,7 +7268,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_46",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Two base classes with identical function names never cause ambiguity.",
   "ar": "وجود دالتين بنفس الاسم في فئتين أساسيتين لا يسبب أي التباس.",
   "options": [
@@ -7131,7 +7283,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_47",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "The scope resolution operator (::) resolves ambiguity in multiple inheritance.",
   "ar": "معامل النطاق (::) يحل مشكلة الالتباس في الوراثة المتعددة.",
   "options": [
@@ -7146,7 +7298,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_48",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Hybrid inheritance is a combination of two or more inheritance types.",
   "ar": "الوراثة الهجينة هي دمج بين نوعين أو أكثر من الوراثة.",
   "options": [
@@ -7161,7 +7313,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_49",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "The extends keyword is used in C++ for inheritance.",
   "ar": "تُستخدم الكلمة extends للوراثة في C++.",
   "options": [
@@ -7176,7 +7328,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_50",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Protected members can be accessed directly through an outside object in main().",
   "ar": "يمكن الوصول للأعضاء المحمية مباشرة عبر كائن خارجي في main().",
   "options": [
@@ -7191,7 +7343,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_51",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Private base members can be accessed indirectly via public base methods.",
   "ar": "يمكن الوصول للأعضاء الخاصة الأساسية بشكل غير مباشر عبر دوال عامة.",
   "options": [
@@ -7206,7 +7358,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_52",
   "type": "tf",
-  "section": "L6 • Inheritance (cont.)",
+  "section": "Chapter 6 • Inheritance",
   "question": "Encapsulation combines data hiding with controlled access.",
   "ar": "يجمع التغليف بين إخفاء البيانات والتحكم في الوصول إليها.",
   "options": [
@@ -7221,7 +7373,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_53",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "The virtual keyword enables runtime polymorphism.",
   "ar": "الكلمة virtual تفعّل تعدد الأشكال وقت التشغيل.",
   "options": [
@@ -7236,7 +7388,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_54",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Late binding resolves function calls at compile time.",
   "ar": "الربط المتأخر يحسم استدعاء الدوال وقت الترجمة.",
   "options": [
@@ -7251,7 +7403,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_55",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A base-class pointer can point to a derived-class object.",
   "ar": "يمكن لمؤشر الفئة الأساسية أن يشير إلى كائن مشتق.",
   "options": [
@@ -7266,7 +7418,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_56",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A pure virtual function is declared using = 0.",
   "ar": "يُصرّح عن الدالة الافتراضية الخالصة باستخدام = 0.",
   "options": [
@@ -7281,7 +7433,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_57",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A class with at least one pure virtual function is an abstract class.",
   "ar": "الفئة التي تحوي دالة افتراضية خالصة واحدة على الأقل تُسمى مجردة.",
   "options": [
@@ -7296,7 +7448,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_58",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "You can create objects directly from an abstract class.",
   "ar": "يمكن إنشاء كائنات مباشرة من فئة مجردة.",
   "options": [
@@ -7311,7 +7463,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_59",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "You can declare a pointer of an abstract class type.",
   "ar": "يمكن تعريف مؤشر من نوع فئة مجردة.",
   "options": [
@@ -7326,7 +7478,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_60",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "A derived class that does not override a pure virtual function remains abstract.",
   "ar": "الفئة المشتقة التي لا تنفذ الدالة الخالصة تبقى مجردة.",
   "options": [
@@ -7341,7 +7493,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_61",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Data abstraction separates interface from implementation details.",
   "ar": "تجريد البيانات يفصل الواجهة عن تفاصيل التنفيذ.",
   "options": [
@@ -7356,7 +7508,7 @@ const SUBJECTS = [
 {
   "id": "prog_tf_62",
   "type": "tf",
-  "section": "L9 • Virtual & Abstract",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Calling pow() without knowing its internal algorithm is an example of abstraction.",
   "ar": "استدعاء pow() دون معرفة خوارزميتها الداخلية مثال على التجريد.",
   "options": [
@@ -7371,7 +7523,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_1",
   "type": "output",
-  "section": "L4 • Constructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Predict the output: two local Test objects are created; each constructor prints “Constructor called” and each destructor prints “Destructor called”.",
   "ar": "توقع ناتج تنفيذ الكود: تم إنشاء كائنين محليين من الفئة Test؛ كل مُنشئ يطبع “Constructor called” وكل هادم يطبع “Destructor called”.",
   "code": "class Test {\npublic:\n    Test() { cout << \"Constructor called\" << endl; }\n    ~Test() { cout << \"Destructor called\" << endl; }\n};\nint main() {\n    Test t1;\n    Test t2;\n    return 0;\n}",
@@ -7390,7 +7542,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_2",
   "type": "output",
-  "section": "L4 • Constructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Employee {\npublic:\n    Employee() { cout << \"Default Constructor Invoked\" << endl; }\n    Employee(int id) { cout << \"Parameterized Constructor Invoked\" << endl; }\n};\nint main() {\n    Employee e1;\n    Employee e2(101);\n    return 0;\n}",
@@ -7409,7 +7561,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_3",
   "type": "output",
-  "section": "L4 • Constructors",
+  "section": "Chapter 4 • Constructors & Destructors",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Student {\n    string name;\npublic:\n    Student(string n) : name(n) {\n        cout << \"Constructor for \" << name << endl;\n    }\n    ~Student() { cout << \"Destructor for \" << name << endl; }\n};\nint main() {\n    Student s1(\"Ali\");\n    Student s2(\"Sara\");\n    return 0;\n}",
@@ -7428,7 +7580,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_4",
   "type": "output",
-  "section": "L6 • Inheritance",
+  "section": "Chapter 6 • Inheritance",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Vehicle {\npublic:\n    int wheels = 4;\n    void move() { cout << \"Moving\\n\"; }\n};\nclass Car : public Vehicle {\npublic:\n    void show() {\n        cout << wheels << \" wheels\\n\";\n        move();\n    }\n};\nint main() {\n    Car c;\n    c.show();\n}",
@@ -7447,7 +7599,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_5",
   "type": "output",
-  "section": "L6 • Inheritance",
+  "section": "Chapter 6 • Inheritance",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class A { public: void first() { cout << \"A \"; } };\nclass B : public A { public: void second() { cout << \"B \"; } };\nclass C : public B { public: void third() { cout << \"C\"; } };\nint main() {\n    C obj;\n    obj.first();\n    obj.second();\n    obj.third();\n}",
@@ -7466,7 +7618,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_6",
   "type": "output",
-  "section": "L6 • Multiple Inheritance",
+  "section": "Chapter 6 • Inheritance",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Camera {\npublic: void start() { cout << \"Camera\\n\"; }\n};\nclass GPS {\npublic: void start() { cout << \"GPS\\n\"; }\n};\nclass Drone : public Camera, public GPS {};\nint main() {\n    Drone d;\n    d.Camera::start();\n    d.GPS::start();\n}",
@@ -7485,7 +7637,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_7",
   "type": "output",
-  "section": "L6 • Inheritance",
+  "section": "Chapter 6 • Inheritance",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Counter {\nprivate:\n    int value = 2;\npublic:\n    void increment(int n) { value += n; }\n    void show() { cout << value << endl; }\n};\nint main() {\n    Counter c;\n    c.increment(3);\n    c.increment(4);\n    c.show();\n}",
@@ -7504,7 +7656,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_8",
   "type": "output",
-  "section": "L7 • Overriding",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Parent {\npublic: void show() { cout << \"Parent\"; }\n};\nclass Child : public Parent {\npublic: void show() { cout << \"Child\"; }\n};\nint main() {\n    Child c;\n    c.show();\n}",
@@ -7523,7 +7675,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_9",
   "type": "output",
-  "section": "L7 • Function Overloading",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Calculator {\npublic:\n    int sum(int a, int b) { return a + b; }\n    double sum(double a, double b) { return a + b; }\n};\nint main() {\n    Calculator calc;\n    cout << calc.sum(4, 5) << \" \";\n    cout << calc.sum(2.5, 3.5);\n}",
@@ -7542,7 +7694,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_10",
   "type": "output",
-  "section": "L7 • Virtual Function",
+  "section": "Chapter 7 • Polymorphism",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Animal {\npublic:\n    virtual void sound() { cout << \"Animal sound\"; }\n};\nclass Cat : public Animal {\npublic:\n    void sound() override { cout << \"Meow\"; }\n};\nint main() {\n    Animal* ptr = new Cat();\n    ptr->sound();\n}",
@@ -7561,7 +7713,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_11",
   "type": "output",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Box {\n    int length;\npublic:\n    Box(int l = 0) : length(l) {}\n    Box operator+(Box b) {\n        return Box(length + b.length);\n    }\n    void show() { cout << length << \" \"; }\n};\nint main() {\n    Box b1(10), b2(20), b3;\n    b3 = b1 + b2;\n    b1.show();\n    b2.show();\n    b3.show();\n}",
@@ -7580,7 +7732,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_12",
   "type": "output",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Number {\n    int n;\npublic:\n    Number(int x = 0) : n(x) {}\n    Number operator-() { return -n; }\n    void display() { cout << n << endl; }\n};\nint main() {\n    Number num(15);\n    Number neg = -num;\n    num.display();\n    neg.display();\n}",
@@ -7599,7 +7751,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_13",
   "type": "output",
-  "section": "L9 • Virtual Functions",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class A {\npublic:\n    void display() { cout << \"A\" << endl; }\n};\nclass B : public A {\npublic:\n    void display() { cout << \"B\" << endl; }\n};\nint main() {\n    A* ptr;\n    B object;\n    ptr = &object;\n    ptr->display();\n}",
@@ -7618,7 +7770,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_14",
   "type": "output",
-  "section": "L9 • Virtual Functions",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Shape {\npublic:\n    virtual void draw() { cout << \"Shape\" << endl; }\n};\nclass Circle : public Shape {\npublic:\n    void draw() override { cout << \"Circle\" << endl; }\n};\nclass Square : public Shape {\npublic:\n    void draw() override { cout << \"Square\" << endl; }\n};\nint main() {\n    Shape* p1;\n    Shape* p2;\n    Shape shp;\n    Square sqr;\n    p1 = &shp;\n    p2 = &sqr;\n    p1->draw();\n    p2->draw();\n}",
@@ -7637,7 +7789,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_15",
   "type": "output",
-  "section": "L5 • Inheritance",
+  "section": "Chapter 5 • Inheritance",
   "question": "Predict the output and explain why the commented direct access is invalid:",
   "ar": "توقع ناتج تنفيذ الكود (ولماذا يُعد السطر المُعلّق r.sides خطأً برمجيًا):",
   "code": "class Shape {\npublic:\n    int sides = 4;\nprotected:\n    int colorCode = 255;\n};\nclass Rectangle : protected Shape {\npublic:\n    void printInfo() { cout << sides << \" \" << colorCode << endl; }\n};\nint main() {\n    Rectangle r;\n    r.printInfo();\n    // cout << r.sides; // Error\n    return 0;\n}",
@@ -7656,7 +7808,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_16",
   "type": "output",
-  "section": "L8 • Operator Overloading",
+  "section": "Chapter 8 • Operator Overloading",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Time {\n    int hours, minutes;\npublic:\n    Time(int h = 0, int m = 0) : hours(h), minutes(m) {}\n    Time operator+(Time t) {\n        minutes = minutes + t.minutes;\n        hours = hours + t.hours + minutes / 60;\n        minutes %= 60;\n        return Time(hours, minutes);\n    }\n    void display() { cout << hours << \"h \" << minutes << \"m\" << endl; }\n};\nint main() {\n    Time t1(2, 50), t2(1, 30), t3;\n    t3 = t1 + t2;\n    t3.display();\n    return 0;\n}",
@@ -7675,7 +7827,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_17",
   "type": "output",
-  "section": "L9 • Virtual Functions",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Will this code compile? Explain:",
   "ar": "هل سيُترجم (Compile) هذا الكود بنجاح؟",
   "code": "class Base {\npublic:\n    virtual void show() = 0;\n};\nint main() {\n    Base b;\n}",
@@ -7694,7 +7846,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_18",
   "type": "output",
-  "section": "L9 • Virtual Functions",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Will this code compile? Explain:",
   "ar": "هل سيُترجم (Compile) هذا الكود بنجاح؟",
   "code": "class Base {\npublic:\n    virtual void show() = 0;\n};\nclass Derived : public Base { };\nint main() {\n    Derived d;\n}",
@@ -7713,7 +7865,7 @@ const SUBJECTS = [
 {
   "id": "prog_out_19",
   "type": "output",
-  "section": "L9 • Virtual Functions",
+  "section": "Chapter 9 • Virtual & Abstract",
   "question": "Predict the output:",
   "ar": "توقع ناتج تنفيذ الكود التالي:",
   "code": "class Base {\npublic:\n    virtual void show() = 0;\n};\nclass Derived : public Base {\npublic:\n    void show() override { cout << \"Derived\"; }\n};\nint main() {\n    Base* ptr;\n    Derived object;\n    ptr = &object;\n    ptr->show();\n}",
@@ -7745,6 +7897,7 @@ const SUBJECTS = [
   ---------------------------------------------------------- */
   {
     id: 'security',
+    departments: ['ai','cyber'],
     code: 'SEC',
     name: 'Computer Security',
     arName: 'أمن الحاسب',
@@ -7768,6 +7921,7 @@ const SUBJECTS = [
   ---------------------------------------------------------- */
   {
     id: 'digital',
+    departments: ['ai','cyber'],
     code: 'DIGI',
     name: 'Fundamentals of Digitalization',
     arName: 'أساسيات التحول الرقمي',
@@ -7791,6 +7945,7 @@ const SUBJECTS = [
   ---------------------------------------------------------- */
   {
     id: 'it',
+    departments: ['cyber'],
     code: 'IT',
     name: 'Fundamentals of Information Technology',
     arName: 'أساسيات تكنولوجيا المعلومات',
@@ -7814,6 +7969,7 @@ const SUBJECTS = [
   ---------------------------------------------------------- */
   {
     id: 'prob',
+    departments: ['ai','cyber'],
     code: 'STAT',
     name: 'Probability & Statistics',
     arName: 'الاحتمالات والإحصاء',
@@ -7830,6 +7986,30 @@ const SUBJECTS = [
     studyChapters: [
       /* <<< أضف شابترات شرح الاحتمالات والإحصاء هنا >>> */
     ]
+  },
+  /* ----------------------------------------------------------
+     7) SMALL COMPUTER APPLICATIONS — AI ONLY
+     أضف الأسئلة داخل questions والشرح داخل studyChapters.
+  ---------------------------------------------------------- */
+  {
+    id: 'smallapps', departments: ['ai'], code: 'SCA',
+    name: 'Small Computer Applications', arName: 'تطبيقات الحاسب الصغيرة',
+    desc: 'Practical computer applications and productivity tools.', kicker: 'AI • COMPUTER APPLICATIONS',
+    icon: '▦', labTitle: 'Application Practice Lab', labAr: 'مختبر التطبيقات العملية',
+    labDesc: 'تدريبات تطبيقية على أدوات وبرامج الحاسب.', labLang: 'PRACTICAL',
+    questions: [], studyChapters: []
+  },
+  /* ----------------------------------------------------------
+     8) MODELING & SIMULATION — AI ONLY
+     أضف الأسئلة داخل questions والشرح داخل studyChapters.
+  ---------------------------------------------------------- */
+  {
+    id: 'modeling', departments: ['ai'], code: 'M&S',
+    name: 'Modeling & Simulation', arName: 'النمذجة والمحاكاة',
+    desc: 'Modeling concepts, simulation methods and system analysis.', kicker: 'AI • MODELING & SIMULATION',
+    icon: '⌬', labTitle: 'Modeling & Simulation Lab', labAr: 'مختبر النمذجة والمحاكاة',
+    labDesc: 'حلّل النماذج والسيناريوهات ونتائج المحاكاة.', labLang: 'SIMULATION',
+    questions: [], studyChapters: []
   }
 ];
 
@@ -7885,11 +8065,15 @@ const SUBJECTS = [
    }
 ============================================================ */
 
-let activeSubject = null, activeQuestions = [], currentIndex = 0, answers = {}, activeMode = 'all', activeSection = 'all', activeChapterIndex = 0;
+let activeSubject = null, activeQuestions = [], currentIndex = 0, answers = {}, activeMode = 'all', activeSection = 'all', activeChapterIndex = 0, quizTimer = null, secondsRemaining = 0, studyModeActive = false, selectedDepartment = null, selectedAccessMode = 'exam', studyQuestionPool = [], studyQuestionIndex = 0, studyChapterGroups = [], activeStudySection = null;
 const $ = id => document.getElementById(id);
 
 function isSubjectReady(s){
-  return (Array.isArray(s.questions) && s.questions.length > 0) || (Array.isArray(s.studyChapters) && s.studyChapters.length > 0);
+  // المادة تصبح متاحة تلقائيًا بمجرد إضافة محتوى فعلي إلى سجلها.
+  // أسئلة الاختبارات أو شابترات Study Hub كافيان لتفعيلها.
+  const hasQuestions = Array.isArray(s.questions) && s.questions.some(q => q && typeof q === 'object');
+  const hasStudyChapters = Array.isArray(s.studyChapters) && s.studyChapters.some(ch => ch && typeof ch === 'object');
+  return hasQuestions || hasStudyChapters;
 }
 
 function showView(id){
@@ -7907,9 +8091,30 @@ function toast(msg){
   window.toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 function goHub(){
-  showView('hubView');
-  setCrumb(['الرئيسية', 'منصة الاختبارات']);
+  selectedDepartment = null; selectedAccessMode = 'exam';
+  showView('departmentView');
+  setCrumb(['الرئيسية', 'اختيار القسم']);
+}
+function backToDepartments(){ goHub(); }
+function selectDepartment(dept){
+  selectedDepartment = dept;
+  const isAI = dept === 'ai';
+  document.body.dataset.department = dept;
+  $('accessDepartmentKicker').textContent = isAI ? 'ARTIFICIAL INTELLIGENCE' : 'CYBER SECURITY';
+  $('accessDepartmentTitle').textContent = isAI ? 'Artificial Intelligence' : 'Cyber Security';
+  showView('accessModeView');
+  setCrumb(['الرئيسية', isAI ? 'Artificial Intelligence' : 'Cyber Security', 'اختيار الوضع']);
+}
+function chooseAccessMode(mode){
+  selectedAccessMode = mode;
   renderHub();
+  showView('hubView');
+  setCrumb([selectedDepartment === 'ai' ? 'Artificial Intelligence' : 'Cyber Security', mode === 'study' ? 'Study Mode' : 'Exam Mode', 'اختيار المادة']);
+}
+function backToSubjectList(){
+  if(!selectedDepartment){ goHub(); return; }
+  renderHub(); showView('hubView');
+  setCrumb([selectedDepartment === 'ai' ? 'Artificial Intelligence' : 'Cyber Security', selectedAccessMode === 'study' ? 'Study Mode' : 'Exam Mode', 'اختيار المادة']);
 }
 function goMenu(){
   if(!activeSubject) return goHub();
@@ -7919,34 +8124,42 @@ function goMenu(){
 }
 
 function renderHub(){
-  $('subjectGrid').innerHTML = SUBJECTS.map(s => {
-    const ready = isSubjectReady(s);
-    const qCount = s.questions?.length || 0;
-    const chCount = s.studyChapters?.length || 0;
-    const metaText = ready ? `<b>${qCount}</b> سؤال • <b>${chCount}</b> شابتر` : 'سيتم التحميل قريبًا';
-    return `<article class="subject-card" style="--glow:${ready ? '#36d6c2' : '#f4c66b'}" onclick="${ready ? `openSubject('${s.id}')` : `toast('المادة غير متوفرة حاليًا — لم يتم تحميل محتواها بعد.')`}">
-      <div class="card-top">
-        <div class="subject-icon">${s.icon}</div>
-        <span class="status ${ready ? '' : 'soon'}">${ready ? '● جاهزة' : 'قريبًا'}</span>
-      </div>
-      <h3 dir="ltr" style="text-align:right">${s.name}</h3>
-      <div class="ar-name">${s.arName}</div>
-      <p class="desc" dir="ltr" style="text-align:right">${s.desc}</p>
-      <div class="card-foot">
-        <span>${metaText}</span>
-        <span class="open-arrow">←</span>
-      </div>
-    </article>`;
-  }).join('');
-  $('totalSubjects').textContent = String(SUBJECTS.length).padStart(2,'0');
+  const card = s => {
+    const ready = isSubjectReady(s), qCount = s.questions?.length || 0, chCount = s.studyChapters?.length || 0;
+    const metaText = ready ? `<b>${qCount}</b> سؤال • <b>${chCount}</b> شابتر` : 'جاهزة لإضافة المحتوى';
+    return `<article class="subject-card ${s.departments?.includes('ai') && !s.departments?.includes('cyber') ? 'ai-subject-card' : ''} ${ready ? 'available' : 'unavailable'}" style="--glow:${ready ? '#36d6c2' : '#f4c66b'}" role="button" tabindex="0" aria-label="${escapeAttr(s.name)} — ${ready ? 'متاحة' : 'غير متاحة حالياً'}" onclick="handleSubjectClick('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleSubjectClick('${s.id}')}">
+      <div class="card-top"><div class="subject-icon">${s.icon}</div><span class="status ${ready ? 'ready' : 'soon'}">${ready ? '● متاحة' : '◷ غير متاحة حالياً'}</span></div>
+      <h3 dir="ltr" style="text-align:right">${escapeHTML(s.name)}</h3><div class="ar-name">${escapeHTML(s.arName)}</div>
+      <p class="desc" dir="ltr" style="text-align:right">${escapeHTML(s.desc)}</p><div class="card-foot"><span>${ready ? metaText : 'سيتم تفعيلها تلقائياً عند إضافة المحتوى'}</span><span class="open-arrow">←</span></div></article>`;
+  };
+  const dept = selectedDepartment || 'ai';
+  $('aiSubjectGrid').innerHTML = dept === 'ai' ? SUBJECTS.filter(s => s.departments?.includes('ai')).map(card).join('') : '';
+  $('cyberSubjectGrid').innerHTML = dept === 'cyber' ? SUBJECTS.filter(s => s.departments?.includes('cyber')).map(card).join('') : '';
+  document.querySelector('.ai-department').classList.toggle('hidden', dept !== 'ai');
+  document.querySelector('.cyber-department').classList.toggle('hidden', dept !== 'cyber');
+  const hubHero = document.querySelector('#hubView .hero'); if(hubHero){ hubHero.querySelector('h1').textContent = selectedDepartment === 'cyber' ? 'Cyber Security — Your Learning Space' : 'Artificial Intelligence — Your Learning Space'; hubHero.querySelector('p').textContent = selectedAccessMode === 'study' ? 'اختر المادة لبدء المذاكرة سؤالًا بسؤال مع الحل والترجمة والشرح.' : 'اختر المادة للوصول إلى الاختبارات وإعدادات الوقت والعشوائية وشرح الإجابات.'; }
+  const hubHead = document.querySelector('#hubView .section-head h2'); if(hubHead) hubHead.textContent = selectedDepartment === 'cyber' ? 'Cyber Security Subjects' : 'Artificial Intelligence Subjects';
+  $('totalSubjects').textContent = '12';
   $('readySubjects').textContent = String(SUBJECTS.filter(isSubjectReady).length).padStart(2,'0');
   $('loadedQuestions').textContent = String(SUBJECTS.reduce((n,s) => n + (s.questions?.length || 0), 0)).padStart(2,'0');
 }
 
+function handleSubjectClick(id){
+  const subject = SUBJECTS.find(s => s.id === id);
+  if(!subject) return;
+  if(!isSubjectReady(subject)){
+    toast(`مادة ${subject.arName} غير متاحة حالياً — ستظهر تلقائياً عند إضافة محتواها.`);
+    return;
+  }
+  openSubject(id);
+}
+
 function openSubject(id){
   activeSubject = SUBJECTS.find(s => s.id === id);
-  if(!activeSubject || !isSubjectReady(activeSubject)){
-    toast('هذه المادة غير متاحة حاليًا — لم يتم تحميل محتواها بعد.');
+  if(!activeSubject) return;
+  if(!isSubjectReady(activeSubject)){
+    toast(`مادة ${activeSubject.arName} غير متاحة حالياً — ستظهر تلقائياً عند إضافة محتواها.`);
+    activeSubject = null;
     return;
   }
   $('subjectTitle').textContent = activeSubject.name;
@@ -7957,8 +8170,9 @@ function openSubject(id){
   activeSection = 'all';
   $('studyChapterCount').textContent = activeSubject.studyChapters?.length || 0;
   renderModes();
+  if(selectedAccessMode === 'study') { startStudyMode(); return; }
   showView('menuView');
-  setCrumb(['المواد الدراسية', activeSubject.arName]);
+  setCrumb([selectedDepartment === 'ai' ? 'Artificial Intelligence' : 'Cyber Security', activeSubject.arName]);
 }
 
 function resetFilter(){
@@ -7980,7 +8194,7 @@ function renderModes(){
     {id:'output', icon:'⌨', en: activeSubject.labTitle || 'Code / Practical Lab', ar: activeSubject.labAr || 'المختبر العملي', desc: activeSubject.labDesc || 'حلّل الكود والأوامر خطوة بخطوة.'},
     {id:'all', icon:'✦', en:'Comprehensive Quiz', ar:'الاختبار الشامل', desc:'اختبار متكامل يجمع كل أنواع الأسئلة.'}
   ];
-  $('modeGrid').innerHTML = modes.map(m => {
+  $('modeGrid').innerHTML = qs.length ? modes.map(m => {
     const count = m.id === 'all' ? qs.length : qs.filter(q => q.type === m.id).length;
     return `<article class="mode-card" onclick="startQuiz('${m.id}')" ${count ? '' : 'style="opacity:.58"'}>
       <div class="mode-icon">${m.icon}</div>
@@ -7989,16 +8203,15 @@ function renderModes(){
       <p>${escapeHTML(m.desc)}</p>
       <div class="mode-count"><span>عدد الأسئلة المتاحة</span><b>${count}</b></div>
     </article>`;
-  }).join('');
+  }).join('') : '<div class="empty-state"><b>المادة جاهزة لإضافة المحتوى</b>أضف الأسئلة داخل مصفوفة <code>questions</code> والشرح داخل <code>studyChapters</code> الخاصة بهذه المادة. ستظهر تلقائيًا هنا.</div>';
 }
 
 /* STUDY HUB */
 function openStudyHub(){
   if(!activeSubject) return;
   const chapters = activeSubject.studyChapters || [];
-  if(!chapters.length){
-    toast('لم يتم إضافة شابترات شرح لهذه المادة بعد.');
-    return;
+  if(!chapters.length && !(activeSubject.questions || []).length){
+    toast('لم تتم إضافة أسئلة أو شابترات لهذه المادة بعد.'); return;
   }
   activeChapterIndex = 0;
   $('studyKicker').textContent = activeSubject.kicker + ' • STUDY HUB';
@@ -8065,20 +8278,113 @@ function renderStudyView(){
 }
 
 /* QUIZ ENGINE */
+function shuffleArray(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function startQuiz(mode, subset = null){
-  activeMode = mode;
+  activeMode = mode; studyModeActive = false;
   let pool = subset || filteredBase();
-  activeQuestions = mode === 'all' ? pool : pool.filter(q => q.type === mode);
-  if(!activeQuestions.length){
-    toast('لا توجد أسئلة في هذا القسم حاليًا.');
-    return;
-  }
-  answers = {};
-  currentIndex = 0;
-  showView('quizView');
-  setCrumb(['المواد الدراسية', activeSubject.arName, 'الاختبار']);
-  renderQuestion();
+  let selected = mode === 'all' ? pool : pool.filter(q => q.type === mode);
+  if(!selected.length){ toast('لا توجد أسئلة في هذا القسم حاليًا.'); return; }
+  const randomQ = $('randomQuestions')?.checked ?? true;
+  const randomO = $('randomOptions')?.checked ?? true;
+  activeQuestions = (randomQ ? shuffleArray(selected) : [...selected]).map(q => {
+    const copy = {...q, options: Array.isArray(q.options) ? [...q.options] : []};
+    if(randomO && copy.options.length){
+      const indexed = copy.options.map((value,index)=>({value,index}));
+      const shuffled = shuffleArray(indexed); copy.options = shuffled.map(x=>x.value);
+      copy.correct = shuffled.findIndex(x=>x.index === q.correct);
+    }
+    return copy;
+  });
+  answers = {}; currentIndex = 0;
+  clearInterval(quizTimer); quizTimer = null;
+  const mins = Number($('quizDuration')?.value || 0);
+  secondsRemaining = mins > 0 ? Math.min(mins,240)*60 : 0;
+  $('timerPill').classList.toggle('hidden', !secondsRemaining); $('timerPill').classList.remove('timer-warning','timer-critical');
+  if(secondsRemaining){ updateTimer(); quizTimer=setInterval(()=>{secondsRemaining--;updateTimer();if(secondsRemaining<=0){clearInterval(quizTimer);toast('انتهى وقت الاختبار.');finishQuiz();}},1000); }
+  showView('quizView'); setCrumb(['المواد الدراسية', activeSubject.arName, 'الاختبار']); renderQuestion();
 }
+function updateTimer(){
+  const m=Math.floor(secondsRemaining/60), sec=secondsRemaining%60;
+  const display=$('timerDisplay'), pill=$('timerPill');
+  if(display) display.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+  if(pill){
+    pill.classList.toggle('timer-warning',secondsRemaining>0&&secondsRemaining<=300&&secondsRemaining>60);
+    pill.classList.toggle('timer-critical',secondsRemaining>0&&secondsRemaining<=60);
+    pill.setAttribute('aria-label','الوقت المتبقي '+String(m)+' دقيقة و'+String(sec)+' ثانية');
+  }
+}
+function startStudyMode(){
+  const qs=filteredBase();
+  if(!qs.length){toast('لا توجد أسئلة مضافة لهذه المادة بعد.');return;}
+  studyModeActive=true; clearInterval(quizTimer); $('timerPill').classList.add('hidden');
+  // Group the current filtered question set by its original chapter/lecture label.
+  const grouped = new Map();
+  qs.forEach(q => {
+    const label = String(q.section || 'أسئلة عامة').trim() || 'أسئلة عامة';
+    if(!grouped.has(label)) grouped.set(label, []);
+    grouped.get(label).push(q);
+  });
+  studyChapterGroups = [...grouped.entries()].map(([title, questions]) => ({title, questions}));
+  activeStudySection = null; studyQuestionPool=[]; studyQuestionIndex=0;
+  $('studyKicker').textContent=activeSubject.kicker+' • STUDY MODE';
+  $('studySubjectTitle').textContent=activeSubject.name+' — Study Mode';
+  renderStudyChapterPicker();
+  showView('studyView'); setCrumb([activeSubject.arName,'Study Mode','اختيار الشابتر']);
+}
+function renderStudyChapterPicker(){
+  $('chapterList').innerHTML = `<div class="study-mode-note">📖 Study Mode<br>اختر شابتر واحدًا لعرض أسئلته فقط، بدل عرض أسئلة المادة كلها مرة واحدة.</div>` +
+    studyChapterGroups.map((group, i) => `<button class="chapter-btn" onclick="startStudyChapter(${i})"><span>${escapeHTML(group.title)}</span><small>${group.questions.length} سؤال</small></button>`).join('');
+  $('studyReader').innerHTML = `<div class="study-head"><div class="eyebrow">${escapeHTML(activeSubject.code || activeSubject.kicker)} • CHAPTER LIBRARY</div><h2>اختر الشابتر الذي تريد مذاكرته</h2><p>سيتم عرض أسئلة الشابتر المحدد فقط، ويمكنك الرجوع إلى القائمة لاختيار شابتر آخر.</p></div><div class="study-chapter-cards">`+
+    studyChapterGroups.map((group, i) => `<button class="chapter-btn study-chapter-card" onclick="startStudyChapter(${i})"><b>${escapeHTML(group.title)}</b><span>${group.questions.length} سؤال</span><em>ابدأ المذاكرة ←</em></button>`).join('') + `</div>`;
+}
+function startStudyChapter(index){
+  const group = studyChapterGroups[index]; if(!group) return;
+  activeStudySection = group.title;
+  studyQuestionPool = [...group.questions]; studyQuestionIndex=0;
+  $('chapterList').innerHTML = `<div class="study-mode-note">📖 ${escapeHTML(group.title)}<br>${group.questions.length} سؤال في هذا الشابتر.</div><button class="chapter-btn active" onclick="returnToStudyChapters()">← كل الشابترات</button>`;
+  renderStudyQuestion();
+  setCrumb([activeSubject.arName,'Study Mode',group.title]);
+}
+function returnToStudyChapters(){
+  activeStudySection = null; studyQuestionPool=[]; studyQuestionIndex=0;
+  renderStudyChapterPicker();
+  setCrumb([activeSubject.arName,'Study Mode','اختيار الشابتر']);
+}
+function studyReasonCard(part,index){
+  const raw=String(part||'').trim();
+  const m=raw.match(/^(?:الاختيار\s*)?([A-D])\s*(?:\((?:True|False)\))?\s*(?:هو الصحيح|صحيح|:|[-–—])?\s*/i);
+  const letter=m?m[1].toUpperCase():'';
+  const body=letter?raw.slice(m[0].length).replace(/^[:：–—-]\s*/,''):raw;
+  const title=index===0?'Correct Answer':'Option Explanation';
+  return `<div class="study-reason-card ${index===0?'reason-correct':''}" dir="auto"><div class="reason-card-head"><span class="reason-letter">${letter|| (index===0?'✓':'•')}</span><b>${title}</b><small>${index===0?'الإجابة الصحيحة':'تفسير الاختيار'}</small></div><p class="reason-body" dir="auto">${escapeHTML(body)}</p></div>`;
+}
+function renderStudyQuestion(){
+  const q=studyQuestionPool[studyQuestionIndex]; if(!q) return;
+  const opts=(q.options||[]).map((op,j)=>`<div class="study-answer-option ${j===q.correct?'is-correct':''}"><b class="study-option-letter">${String.fromCharCode(65+j)}</b><span dir="auto">${escapeHTML(op)}</span><em>${j===q.correct?'✓ Correct Answer / الإجابة الصحيحة':''}</em></div>`).join('');
+  const whyParts=String(q.why||'لم تتم إضافة تفسير تفصيلي بعد.').split(/\s*\|\s*/);
+  $('studyReader').innerHTML=`<article class="study-question-card study-single-card">
+    <div class="study-question-toolbar"><span class="eyebrow">${escapeHTML(q.section||'STUDY QUESTION')}</span><span class="study-index">${studyQuestionIndex+1} / ${studyQuestionPool.length}</span></div>
+    <div class="study-progress-track"><i style="width:${((studyQuestionIndex+1)/studyQuestionPool.length)*100}%"></i></div>
+    <h3 class="study-question-en" dir="ltr">${escapeHTML(q.question||'')}</h3>
+    ${q.ar?`<div class="study-question-ar" dir="rtl"><small>الترجمة العربية</small>${escapeHTML(q.ar)}</div>`:''}
+    ${q.code?`<pre class="code-block" dir="ltr">${escapeHTML(q.code)}</pre>`:''}
+    <div class="study-answer-list">${opts}</div>
+    <section class="study-explanation-box"><h4>Explanation / الشرح التفصيلي</h4>
+      ${q.idea?`<div class="study-idea-block"><small>Core Concept / الفكرة الأساسية</small><p dir="auto">${escapeHTML(q.idea)}</p></div>`:''}
+      <div class="study-reasons-grid">${whyParts.map((part,j)=>studyReasonCard(part,j)).join('')}</div>
+      ${q.kw?`<div class="study-keyword"><b>Exam Keywords / كلمات مفتاحية</b><p dir="auto">${escapeHTML(q.kw)}</p></div>`:''}
+    </section>
+    <div class="study-step-controls"><button class="btn" onclick="returnToStudyChapters()">← قائمة الشابترات</button><button class="btn" onclick="moveStudyQuestion(-1)" ${studyQuestionIndex===0?'disabled':''}>السؤال السابق</button><span>${studyQuestionIndex+1} من ${studyQuestionPool.length}</span><button class="btn btn-primary" onclick="moveStudyQuestion(1)">${studyQuestionIndex===studyQuestionPool.length-1?'إنهاء الشابتر':'السؤال التالي ←'}</button></div>
+  </article>`;
+}
+function moveStudyQuestion(delta){
+  const next=studyQuestionIndex+delta;
+  if(next<0)return;
+  if(next>=studyQuestionPool.length){toast('أكملت مراجعة هذا الشابتر. يمكنك اختيار شابتر آخر.');returnToStudyChapters();return;}
+  studyQuestionIndex=next; renderStudyQuestion();
+  $('studyReader').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 function updateLive(){
   const vals = Object.values(answers);
   const correct = vals.filter(a => a.correct).length;
@@ -8160,7 +8466,7 @@ function renderQuestion(){
       </div>
       <div class="explain-item">
         <h4>02 — لماذا هذه الإجابة صحيحة وباقي الاختيارات خاطئة؟</h4>
-        <p>${escapeHTML(q.why || 'لم تتم إضافة تفسير تفصيلي لهذا السؤال بعد.')}</p>
+        <div class="answer-reasons">${String(q.why || 'لم تتم إضافة تفسير تفصيلي لهذا السؤال بعد.').split(/\s*\|\s*/).map((part,i)=>studyReasonCard(part,i).replace('study-reason-card','answer-reason-card')).join('')}</div>
       </div>
       <div class="explain-item keywords">
         <h4>03 — كلمات مفتاحية للامتحان</h4>
@@ -8191,6 +8497,7 @@ function moveQuestion(dir){
   $('questionCard').scrollIntoView({behavior:'smooth', block:'start'});
 }
 function finishQuiz(){
+  clearInterval(quizTimer); quizTimer=null;
   const total = activeQuestions.length, vals = Object.values(answers);
   const correct = vals.filter(a => a.correct).length;
   const wrong = vals.filter(a => !a.correct).length;
